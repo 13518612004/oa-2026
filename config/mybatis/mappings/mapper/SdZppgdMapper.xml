@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdZppgdMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdZppgd" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="contract_id" property="contractId" jdbcType="INTEGER" />
+        <result column="yy_id" property="yyId" jdbcType="INTEGER" />
+        <result column="contract_no" property="contractNo" jdbcType="NVARCHAR" />
+        <result column="area_name" property="areaName" jdbcType="NVARCHAR" />
+        <result column="dp_no" property="dpNo" jdbcType="NVARCHAR" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="temp_ver" property="tempVer" jdbcType="INTEGER" />
+        <result column="qyc" property="qyc" jdbcType="NVARCHAR" />
+        <result column="trans" property="trans" jdbcType="NVARCHAR" />
+        <result column="gcys" property="gcys" jdbcType="NVARCHAR" />
+        <result column="ggxx" property="ggxx" jdbcType="NVARCHAR" />
+        <result column="cxys" property="cxys" jdbcType="NVARCHAR" />
+        <result column="zxj" property="zxj" jdbcType="NVARCHAR" />
+        <result column="ldgd" property="ldgd" jdbcType="NVARCHAR" />
+        <result column="hmys" property="hmys" jdbcType="NVARCHAR" />
+        <result column="clbys" property="clbys" jdbcType="NVARCHAR" />
+        <result column="pg" property="pg" jdbcType="NVARCHAR" />
+        <result column="pt" property="pt" jdbcType="NVARCHAR" />
+        <result column="xk" property="xk" jdbcType="NVARCHAR" />
+        <result column="gjxz" property="gjxz" jdbcType="NVARCHAR" />
+        <result column="gjxy" property="gjxy" jdbcType="NVARCHAR" />
+        <result column="vin" property="vin" jdbcType="NVARCHAR" />
+        <result column="dvin" property="dvin" jdbcType="NVARCHAR" />
+        <result column="pgdj" property="pgdj" jdbcType="NVARCHAR" />
+        <result column="sjq" property="sjq" jdbcType="NVARCHAR" />
+        <result column="qzt" property="qzt" jdbcType="NVARCHAR" />
+        <result column="jdf" property="jdf" jdbcType="NVARCHAR" />
+        <result column="abs" property="abs" jdbcType="NVARCHAR" />
+        <result column="bh" property="bh" jdbcType="NVARCHAR" />
+        <result column="cz" property="cz" jdbcType="NVARCHAR" />
+        <result column="ltxh" property="ltxh" jdbcType="NVARCHAR" />
+        <result column="gq" property="gq" jdbcType="NVARCHAR" />
+        <result column="cqt" property="cqt" jdbcType="NVARCHAR" />
+        <result column="phl" property="phl" jdbcType="NVARCHAR" />
+        <result column="wdys" property="wdys" jdbcType="NVARCHAR" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="bg_temp" property="bgTemp" jdbcType="NVARCHAR" />
+        <result column="bg_temp_json" property="bgTempJson" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="pg_date" property="pgDate" jdbcType="TIMESTAMP" />
+        <result column="sh_log" property="shLog" jdbcType="NVARCHAR" />
+        <result column="sh_user" property="shUser" jdbcType="NVARCHAR" />
+        <result column="sh_date" property="shDate" jdbcType="TIMESTAMP" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_user" property="updateUser" jdbcType="NVARCHAR" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, contract_id, yy_id, contract_no, area_name, dp_no, status, version, temp_ver, 
+        qyc, trans, gcys, ggxx, cxys, zxj, ldgd, hmys, clbys, pg, pt, xk, gjxz, gjxy, vin, 
+        dvin, pgdj, sjq, qzt, jdf, abs, bh, cz, ltxh, gq, cqt, phl, wdys, remark, bg_temp, 
+        bg_temp_json, del, pg_date, sh_log, sh_user, sh_date, create_uid, create_date, update_user, 
+        update_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_zppgd
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_zppgd
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdZppgd" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_zppgd ( contract_id, yy_id,             contract_no, area_name, dp_no, 
+            status, version, temp_ver, 
+            qyc, trans, gcys, 
+            ggxx, cxys, zxj, 
+            ldgd, hmys, clbys, 
+            pg, pt, xk, gjxz, 
+            gjxy, vin, dvin, 
+            pgdj, sjq, qzt, 
+            jdf, abs, bh, 
+            cz, ltxh, gq, 
+            cqt, phl, wdys, 
+            remark, bg_temp, bg_temp_json, 
+            del, pg_date, sh_log, 
+            sh_user, sh_date, create_uid, 
+            create_date, update_user, update_date
+            )
+        values ( #{contractId,jdbcType=INTEGER}, #{yyId,jdbcType=INTEGER},             #{contractNo,jdbcType=NVARCHAR}, #{areaName,jdbcType=NVARCHAR}, #{dpNo,jdbcType=NVARCHAR}, 
+            #{status,jdbcType=INTEGER}, #{version,jdbcType=INTEGER}, #{tempVer,jdbcType=INTEGER}, 
+            #{qyc,jdbcType=NVARCHAR}, #{trans,jdbcType=NVARCHAR}, #{gcys,jdbcType=NVARCHAR}, 
+            #{ggxx,jdbcType=NVARCHAR}, #{cxys,jdbcType=NVARCHAR}, #{zxj,jdbcType=NVARCHAR}, 
+            #{ldgd,jdbcType=NVARCHAR}, #{hmys,jdbcType=NVARCHAR}, #{clbys,jdbcType=NVARCHAR}, 
+            #{pg,jdbcType=NVARCHAR}, #{pt,jdbcType=NVARCHAR}, #{xk,jdbcType=NVARCHAR}, #{gjxz,jdbcType=NVARCHAR}, 
+            #{gjxy,jdbcType=NVARCHAR}, #{vin,jdbcType=NVARCHAR}, #{dvin,jdbcType=NVARCHAR}, 
+            #{pgdj,jdbcType=NVARCHAR}, #{sjq,jdbcType=NVARCHAR}, #{qzt,jdbcType=NVARCHAR}, 
+            #{jdf,jdbcType=NVARCHAR}, #{abs,jdbcType=NVARCHAR}, #{bh,jdbcType=NVARCHAR}, 
+            #{cz,jdbcType=NVARCHAR}, #{ltxh,jdbcType=NVARCHAR}, #{gq,jdbcType=NVARCHAR}, 
+            #{cqt,jdbcType=NVARCHAR}, #{phl,jdbcType=NVARCHAR}, #{wdys,jdbcType=NVARCHAR}, 
+            #{remark,jdbcType=NVARCHAR}, #{bgTemp,jdbcType=NVARCHAR}, #{bgTempJson,jdbcType=NVARCHAR}, 
+            #{del,jdbcType=INTEGER}, #{pgDate,jdbcType=TIMESTAMP}, #{shLog,jdbcType=NVARCHAR}, 
+            #{shUser,jdbcType=NVARCHAR}, #{shDate,jdbcType=TIMESTAMP}, #{createUid,jdbcType=INTEGER}, 
+            #{createDate,jdbcType=TIMESTAMP}, #{updateUser,jdbcType=NVARCHAR}, #{updateDate,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdZppgd" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_zppgd
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="contractId != null" >
+                contract_id,
+            </if>
+            <if test="yyId != null" >
+                yy_id,
+            </if>
+            <if test="contractNo != null" >
+                contract_no,
+            </if>
+            <if test="areaName != null" >
+                area_name,
+            </if>
+            <if test="dpNo != null" >
+                dp_no,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="tempVer != null" >
+                temp_ver,
+            </if>
+            <if test="qyc != null" >
+                qyc,
+            </if>
+            <if test="trans != null" >
+                trans,
+            </if>
+            <if test="gcys != null" >
+                gcys,
+            </if>
+            <if test="ggxx != null" >
+                ggxx,
+            </if>
+            <if test="cxys != null" >
+                cxys,
+            </if>
+            <if test="zxj != null" >
+                zxj,
+            </if>
+            <if test="ldgd != null" >
+                ldgd,
+            </if>
+            <if test="hmys != null" >
+                hmys,
+            </if>
+            <if test="clbys != null" >
+                clbys,
+            </if>
+            <if test="pg != null" >
+                pg,
+            </if>
+            <if test="pt != null" >
+                pt,
+            </if>
+            <if test="xk != null" >
+                xk,
+            </if>
+            <if test="gjxz != null" >
+                gjxz,
+            </if>
+            <if test="gjxy != null" >
+                gjxy,
+            </if>
+            <if test="vin != null" >
+                vin,
+            </if>
+            <if test="dvin != null" >
+                dvin,
+            </if>
+            <if test="pgdj != null" >
+                pgdj,
+            </if>
+            <if test="sjq != null" >
+                sjq,
+            </if>
+            <if test="qzt != null" >
+                qzt,
+            </if>
+            <if test="jdf != null" >
+                jdf,
+            </if>
+            <if test="abs != null" >
+                abs,
+            </if>
+            <if test="bh != null" >
+                bh,
+            </if>
+            <if test="cz != null" >
+                cz,
+            </if>
+            <if test="ltxh != null" >
+                ltxh,
+            </if>
+            <if test="gq != null" >
+                gq,
+            </if>
+            <if test="cqt != null" >
+                cqt,
+            </if>
+            <if test="phl != null" >
+                phl,
+            </if>
+            <if test="wdys != null" >
+                wdys,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="bgTemp != null" >
+                bg_temp,
+            </if>
+            <if test="bgTempJson != null" >
+                bg_temp_json,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="pgDate != null" >
+                pg_date,
+            </if>
+            <if test="shLog != null" >
+                sh_log,
+            </if>
+            <if test="shUser != null" >
+                sh_user,
+            </if>
+            <if test="shDate != null" >
+                sh_date,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUser != null" >
+                update_user,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="contractId != null" >
+                #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="yyId != null" >
+                #{yyId,jdbcType=INTEGER},
+            </if>
+            <if test="contractNo != null" >
+                #{contractNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="areaName != null" >
+                #{areaName,jdbcType=NVARCHAR},
+            </if>
+            <if test="dpNo != null" >
+                #{dpNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="tempVer != null" >
+                #{tempVer,jdbcType=INTEGER},
+            </if>
+            <if test="qyc != null" >
+                #{qyc,jdbcType=NVARCHAR},
+            </if>
+            <if test="trans != null" >
+                #{trans,jdbcType=NVARCHAR},
+            </if>
+            <if test="gcys != null" >
+                #{gcys,jdbcType=NVARCHAR},
+            </if>
+            <if test="ggxx != null" >
+                #{ggxx,jdbcType=NVARCHAR},
+            </if>
+            <if test="cxys != null" >
+                #{cxys,jdbcType=NVARCHAR},
+            </if>
+            <if test="zxj != null" >
+                #{zxj,jdbcType=NVARCHAR},
+            </if>
+            <if test="ldgd != null" >
+                #{ldgd,jdbcType=NVARCHAR},
+            </if>
+            <if test="hmys != null" >
+                #{hmys,jdbcType=NVARCHAR},
+            </if>
+            <if test="clbys != null" >
+                #{clbys,jdbcType=NVARCHAR},
+            </if>
+            <if test="pg != null" >
+                #{pg,jdbcType=NVARCHAR},
+            </if>
+            <if test="pt != null" >
+                #{pt,jdbcType=NVARCHAR},
+            </if>
+            <if test="xk != null" >
+                #{xk,jdbcType=NVARCHAR},
+            </if>
+            <if test="gjxz != null" >
+                #{gjxz,jdbcType=NVARCHAR},
+            </if>
+            <if test="gjxy != null" >
+                #{gjxy,jdbcType=NVARCHAR},
+            </if>
+            <if test="vin != null" >
+                #{vin,jdbcType=NVARCHAR},
+            </if>
+            <if test="dvin != null" >
+                #{dvin,jdbcType=NVARCHAR},
+            </if>
+            <if test="pgdj != null" >
+                #{pgdj,jdbcType=NVARCHAR},
+            </if>
+            <if test="sjq != null" >
+                #{sjq,jdbcType=NVARCHAR},
+            </if>
+            <if test="qzt != null" >
+                #{qzt,jdbcType=NVARCHAR},
+            </if>
+            <if test="jdf != null" >
+                #{jdf,jdbcType=NVARCHAR},
+            </if>
+            <if test="abs != null" >
+                #{abs,jdbcType=NVARCHAR},
+            </if>
+            <if test="bh != null" >
+                #{bh,jdbcType=NVARCHAR},
+            </if>
+            <if test="cz != null" >
+                #{cz,jdbcType=NVARCHAR},
+            </if>
+            <if test="ltxh != null" >
+                #{ltxh,jdbcType=NVARCHAR},
+            </if>
+            <if test="gq != null" >
+                #{gq,jdbcType=NVARCHAR},
+            </if>
+            <if test="cqt != null" >
+                #{cqt,jdbcType=NVARCHAR},
+            </if>
+            <if test="phl != null" >
+                #{phl,jdbcType=NVARCHAR},
+            </if>
+            <if test="wdys != null" >
+                #{wdys,jdbcType=NVARCHAR},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="bgTemp != null" >
+                #{bgTemp,jdbcType=NVARCHAR},
+            </if>
+            <if test="bgTempJson != null" >
+                #{bgTempJson,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="pgDate != null" >
+                #{pgDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="shLog != null" >
+                #{shLog,jdbcType=NVARCHAR},
+            </if>
+            <if test="shUser != null" >
+                #{shUser,jdbcType=NVARCHAR},
+            </if>
+            <if test="shDate != null" >
+                #{shDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUser != null" >
+                #{updateUser,jdbcType=NVARCHAR},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdZppgd" >
+        update sd_zppgd
+        <set >
+            <if test="contractId != null" >
+                contract_id = #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="yyId != null" >
+                yy_id = #{yyId,jdbcType=INTEGER},
+            </if>
+            <if test="contractNo != null" >
+                contract_no = #{contractNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="areaName != null" >
+                area_name = #{areaName,jdbcType=NVARCHAR},
+            </if>
+            <if test="dpNo != null" >
+                dp_no = #{dpNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="tempVer != null" >
+                temp_ver = #{tempVer,jdbcType=INTEGER},
+            </if>
+            <if test="qyc != null" >
+                qyc = #{qyc,jdbcType=NVARCHAR},
+            </if>
+            <if test="trans != null" >
+                trans = #{trans,jdbcType=NVARCHAR},
+            </if>
+            <if test="gcys != null" >
+                gcys = #{gcys,jdbcType=NVARCHAR},
+            </if>
+            <if test="ggxx != null" >
+                ggxx = #{ggxx,jdbcType=NVARCHAR},
+            </if>
+            <if test="cxys != null" >
+                cxys = #{cxys,jdbcType=NVARCHAR},
+            </if>
+            <if test="zxj != null" >
+                zxj = #{zxj,jdbcType=NVARCHAR},
+            </if>
+            <if test="ldgd != null" >
+                ldgd = #{ldgd,jdbcType=NVARCHAR},
+            </if>
+            <if test="hmys != null" >
+                hmys = #{hmys,jdbcType=NVARCHAR},
+            </if>
+            <if test="clbys != null" >
+                clbys = #{clbys,jdbcType=NVARCHAR},
+            </if>
+            <if test="pg != null" >
+                pg = #{pg,jdbcType=NVARCHAR},
+            </if>
+            <if test="pt != null" >
+                pt = #{pt,jdbcType=NVARCHAR},
+            </if>
+            <if test="xk != null" >
+                xk = #{xk,jdbcType=NVARCHAR},
+            </if>
+            <if test="gjxz != null" >
+                gjxz = #{gjxz,jdbcType=NVARCHAR},
+            </if>
+            <if test="gjxy != null" >
+                gjxy = #{gjxy,jdbcType=NVARCHAR},
+            </if>
+            <if test="vin != null" >
+                vin = #{vin,jdbcType=NVARCHAR},
+            </if>
+            <if test="dvin != null" >
+                dvin = #{dvin,jdbcType=NVARCHAR},
+            </if>
+            <if test="pgdj != null" >
+                pgdj = #{pgdj,jdbcType=NVARCHAR},
+            </if>
+            <if test="sjq != null" >
+                sjq = #{sjq,jdbcType=NVARCHAR},
+            </if>
+            <if test="qzt != null" >
+                qzt = #{qzt,jdbcType=NVARCHAR},
+            </if>
+            <if test="jdf != null" >
+                jdf = #{jdf,jdbcType=NVARCHAR},
+            </if>
+            <if test="abs != null" >
+                abs = #{abs,jdbcType=NVARCHAR},
+            </if>
+            <if test="bh != null" >
+                bh = #{bh,jdbcType=NVARCHAR},
+            </if>
+            <if test="cz != null" >
+                cz = #{cz,jdbcType=NVARCHAR},
+            </if>
+            <if test="ltxh != null" >
+                ltxh = #{ltxh,jdbcType=NVARCHAR},
+            </if>
+            <if test="gq != null" >
+                gq = #{gq,jdbcType=NVARCHAR},
+            </if>
+            <if test="cqt != null" >
+                cqt = #{cqt,jdbcType=NVARCHAR},
+            </if>
+            <if test="phl != null" >
+                phl = #{phl,jdbcType=NVARCHAR},
+            </if>
+            <if test="wdys != null" >
+                wdys = #{wdys,jdbcType=NVARCHAR},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="bgTemp != null" >
+                bg_temp = #{bgTemp,jdbcType=NVARCHAR},
+            </if>
+            <if test="bgTempJson != null" >
+                bg_temp_json = #{bgTempJson,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="pgDate != null" >
+                pg_date = #{pgDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="shLog != null" >
+                sh_log = #{shLog,jdbcType=NVARCHAR},
+            </if>
+            <if test="shUser != null" >
+                sh_user = #{shUser,jdbcType=NVARCHAR},
+            </if>
+            <if test="shDate != null" >
+                sh_date = #{shDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUser != null" >
+                update_user = #{updateUser,jdbcType=NVARCHAR},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdZppgd" >
+        update sd_zppgd
+        set contract_id = #{contractId,jdbcType=INTEGER},
+            yy_id = #{yyId,jdbcType=INTEGER},
+            contract_no = #{contractNo,jdbcType=NVARCHAR},
+            area_name = #{areaName,jdbcType=NVARCHAR},
+            dp_no = #{dpNo,jdbcType=NVARCHAR},
+            status = #{status,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            temp_ver = #{tempVer,jdbcType=INTEGER},
+            qyc = #{qyc,jdbcType=NVARCHAR},
+            trans = #{trans,jdbcType=NVARCHAR},
+            gcys = #{gcys,jdbcType=NVARCHAR},
+            ggxx = #{ggxx,jdbcType=NVARCHAR},
+            cxys = #{cxys,jdbcType=NVARCHAR},
+            zxj = #{zxj,jdbcType=NVARCHAR},
+            ldgd = #{ldgd,jdbcType=NVARCHAR},
+            hmys = #{hmys,jdbcType=NVARCHAR},
+            clbys = #{clbys,jdbcType=NVARCHAR},
+            pg = #{pg,jdbcType=NVARCHAR},
+            pt = #{pt,jdbcType=NVARCHAR},
+            xk = #{xk,jdbcType=NVARCHAR},
+            gjxz = #{gjxz,jdbcType=NVARCHAR},
+            gjxy = #{gjxy,jdbcType=NVARCHAR},
+            vin = #{vin,jdbcType=NVARCHAR},
+            dvin = #{dvin,jdbcType=NVARCHAR},
+            pgdj = #{pgdj,jdbcType=NVARCHAR},
+            sjq = #{sjq,jdbcType=NVARCHAR},
+            qzt = #{qzt,jdbcType=NVARCHAR},
+            jdf = #{jdf,jdbcType=NVARCHAR},
+            abs = #{abs,jdbcType=NVARCHAR},
+            bh = #{bh,jdbcType=NVARCHAR},
+            cz = #{cz,jdbcType=NVARCHAR},
+            ltxh = #{ltxh,jdbcType=NVARCHAR},
+            gq = #{gq,jdbcType=NVARCHAR},
+            cqt = #{cqt,jdbcType=NVARCHAR},
+            phl = #{phl,jdbcType=NVARCHAR},
+            wdys = #{wdys,jdbcType=NVARCHAR},
+            remark = #{remark,jdbcType=NVARCHAR},
+            bg_temp = #{bgTemp,jdbcType=NVARCHAR},
+            bg_temp_json = #{bgTempJson,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            pg_date = #{pgDate,jdbcType=TIMESTAMP},
+            sh_log = #{shLog,jdbcType=NVARCHAR},
+            sh_user = #{shUser,jdbcType=NVARCHAR},
+            sh_date = #{shDate,jdbcType=TIMESTAMP},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_user = #{updateUser,jdbcType=NVARCHAR},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

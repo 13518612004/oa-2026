@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdTaskMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdTask" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="contract_id" property="contractId" jdbcType="INTEGER" />
+        <result column="pay_id" property="payId" jdbcType="INTEGER" />
+        <result column="team_id" property="teamId" jdbcType="INTEGER" />
+        <result column="process_id" property="processId" jdbcType="INTEGER" />
+        <result column="money" property="money" jdbcType="DECIMAL" />
+        <result column="money1" property="money1" jdbcType="DECIMAL" />
+        <result column="money2" property="money2" jdbcType="DECIMAL" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="record_uid" property="recordUid" jdbcType="INTEGER" />
+        <result column="record_date" property="recordDate" jdbcType="DATE" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, contract_id, pay_id, team_id, process_id, money, money1, money2, status, remark, 
+        del, record_uid, record_date, create_uid, create_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_task
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_task
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdTask" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_task ( contract_id, pay_id,             team_id, process_id, money, 
+            money1, money2, status, 
+            remark, del, record_uid, 
+            record_date, create_uid, create_date
+            )
+        values ( #{contractId,jdbcType=INTEGER}, #{payId,jdbcType=INTEGER},             #{teamId,jdbcType=INTEGER}, #{processId,jdbcType=INTEGER}, #{money,jdbcType=DECIMAL}, 
+            #{money1,jdbcType=DECIMAL}, #{money2,jdbcType=DECIMAL}, #{status,jdbcType=INTEGER}, 
+            #{remark,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER}, #{recordUid,jdbcType=INTEGER}, 
+            #{recordDate,jdbcType=DATE}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdTask" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_task
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="contractId != null" >
+                contract_id,
+            </if>
+            <if test="payId != null" >
+                pay_id,
+            </if>
+            <if test="teamId != null" >
+                team_id,
+            </if>
+            <if test="processId != null" >
+                process_id,
+            </if>
+            <if test="money != null" >
+                money,
+            </if>
+            <if test="money1 != null" >
+                money1,
+            </if>
+            <if test="money2 != null" >
+                money2,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="recordUid != null" >
+                record_uid,
+            </if>
+            <if test="recordDate != null" >
+                record_date,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="contractId != null" >
+                #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="payId != null" >
+                #{payId,jdbcType=INTEGER},
+            </if>
+            <if test="teamId != null" >
+                #{teamId,jdbcType=INTEGER},
+            </if>
+            <if test="processId != null" >
+                #{processId,jdbcType=INTEGER},
+            </if>
+            <if test="money != null" >
+                #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="money1 != null" >
+                #{money1,jdbcType=DECIMAL},
+            </if>
+            <if test="money2 != null" >
+                #{money2,jdbcType=DECIMAL},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="recordUid != null" >
+                #{recordUid,jdbcType=INTEGER},
+            </if>
+            <if test="recordDate != null" >
+                #{recordDate,jdbcType=DATE},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdTask" >
+        update sd_task
+        <set >
+            <if test="contractId != null" >
+                contract_id = #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="payId != null" >
+                pay_id = #{payId,jdbcType=INTEGER},
+            </if>
+            <if test="teamId != null" >
+                team_id = #{teamId,jdbcType=INTEGER},
+            </if>
+            <if test="processId != null" >
+                process_id = #{processId,jdbcType=INTEGER},
+            </if>
+            <if test="money != null" >
+                money = #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="money1 != null" >
+                money1 = #{money1,jdbcType=DECIMAL},
+            </if>
+            <if test="money2 != null" >
+                money2 = #{money2,jdbcType=DECIMAL},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="recordUid != null" >
+                record_uid = #{recordUid,jdbcType=INTEGER},
+            </if>
+            <if test="recordDate != null" >
+                record_date = #{recordDate,jdbcType=DATE},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdTask" >
+        update sd_task
+        set contract_id = #{contractId,jdbcType=INTEGER},
+            pay_id = #{payId,jdbcType=INTEGER},
+            team_id = #{teamId,jdbcType=INTEGER},
+            process_id = #{processId,jdbcType=INTEGER},
+            money = #{money,jdbcType=DECIMAL},
+            money1 = #{money1,jdbcType=DECIMAL},
+            money2 = #{money2,jdbcType=DECIMAL},
+            status = #{status,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            record_uid = #{recordUid,jdbcType=INTEGER},
+            record_date = #{recordDate,jdbcType=DATE},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

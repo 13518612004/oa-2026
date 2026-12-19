@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdSalesJsdetailMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSalesJsdetail" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="area" property="area" jdbcType="INTEGER" />
+        <result column="year_month" property="yearMonth" jdbcType="NVARCHAR" />
+        <result column="type" property="type" jdbcType="INTEGER" />
+        <result column="contract_no" property="contractNo" jdbcType="NVARCHAR" />
+        <result column="tnum" property="tnum" jdbcType="DOUBLE" />
+        <result column="mnum" property="mnum" jdbcType="DOUBLE" />
+        <result column="dt_money" property="dtMoney" jdbcType="DECIMAL" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="out_date" property="outDate" jdbcType="TIMESTAMP" />
+        <result column="js_date" property="jsDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, area, year_month, type, contract_no, tnum, mnum, dt_money, del, out_date, js_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_sales_jsdetail
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_sales_jsdetail
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdSalesJsdetail" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_sales_jsdetail (area, year_month,
+            type, contract_no, tnum, 
+            mnum, dt_money, del, 
+            out_date, js_date)
+        values (#{area,jdbcType=INTEGER}, #{yearMonth,jdbcType=NVARCHAR},
+            #{type,jdbcType=INTEGER}, #{contractNo,jdbcType=NVARCHAR}, #{tnum,jdbcType=DOUBLE}, 
+            #{mnum,jdbcType=DOUBLE}, #{dtMoney,jdbcType=DECIMAL}, #{del,jdbcType=INTEGER}, 
+            #{outDate,jdbcType=TIMESTAMP}, #{jsDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdSalesJsdetail" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_sales_jsdetail
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="area != null" >
+                area,
+            </if>
+            <if test="yearMonth != null" >
+                year_month,
+            </if>
+            <if test="type != null" >
+                type,
+            </if>
+            <if test="contractNo != null" >
+                contract_no,
+            </if>
+            <if test="tnum != null" >
+                tnum,
+            </if>
+            <if test="mnum != null" >
+                mnum,
+            </if>
+            <if test="dtMoney != null" >
+                dt_money,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="outDate != null" >
+                out_date,
+            </if>
+            <if test="jsDate != null" >
+                js_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="area != null" >
+                #{area,jdbcType=INTEGER},
+            </if>
+            <if test="yearMonth != null" >
+                #{yearMonth,jdbcType=NVARCHAR},
+            </if>
+            <if test="type != null" >
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="contractNo != null" >
+                #{contractNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="tnum != null" >
+                #{tnum,jdbcType=DOUBLE},
+            </if>
+            <if test="mnum != null" >
+                #{mnum,jdbcType=DOUBLE},
+            </if>
+            <if test="dtMoney != null" >
+                #{dtMoney,jdbcType=DECIMAL},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="outDate != null" >
+                #{outDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jsDate != null" >
+                #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdSalesJsdetail" >
+        update sd_sales_jsdetail
+        <set >
+            <if test="area != null" >
+                area = #{area,jdbcType=INTEGER},
+            </if>
+            <if test="yearMonth != null" >
+                year_month = #{yearMonth,jdbcType=NVARCHAR},
+            </if>
+            <if test="type != null" >
+                type = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="contractNo != null" >
+                contract_no = #{contractNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="tnum != null" >
+                tnum = #{tnum,jdbcType=DOUBLE},
+            </if>
+            <if test="mnum != null" >
+                mnum = #{mnum,jdbcType=DOUBLE},
+            </if>
+            <if test="dtMoney != null" >
+                dt_money = #{dtMoney,jdbcType=DECIMAL},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="outDate != null" >
+                out_date = #{outDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jsDate != null" >
+                js_date = #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdSalesJsdetail" >
+        update sd_sales_jsdetail
+        set area = #{area,jdbcType=INTEGER},
+            year_month = #{yearMonth,jdbcType=NVARCHAR},
+            type = #{type,jdbcType=INTEGER},
+            contract_no = #{contractNo,jdbcType=NVARCHAR},
+            tnum = #{tnum,jdbcType=DOUBLE},
+            mnum = #{mnum,jdbcType=DOUBLE},
+            dt_money = #{dtMoney,jdbcType=DECIMAL},
+            del = #{del,jdbcType=INTEGER},
+            out_date = #{outDate,jdbcType=TIMESTAMP},
+            js_date = #{jsDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdRrecordMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdRrecord" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="rno" property="rno" jdbcType="NVARCHAR" />
+        <result column="area" property="area" jdbcType="INTEGER" />
+        <result column="company" property="company" jdbcType="INTEGER" />
+        <result column="rperson" property="rperson" jdbcType="INTEGER" />
+        <result column="rname" property="rname" jdbcType="NVARCHAR" />
+        <result column="mobile1" property="mobile1" jdbcType="NVARCHAR" />
+        <result column="mobile2" property="mobile2" jdbcType="NVARCHAR" />
+        <result column="sales_uid" property="salesUid" jdbcType="INTEGER" />
+        <result column="legal_person" property="legalPerson" jdbcType="NVARCHAR" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="rrecord" property="rrecord" jdbcType="NVARCHAR" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="state" property="state" jdbcType="INTEGER" />
+        <result column="current_audit" property="currentAudit" jdbcType="INTEGER" />
+        <result column="through_date" property="throughDate" jdbcType="DATE" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, rno, area, company, rperson, rname, mobile1, mobile2, sales_uid, legal_person,
+        version, rrecord, remark, state, current_audit, through_date, del, create_uid, create_date, 
+        update_uid, update_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_rrecord
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_rrecord
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdRrecord" useGeneratedKeys="true" keyProperty="id">
+        insert into sd_rrecord (rno, area,
+            company, rperson, rname, 
+            mobile1, mobile2, sales_uid, 
+            legal_person, version, rrecord, 
+            remark, state, current_audit, 
+            through_date, del, create_uid, 
+            create_date, update_uid, update_date
+            )
+        values (#{rno,jdbcType=NVARCHAR}, #{area,jdbcType=INTEGER},
+            #{company,jdbcType=INTEGER}, #{rperson,jdbcType=INTEGER}, #{rname,jdbcType=NVARCHAR}, 
+            #{mobile1,jdbcType=NVARCHAR}, #{mobile2,jdbcType=NVARCHAR}, #{salesUid,jdbcType=INTEGER}, 
+            #{legalPerson,jdbcType=NVARCHAR}, #{version,jdbcType=INTEGER}, #{rrecord,jdbcType=NVARCHAR}, 
+            #{remark,jdbcType=NVARCHAR}, #{state,jdbcType=INTEGER}, #{currentAudit,jdbcType=INTEGER}, 
+            #{throughDate,jdbcType=DATE}, #{del,jdbcType=INTEGER}, #{createUid,jdbcType=INTEGER}, 
+            #{createDate,jdbcType=TIMESTAMP}, #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdRrecord" >
+        insert into sd_rrecord
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="rno != null" >
+                rno,
+            </if>
+            <if test="area != null" >
+                area,
+            </if>
+            <if test="company != null" >
+                company,
+            </if>
+            <if test="rperson != null" >
+                rperson,
+            </if>
+            <if test="rname != null" >
+                rname,
+            </if>
+            <if test="mobile1 != null" >
+                mobile1,
+            </if>
+            <if test="mobile2 != null" >
+                mobile2,
+            </if>
+            <if test="salesUid != null" >
+                sales_uid,
+            </if>
+            <if test="legalPerson != null" >
+                legal_person,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="rrecord != null" >
+                rrecord,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="state != null" >
+                state,
+            </if>
+            <if test="currentAudit != null" >
+                current_audit,
+            </if>
+            <if test="throughDate != null" >
+                through_date,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="rno != null" >
+                #{rno,jdbcType=NVARCHAR},
+            </if>
+            <if test="area != null" >
+                #{area,jdbcType=INTEGER},
+            </if>
+            <if test="company != null" >
+                #{company,jdbcType=INTEGER},
+            </if>
+            <if test="rperson != null" >
+                #{rperson,jdbcType=INTEGER},
+            </if>
+            <if test="rname != null" >
+                #{rname,jdbcType=NVARCHAR},
+            </if>
+            <if test="mobile1 != null" >
+                #{mobile1,jdbcType=NVARCHAR},
+            </if>
+            <if test="mobile2 != null" >
+                #{mobile2,jdbcType=NVARCHAR},
+            </if>
+            <if test="salesUid != null" >
+                #{salesUid,jdbcType=INTEGER},
+            </if>
+            <if test="legalPerson != null" >
+                #{legalPerson,jdbcType=NVARCHAR},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="rrecord != null" >
+                #{rrecord,jdbcType=NVARCHAR},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="state != null" >
+                #{state,jdbcType=INTEGER},
+            </if>
+            <if test="currentAudit != null" >
+                #{currentAudit,jdbcType=INTEGER},
+            </if>
+            <if test="throughDate != null" >
+                #{throughDate,jdbcType=DATE},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdRrecord" >
+        update sd_rrecord
+        <set >
+            <if test="rno != null" >
+                rno = #{rno,jdbcType=NVARCHAR},
+            </if>
+            <if test="area != null" >
+                area = #{area,jdbcType=INTEGER},
+            </if>
+            <if test="company != null" >
+                company = #{company,jdbcType=INTEGER},
+            </if>
+            <if test="rperson != null" >
+                rperson = #{rperson,jdbcType=INTEGER},
+            </if>
+            <if test="rname != null" >
+                rname = #{rname,jdbcType=NVARCHAR},
+            </if>
+            <if test="mobile1 != null" >
+                mobile1 = #{mobile1,jdbcType=NVARCHAR},
+            </if>
+            <if test="mobile2 != null" >
+                mobile2 = #{mobile2,jdbcType=NVARCHAR},
+            </if>
+            <if test="salesUid != null" >
+                sales_uid = #{salesUid,jdbcType=INTEGER},
+            </if>
+            <if test="legalPerson != null" >
+                legal_person = #{legalPerson,jdbcType=NVARCHAR},
+            </if>
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="rrecord != null" >
+                rrecord = #{rrecord,jdbcType=NVARCHAR},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="state != null" >
+                state = #{state,jdbcType=INTEGER},
+            </if>
+            <if test="currentAudit != null" >
+                current_audit = #{currentAudit,jdbcType=INTEGER},
+            </if>
+            <if test="throughDate != null" >
+                through_date = #{throughDate,jdbcType=DATE},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdRrecord" >
+        update sd_rrecord
+        set rno = #{rno,jdbcType=NVARCHAR},
+            area = #{area,jdbcType=INTEGER},
+            company = #{company,jdbcType=INTEGER},
+            rperson = #{rperson,jdbcType=INTEGER},
+            rname = #{rname,jdbcType=NVARCHAR},
+            mobile1 = #{mobile1,jdbcType=NVARCHAR},
+            mobile2 = #{mobile2,jdbcType=NVARCHAR},
+            sales_uid = #{salesUid,jdbcType=INTEGER},
+            legal_person = #{legalPerson,jdbcType=NVARCHAR},
+            version = #{version,jdbcType=INTEGER},
+            rrecord = #{rrecord,jdbcType=NVARCHAR},
+            remark = #{remark,jdbcType=NVARCHAR},
+            state = #{state,jdbcType=INTEGER},
+            current_audit = #{currentAudit,jdbcType=INTEGER},
+            through_date = #{throughDate,jdbcType=DATE},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

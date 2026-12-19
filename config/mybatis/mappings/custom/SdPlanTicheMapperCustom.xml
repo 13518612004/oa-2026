@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdPlanTicheMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdPlanTicheCustom">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="title" property="title" jdbcType="NVARCHAR"/>
+    <result column="ytcrq" property="ytcrq" jdbcType="DATE"/>
+    <result column="mdd" property="mdd" jdbcType="NVARCHAR"/>
+    <result column="gnxx" property="gnxx" jdbcType="INTEGER"/>
+    <result column="qyct" property="qyct" jdbcType="INTEGER"/>
+    <result column="tclx" property="tclx" jdbcType="INTEGER"/>
+    <result column="fyfs" property="fyfs" jdbcType="INTEGER"/>
+    <result column="status" property="status" jdbcType="INTEGER"/>
+    <result column="tcmx" property="tcmx" jdbcType="NVARCHAR"/>
+    <result column="tcbz" property="tcbz" jdbcType="NVARCHAR"/>
+    <result column="create_uid" property="createUid" jdbcType="INTEGER"/>
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP"/>
+    <result column="js_uid" property="jsUid" jdbcType="INTEGER"/>
+    <result column="js_date" property="jsDate" jdbcType="TIMESTAMP"/>
+    <result column="fc_uid" property="fcUid" jdbcType="INTEGER"/>
+    <result column="fc_date" property="fcDate" jdbcType="TIMESTAMP"/>
+
+    <!-- 新增人员 -->
+    <result column="addName" property="addName" jdbcType="NVARCHAR"/>
+    <!-- 接收人员 -->
+    <result column="jsName" property="jsName" jdbcType="NVARCHAR"/>
+    <!-- 发车人员 -->
+    <result column="fcName" property="fcName" jdbcType="NVARCHAR"/>
+  </resultMap>
+
+  <!--根据条件查询提车申请列表-->
+  <select id="selectTicheList" parameterType="com.zhl.oa.model.SdPlanTicheCustom" resultType="com.zhl.oa.model.SdPlanTicheCustom">
+    select p.id,p.title,p.ytcrq,p.status, g.name addname, create_date
+    from sd_plan_tiche p
+    left join gate g on g.ord = p.create_uid
+    <where>
+      <if test="title != null and title != ''">p.title like '%' + #{title} + '%'</if>
+      <if test="status != null and status != ''">and p.status = #{status}</if>
+      <if test="createUid != null and createUid != ''">and p.create_uid = #{createUid}</if>
+      <if test="id != null and id != ''">and p.id = #{id}</if>
+    </where>
+    order by ytcrq, create_date desc
+  </select>
+
+  <!--根据主键查询提车计划信息-->
+  <select id="selectById" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select p.*, g1.name addName, g2.name jsName, g3.name fcName  from sd_plan_tiche p
+      left join gate g1 on g1.ord =  p.create_uid
+      left join gate g2 on g2.ord =  p.js_uid
+      left join gate g3 on g3.ord =  p.fc_uid
+    where p.id = #{id}
+  </select>
+</mapper>

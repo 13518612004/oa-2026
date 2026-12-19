@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdSwitchMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSwitchCustom">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="contract_id" property="contractId" jdbcType="INTEGER"/>
+    <result column="old_area" property="oldArea" jdbcType="INTEGER"/>
+    <result column="new_area" property="newArea" jdbcType="INTEGER"/>
+    <result column="old_company" property="oldCompany" jdbcType="INTEGER"/>
+    <result column="new_company" property="newCompany" jdbcType="INTEGER"/>
+    <result column="old_person" property="oldPerson" jdbcType="INTEGER"/>
+    <result column="new_person" property="newPerson" jdbcType="INTEGER"/>
+    <result column="old_khmc" property="oldKhmc" jdbcType="NVARCHAR"/>
+    <result column="new_khmc" property="newKhmc" jdbcType="NVARCHAR"/>
+    <result column="old_tel" property="oldTel" jdbcType="NVARCHAR"/>
+    <result column="new_tel" property="newTel" jdbcType="NVARCHAR"/>
+    <result column="old_dj" property="oldDj" jdbcType="DECIMAL"/>
+    <result column="new_dj" property="newDj" jdbcType="DECIMAL"/>
+    <result column="old_fl" property="oldFl" jdbcType="NVARCHAR"/>
+    <result column="new_fl" property="newFl" jdbcType="NVARCHAR"/>
+    <result column="new_grfl" property="newGrfl" jdbcType="NVARCHAR"/>
+    <result column="old_grfl" property="oldGrfl" jdbcType="NVARCHAR"/>
+    <result column="old_yearmonth" property="oldYearmonth" jdbcType="NVARCHAR"/>
+    <result column="new_yearmonth" property="newYearmonth" jdbcType="NVARCHAR"/>
+    <result column="old_sale_uid" property="oldSaleUid" jdbcType="INTEGER"/>
+    <result column="new_sale_uid" property="newSaleUid" jdbcType="INTEGER"/>
+    <result column="last_tcstatus" property="lastTcstatus" jdbcType="INTEGER"/>
+    <result column="last_sales_status" property="lastSalesStatus" jdbcType="INTEGER"/>
+    <result column="bz" property="bz" jdbcType="NVARCHAR"/>
+    <result column="type" property="type" jdbcType="INTEGER"/>
+    <result column="status" property="status" jdbcType="INTEGER"/>
+    <result column="version" property="version" jdbcType="INTEGER"/>
+    <result column="sp_uid" property="spUid" jdbcType="INTEGER"/>
+    <result column="spbz" property="spbz" jdbcType="NVARCHAR"/>
+    <result column="sp_date" property="spDate" jdbcType="TIMESTAMP"/>
+    <result column="create_uid" property="createUid" jdbcType="INTEGER"/>
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP"/>
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER"/>
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP"/>
+
+    <!--合同号-->
+    <result column="old_area_name" property="oldAreaName" jdbcType="NVARCHAR"/>
+    <result column="new_area_name" property="newAreaName" jdbcType="NVARCHAR"/>
+    <result column="old_company_name" property="oldCompanyName" jdbcType="NVARCHAR"/>
+    <result column="new_company_name" property="newCompanyName" jdbcType="NVARCHAR"/>
+    <result column="old_person_name" property="oldPersonName" jdbcType="NVARCHAR"/>
+    <result column="new_person_name" property="newPersonName" jdbcType="NVARCHAR"/>
+    <result column="create_name" property="createName" jdbcType="NVARCHAR"/>
+    <result column="update_name" property="updateName" jdbcType="NVARCHAR"/>
+    <result column="price_num" property="priceNum" jdbcType="DOUBLE"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, contract_id, old_area, new_area, old_company, new_company, old_person, new_person,
+        old_khmc, new_khmc, old_tel, new_tel, old_dj, new_dj, old_fl, new_fl, old_grfl, new_grfl, old_yearmonth,
+        new_yearmonth, old_sale_uid, new_sale_uid, last_tcstatus, last_sales_status, bz, type, status, version,
+        sp_uid, spbz, sp_date, create_uid, create_date, update_uid, update_date
+    </sql>
+
+  <select id="selectSwitchList" parameterType="com.zhl.oa.model.SdSwitchCustom" resultMap="BaseResultMap">
+    select c.contract_no, s.type, g.name create_name, s.create_date, s.status, s.id, s.sp_date
+    from sd_switch s
+    inner join sd_contract c on s.contract_id = c.id
+    inner join gate g on g.ord = s.create_uid
+    <where>
+      s.del = 1 and
+      s.status = #{status}
+      <if test="roles.size() > 0">and s.create_uid in
+        <foreach collection="roles" item="role" open="(" close=")" separator=",">#{role}</foreach>
+      </if>
+      <if test="status == 2">
+        <if test="bSpdate != '' and bSpdate != null">and convert(nvarchar, sp_date, 23) &gt;= #{bSpdate}</if>
+        <if test="eSpdate != '' and eSpdate != null">and convert(nvarchar, sp_date, 23) &lt;= #{eSpdate}</if>
+      </if>
+      <if test="contractNo != '' and contractNo != null">and c.contract_no = #{contractNo}</if>
+    </where>
+    order by s.create_date desc
+  </select>
+
+  <select id="selectSwitchDetail" parameterType="int" resultMap="BaseResultMap">
+    select c.contract_no, c.price_num, s1.sort1 old_area_name, s2.sort1 new_area_name, t1.name old_company_name, t2.name new_company_name,
+      p1.name old_person_name, p2.name new_person_name,g1.name create_name, g2.name update_name, a.*
+    from sd_switch a
+      inner join sd_contract c on c.id = a.contract_id
+      inner join sortonehy s1 on s1.ord = a.old_area
+      inner join sortonehy s2 on s2.ord = a.new_area
+      inner join tel t1 on t1.ord = a.old_company
+      inner join tel t2 on t2.ord = a.new_company
+      inner join person p1 on p1.ord = a.old_person
+      inner join person p2 on p2.ord = a.new_person
+      left join gate g1 on g1.ord = a.create_uid
+      left join gate g2 on g2.ord = a.update_uid
+    where a.id = #{id} and a.del = 1
+  </select>
+
+  <select id="selectByParams" parameterType="com.zhl.oa.model.SdSwitchCustom" resultMap="BaseResultMap">
+    select c.contract_no, s1.sort1 old_area_name, s2.sort1 new_area_name, t1.name old_company_name, t2.name new_company_name,
+      p1.name old_person_name, p2.name new_person_name,g1.name create_name, g2.name update_name, a.*
+    from sd_switch a
+      inner join sd_contract c on c.id = a.contract_id
+      inner join sortonehy s1 on s1.ord = a.old_area
+      inner join sortonehy s2 on s2.ord = a.new_area
+      inner join tel t1 on t1.ord = a.old_company
+      inner join tel t2 on t2.ord = a.new_company
+      inner join person p1 on p1.ord = a.old_person
+      inner join person p2 on p2.ord = a.new_person
+      left join gate g1 on g1.ord = a.create_uid
+      left join gate g2 on g2.ord = a.update_uid
+
+    <where>
+      a.del = 1
+      <if test="version != null and version != ''">and a.version = #{version}</if>
+      <if test="status != null and status != ''"> and a.status = #{status}</if>
+    </where>
+  </select>
+
+  <select id="selectSwitchLog" parameterType="integer" resultMap="BaseResultMap">
+    select a1.sort1 old_area_name, a2.sort1 new_area_name, t1.name old_company_name,  t2.name new_company_name, s.old_dj, s.new_dj, s.sp_date
+    from sd_switch s
+      inner join sortonehy a1 on a1.ord = s.old_area
+      inner join sortonehy a2 on a2.ord = s.new_area
+      inner join tel t1 on t1.ord = s.old_company
+      inner join tel t2 on t2.ord = s.new_company
+    where contract_id = #{contractId} and s.del = 1
+  </select>
+
+</mapper>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.JiageMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.Jiage" >
+        <result column="id" property="id" jdbcType="INTEGER" />
+        <result column="bm" property="bm" jdbcType="INTEGER" />
+        <result column="bl" property="bl" jdbcType="DECIMAL" />
+        <result column="unit" property="unit" jdbcType="INTEGER" />
+        <result column="txm" property="txm" jdbcType="NVARCHAR" />
+        <result column="price1jy" property="price1jy" jdbcType="DECIMAL" />
+        <result column="price1" property="price1" jdbcType="DECIMAL" />
+        <result column="price2jy" property="price2jy" jdbcType="DECIMAL" />
+        <result column="price2" property="price2" jdbcType="DECIMAL" />
+        <result column="price3" property="price3" jdbcType="DECIMAL" />
+        <result column="sort" property="sort" jdbcType="INTEGER" />
+        <result column="product" property="product" jdbcType="INTEGER" />
+        <result column="MainStore" property="mainstore" jdbcType="INTEGER" />
+        <result column="StoreCapacity" property="storecapacity" jdbcType="DECIMAL" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Jiage" >
+        insert into jiage (id, bm, bl, unit, 
+            txm, price1jy, price1, 
+            price2jy, price2, price3, 
+            sort, product, MainStore, 
+            StoreCapacity)
+        values (#{id,jdbcType=INTEGER}, #{bm,jdbcType=INTEGER}, #{bl,jdbcType=DECIMAL}, #{unit,jdbcType=INTEGER}, 
+            #{txm,jdbcType=NVARCHAR}, #{price1jy,jdbcType=DECIMAL}, #{price1,jdbcType=DECIMAL}, 
+            #{price2jy,jdbcType=DECIMAL}, #{price2,jdbcType=DECIMAL}, #{price3,jdbcType=DECIMAL}, 
+            #{sort,jdbcType=INTEGER}, #{product,jdbcType=INTEGER}, #{mainstore,jdbcType=INTEGER}, 
+            #{storecapacity,jdbcType=DECIMAL})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.Jiage" >
+        insert into jiage
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="bm != null" >
+                bm,
+            </if>
+            <if test="bl != null" >
+                bl,
+            </if>
+            <if test="unit != null" >
+                unit,
+            </if>
+            <if test="txm != null" >
+                txm,
+            </if>
+            <if test="price1jy != null" >
+                price1jy,
+            </if>
+            <if test="price1 != null" >
+                price1,
+            </if>
+            <if test="price2jy != null" >
+                price2jy,
+            </if>
+            <if test="price2 != null" >
+                price2,
+            </if>
+            <if test="price3 != null" >
+                price3,
+            </if>
+            <if test="sort != null" >
+                sort,
+            </if>
+            <if test="product != null" >
+                product,
+            </if>
+            <if test="mainstore != null" >
+                MainStore,
+            </if>
+            <if test="storecapacity != null" >
+                StoreCapacity,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="bm != null" >
+                #{bm,jdbcType=INTEGER},
+            </if>
+            <if test="bl != null" >
+                #{bl,jdbcType=DECIMAL},
+            </if>
+            <if test="unit != null" >
+                #{unit,jdbcType=INTEGER},
+            </if>
+            <if test="txm != null" >
+                #{txm,jdbcType=NVARCHAR},
+            </if>
+            <if test="price1jy != null" >
+                #{price1jy,jdbcType=DECIMAL},
+            </if>
+            <if test="price1 != null" >
+                #{price1,jdbcType=DECIMAL},
+            </if>
+            <if test="price2jy != null" >
+                #{price2jy,jdbcType=DECIMAL},
+            </if>
+            <if test="price2 != null" >
+                #{price2,jdbcType=DECIMAL},
+            </if>
+            <if test="price3 != null" >
+                #{price3,jdbcType=DECIMAL},
+            </if>
+            <if test="sort != null" >
+                #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="product != null" >
+                #{product,jdbcType=INTEGER},
+            </if>
+            <if test="mainstore != null" >
+                #{mainstore,jdbcType=INTEGER},
+            </if>
+            <if test="storecapacity != null" >
+                #{storecapacity,jdbcType=DECIMAL},
+            </if>
+        </trim>
+    </insert>
+</mapper>

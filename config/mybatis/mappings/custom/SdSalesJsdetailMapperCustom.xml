@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdSalesJsdetailMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSalesJsdetailCustom"
+             extends="com.zhl.oa.mapper.SdJsdetailMapper.BaseResultMap">
+    <result column="area_name" property="areaName" jdbcType="NVARCHAR" />
+  </resultMap>
+
+  <select id="selectJsMDetails" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdSalesJsdetailCustom">
+    select s.sort1 area_name, area, year_month, contract_no, tnum, mnum, dt_money, out_date from sd_sales_jsdetail j
+    inner join sortonehy s on j.area = s.ord
+    where j.type = #{type} and j.year_month = #{yearMonth} and j.area = #{area} and j.del = 1
+  </select>
+
+
+  <select id="selectJsQDetails" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdSalesJsdetailCustom">
+    select s.sort1 area_name, area, year_month, contract_no, tnum, mnum, dt_money, out_date from sd_sales_jsdetail j
+      inner join sortonehy s on j.area = s.ord
+    where j.type = #{type} and j.area = #{area} and j.del = 1
+    order by j.id
+  </select>
+</mapper>

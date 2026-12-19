@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.KuoutMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.KuoutCustom" extends="com.zhl.oa.mapper.KuoutMapper.BaseResultMap">
+    <result column="sqName" property="sqName" jdbcType="NVARCHAR" />
+    <result column="lldw" property="lldw" jdbcType="NVARCHAR" />
+  </resultMap>
+  <select id="selectMaxCkbh" parameterType="string" resultType="string">
+    select max(ckbh) from kuout where ckbh like '%'+#{ckbh}+'%'
+  </select>
+
+  <select id="selectKuoutList" resultType="com.zhl.oa.model.KuoutCustom" parameterType="com.zhl.oa.model.KuoutCustom">
+    select k.ord, k.ckbh, k.title, k.complete1, k.status, k.date7, k.date3, g.name sqName, s.sort1 lldw, k.intro, k.cateid from kuout k
+      inner join gate g on k.cateid = g.ord
+      inner join sortonehy s on s.ord = k.zdy5
+    <where>
+      k.del= #{del}
+      <if test="complete1 != null and complete1 != ''">and k.complete1 = #{complete1}</if>
+      <if test="status != null and status != ''">and k.status = #{status}</if>
+      <if test="ord != null and ord != ''">and k.ord = #{ord}</if>
+      <if test="roleStr != '0'.toString">and k.cateid in
+        <foreach collection="roleList" item="roleList" separator="," open="(" close=")">#{roleList}</foreach>
+      </if>
+    </where>
+    order by k.ord desc
+  </select>
+
+  <select id="selectKuoutSqDetails" parameterType="com.zhl.oa.model.KuoutCustom" resultType="com.zhl.oa.model.KuoutCustom">
+    select p.title pName, p.type1 pType, p.order1 pNo, u.sort1 pUnit, l.num1 sqNum, l.id klId, l.ord pId from kuoutlist l
+    inner join sortonehy u on u.ord = l.unit
+    inner join product p on p.ord = l.ord
+    where kuout = #{ord} and l.del = 1
+  </select>
+
+  <select id="selectSumKuByOrd" parameterType="int" resultType="java.util.Map">
+    select k.ck ckOrd, c.sort1 ck, sum(num2) sumKu, s.sort1 pUnit from ku k
+      inner join sortck c on c.ord = k.ck
+      inner join sortonehy s on s.ord = k.unit
+    where k.ord  = #{ord} and num2 > 0
+    group by c.sort1, k.ck, s.sort1
+  </select>
+</mapper>

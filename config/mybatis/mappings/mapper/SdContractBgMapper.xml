@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdContractBgMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdContractBg" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="contract_id" property="contractId" jdbcType="INTEGER" />
+        <result column="cont_list_id" property="contListId" jdbcType="INTEGER" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="type" property="type" jdbcType="INTEGER" />
+        <result column="fqr" property="fqr" jdbcType="NVARCHAR" />
+        <result column="xsnq" property="xsnq" jdbcType="NVARCHAR" />
+        <result column="xszj" property="xszj" jdbcType="NVARCHAR" />
+        <result column="zjl" property="zjl" jdbcType="NVARCHAR" />
+        <result column="ggry" property="ggry" jdbcType="NVARCHAR" />
+        <result column="scry" property="scry" jdbcType="NVARCHAR" />
+        <result column="sqdate" property="sqdate" jdbcType="TIMESTAMP" />
+        <result column="tgdate" property="tgdate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, contract_id, cont_list_id, version, type, fqr, xsnq, xszj, zjl, ggry, scry, sqdate, tgdate
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_contract_bg
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_contract_bg
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdContractBg" >
+        insert into sd_contract_bg (id, contract_id, cont_list_id, version,
+            type, fqr, xsnq, 
+            xszj, zjl, ggry, 
+            scry, sqdate, tgdate
+            )
+        values (#{id,jdbcType=INTEGER}, #{contractId,jdbcType=INTEGER}, #{version,jdbcType=INTEGER}, #{contListId,jdbcType=INTEGER},
+            #{type,jdbcType=INTEGER}, #{fqr,jdbcType=NVARCHAR}, #{xsnq,jdbcType=NVARCHAR}, 
+            #{xszj,jdbcType=NVARCHAR}, #{zjl,jdbcType=NVARCHAR}, #{ggry,jdbcType=NVARCHAR}, 
+            #{scry,jdbcType=NVARCHAR}, #{sqdate,jdbcType=TIMESTAMP}, #{tgdate,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdContractBg" >
+        insert into sd_contract_bg
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="contractId != null" >
+                contract_id,
+            </if>
+            <if test="contListId != null" >
+                cont_list_id,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="type != null" >
+                type,
+            </if>
+            <if test="fqr != null" >
+                fqr,
+            </if>
+            <if test="xsnq != null" >
+                xsnq,
+            </if>
+            <if test="xszj != null" >
+                xszj,
+            </if>
+            <if test="zjl != null" >
+                zjl,
+            </if>
+            <if test="ggry != null" >
+                ggry,
+            </if>
+            <if test="scry != null" >
+                scry,
+            </if>
+            <if test="sqdate != null" >
+                sqdate,
+            </if>
+            <if test="tgdate != null" >
+                tgdate,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="contractId != null" >
+                #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="contListId != null" >
+                #{contListId,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="type != null" >
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="fqr != null" >
+                #{fqr,jdbcType=NVARCHAR},
+            </if>
+            <if test="xsnq != null" >
+                #{xsnq,jdbcType=NVARCHAR},
+            </if>
+            <if test="xszj != null" >
+                #{xszj,jdbcType=NVARCHAR},
+            </if>
+            <if test="zjl != null" >
+                #{zjl,jdbcType=NVARCHAR},
+            </if>
+            <if test="ggry != null" >
+                #{ggry,jdbcType=NVARCHAR},
+            </if>
+            <if test="scry != null" >
+                #{scry,jdbcType=NVARCHAR},
+            </if>
+            <if test="sqdate != null" >
+                #{sqdate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="tgdate != null" >
+                #{tgdate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdContractBg" >
+        update sd_contract_bg
+        <set >
+            <if test="contractId != null" >
+                contract_id = #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="contListId != null" >
+                cont_list_id = #{contListId,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                type = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="type != null" >
+                type = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="fqr != null" >
+                fqr = #{fqr,jdbcType=NVARCHAR},
+            </if>
+            <if test="xsnq != null" >
+                xsnq = #{xsnq,jdbcType=NVARCHAR},
+            </if>
+            <if test="xszj != null" >
+                xszj = #{xszj,jdbcType=NVARCHAR},
+            </if>
+            <if test="zjl != null" >
+                zjl = #{zjl,jdbcType=NVARCHAR},
+            </if>
+            <if test="ggry != null" >
+                ggry = #{ggry,jdbcType=NVARCHAR},
+            </if>
+            <if test="scry != null" >
+                scry = #{scry,jdbcType=NVARCHAR},
+            </if>
+            <if test="sqdate != null" >
+                sqdate = #{sqdate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="tgdate != null" >
+                tgdate = #{tgdate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdContractBg" >
+        update sd_contract_bg
+        set contract_id = #{contractId,jdbcType=INTEGER},
+            cont_list_id = #{contListId,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            type = #{type,jdbcType=INTEGER},
+            fqr = #{fqr,jdbcType=NVARCHAR},
+            xsnq = #{xsnq,jdbcType=NVARCHAR},
+            xszj = #{xszj,jdbcType=NVARCHAR},
+            zjl = #{zjl,jdbcType=NVARCHAR},
+            ggry = #{ggry,jdbcType=NVARCHAR},
+            scry = #{scry,jdbcType=NVARCHAR},
+            sqdate = #{sqdate,jdbcType=TIMESTAMP},
+            tgdate = #{tgdate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

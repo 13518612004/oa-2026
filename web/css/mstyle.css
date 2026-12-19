@@ -1,0 +1,206 @@
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p,
+	blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn,
+	em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup,
+	tt, var, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table,
+	caption, tbody, tfoot, thead, tr, th, td {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	font-weight: inherit;
+	font-style: inherit;
+	font-size: 100%;
+	font-family: inherit;
+	vertical-align: baseline;
+}
+
+body {
+	text-align: center;
+	color: #2f332a;
+	font: 15px/21px Arial, Helvetica, simsun, sans-serif;
+	background: #f0f6e4 \9;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: #2f332a;
+	font-weight: bold;
+	font-family: Helvetica, Arial, sans-serif;
+	padding-bottom: 5px;
+}
+
+h1 {
+	font-size: 24px;
+	line-height: 34px;
+	text-align: center;
+}
+
+h2 {
+	font-size: 14px;
+	line-height: 24px;
+	padding-top: 5px;
+}
+
+h6 {
+	font-weight: normal;
+	font-size: 12px;
+	letter-spacing: 1px;
+	line-height: 24px;
+	text-align: center;
+}
+
+input.radio {
+	margin: 0 2px 0 8px;
+}
+
+input.radio.first {
+	margin-left: 0;
+}
+
+input.empty {
+	color: lightgray;
+}
+
+code {
+	color: #2f332a;
+}
+
+li {
+	list-style: circle;
+	font-size: 12px;
+}
+
+li.title {
+	list-style: none;
+}
+
+ul.list {
+	margin-left: 17px;
+}
+
+/* ruler */
+div.ruler {
+	height: 20px;
+	width: 220px;
+	background-color: #f0f6e4;
+	border: 1px solid #333;
+	margin-bottom: 5px;
+	cursor: pointer
+}
+
+a {
+	text-decoration: none;
+	color: black;
+}
+
+/* button */
+.button {
+	width: 140px;
+	line-height: 38px;
+	text-align: center;
+	font-weight: bold;
+	color: #fff;
+	text-shadow: 1px 1px 1px #333;
+	border-radius: 5px;
+	margin: 0 20px 20px 0;
+	position: relative;
+	overflow: hidden;
+}
+
+.button.red {
+	border: 1px solid #b42323;
+	box-shadow: 0 1px 2px #e99494 inset, 0 -1px 0 #954b4b inset, 0 -2px 3px
+		#e99494 inset;
+	background: -webkit-linear-gradient(top, #d53939, #b92929);
+	background: -moz-linear-gradient(top, #d53939, #b92929);
+	background: linear-gradient(top, #d53939, #b92929);
+}
+
+/*水平渐变 */
+.grad {
+	background: -webkit-linear-gradient(left, #95D2FF, #ffffff);
+	/* Safari 5.1 - 6.0 */
+	background: -o-linear-gradient(right, #95D2FF, #ffffff);
+	/* Opera 11.1 - 12.0 */
+	background: -moz-linear-gradient(right, #95D2FF, #ffffff);
+	/* Firefox 3.6 - 15 */
+	background: linear-gradient(to right, #95D2FF, #ffffff);
+	/* 标准的语法（必须放在最后） */
+	font-size: 12px;
+	padding-left: 5px;
+	font-weight: bold;
+	padding-left: 5px;
+}
+
+/*字体加粗*/
+.fb {
+	font-size: 1em;
+	font-weight: bold;
+}
+
+/*垂直渐变 */
+.vert {
+	background: -webkit-linear-gradient(#95D2FF, #ffffff);
+	/* Safari 5.1 - 6.0 */
+	background: -o-linear-gradient(#95D2FF, #ffffff);
+	/* Opera 11.1 - 12.0 */
+	background: -moz-linear-gradient(#95D2FF, #ffffff);
+	/* Firefox 3.6 - 15 */
+	background: linear-gradient(#95D2FF, #ffffff); /* 标准的语法（必须放在最后） */
+	text-align: center;
+	font-weight: bold;
+}
+
+table {
+	margin: 20px; /* 外边距50px */
+	border-collapse: collapse; /* 合并为单一的边框线 */
+}
+
+table tr {
+	height: 25px;
+}
+
+table tr td {
+	/* 		border: 1px solid #C0CCDD; */
+	vertical-align: middle;
+	padding: 10px;
+	border: 1px solid #95D2FF;
+}
+
+table tbody {
+	padding: 5px;
+/* 	font-size: 12px; */
+}
+
+.main {
+	font-size:1em;
+	width: 99.5%;
+	margin: auto;
+	border: 1px solid #95D2FF;
+	overflow: auto;
+	height: 99.5%;
+	background: #fff;
+	position: relative;
+	overflow: hidden;
+}
+
+.msg {
+	position: absolute;
+	z-index: 100;
+	width: 600px;
+	height: 20px;
+	color: red;
+	margin: 0 auto;
+	display: block;
+	left: 100%;
+	top: 80px;
+}
+
+.red {
+	color: red;
+}
+.bold {
+	font-weight: bold;
+}
+
+/*table各行变色*/
+tr:nth-child(2n) {background:#E9E9E9;}

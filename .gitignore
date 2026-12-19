@@ -1,0 +1,5 @@
+out/
+logs/
+.idea/
+*.iml
+web/WEB-INF/classes/

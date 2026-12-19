@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdTcyyPlanMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdTcyyPlan" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="capacity" property="capacity" jdbcType="DOUBLE" />
+        <result column="yy_plan" property="yyPlan" jdbcType="DOUBLE" />
+        <result column="plan_date" property="planDate" jdbcType="DATE" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, capacity, yy_plan, plan_date, del, create_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_tcyy_plan
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_tcyy_plan
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdTcyyPlan" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_tcyy_plan ( capacity, yy_plan,             plan_date, del, create_date
+            )
+        values ( #{capacity,jdbcType=DOUBLE}, #{yyPlan,jdbcType=DOUBLE},             #{planDate,jdbcType=DATE}, #{del,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdTcyyPlan" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_tcyy_plan
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="capacity != null" >
+                capacity,
+            </if>
+            <if test="yyPlan != null" >
+                yy_plan,
+            </if>
+            <if test="planDate != null" >
+                plan_date,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="capacity != null" >
+                #{capacity,jdbcType=DOUBLE},
+            </if>
+            <if test="yyPlan != null" >
+                #{yyPlan,jdbcType=DOUBLE},
+            </if>
+            <if test="planDate != null" >
+                #{planDate,jdbcType=DATE},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdTcyyPlan" >
+        update sd_tcyy_plan
+        <set >
+            <if test="capacity != null" >
+                capacity = #{capacity,jdbcType=DOUBLE},
+            </if>
+            <if test="yyPlan != null" >
+                yy_plan = #{yyPlan,jdbcType=DOUBLE},
+            </if>
+            <if test="planDate != null" >
+                plan_date = #{planDate,jdbcType=DATE},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdTcyyPlan" >
+        update sd_tcyy_plan
+        set capacity = #{capacity,jdbcType=DOUBLE},
+            yy_plan = #{yyPlan,jdbcType=DOUBLE},
+            plan_date = #{planDate,jdbcType=DATE},
+            del = #{del,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdYssyListMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdYssyList" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="yssy_id" property="yssyId" jdbcType="INTEGER" />
+        <result column="money" property="money" jdbcType="DECIMAL" />
+        <result column="ys_id" property="ysId" jdbcType="INTEGER" />
+        <result column="contract_id" property="contractId" jdbcType="INTEGER" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="type1" property="type1" jdbcType="INTEGER" />
+        <result column="use_type" property="useType" jdbcType="INTEGER" />
+        <result column="isuse" property="isuse" jdbcType="INTEGER" />
+        <result column="use_uid" property="useUid" jdbcType="INTEGER" />
+        <result column="use_date" property="useDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+        <result column="sysbz" property="sysbz" jdbcType="NVARCHAR" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, yssy_id, money, ys_id, contract_id, status, del, create_uid, create_date, type1, 
+        use_type, isuse, use_uid, use_date, update_uid, update_date, sysbz
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_yssy_list
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_yssy_list
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdYssyList" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_yssy_list ( yssy_id, money, 
+            ys_id, contract_id, status, 
+            del, create_uid, create_date, 
+            type1, use_type, isuse, 
+            use_uid, use_date, update_uid, 
+            update_date, sysbz)
+        values ( #{yssyId,jdbcType=INTEGER}, #{money,jdbcType=DECIMAL}, 
+            #{ysId,jdbcType=INTEGER}, #{contractId,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, 
+            #{del,jdbcType=INTEGER}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, 
+            #{type1,jdbcType=INTEGER}, #{useType,jdbcType=INTEGER}, #{isuse,jdbcType=INTEGER}, 
+            #{useUid,jdbcType=INTEGER}, #{useDate,jdbcType=TIMESTAMP}, #{updateUid,jdbcType=INTEGER}, 
+            #{updateDate,jdbcType=TIMESTAMP}, #{sysbz,jdbcType=NVARCHAR})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdYssyList" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_yssy_list
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="yssyId != null" >
+                yssy_id,
+            </if>
+            <if test="money != null" >
+                money,
+            </if>
+            <if test="ysId != null" >
+                ys_id,
+            </if>
+            <if test="contractId != null" >
+                contract_id,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="type1 != null" >
+                type1,
+            </if>
+            <if test="useType != null" >
+                use_type,
+            </if>
+            <if test="isuse != null" >
+                isuse,
+            </if>
+            <if test="useUid != null" >
+                use_uid,
+            </if>
+            <if test="useDate != null" >
+                use_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+            <if test="sysbz != null" >
+                sysbz,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="yssyId != null" >
+                #{yssyId,jdbcType=INTEGER},
+            </if>
+            <if test="money != null" >
+                #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="ysId != null" >
+                #{ysId,jdbcType=INTEGER},
+            </if>
+            <if test="contractId != null" >
+                #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="type1 != null" >
+                #{type1,jdbcType=INTEGER},
+            </if>
+            <if test="useType != null" >
+                #{useType,jdbcType=INTEGER},
+            </if>
+            <if test="isuse != null" >
+                #{isuse,jdbcType=INTEGER},
+            </if>
+            <if test="useUid != null" >
+                #{useUid,jdbcType=INTEGER},
+            </if>
+            <if test="useDate != null" >
+                #{useDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="sysbz != null" >
+                #{sysbz,jdbcType=NVARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdYssyList" >
+        update sd_yssy_list
+        <set >
+            <if test="yssyId != null" >
+                yssy_id = #{yssyId,jdbcType=INTEGER},
+            </if>
+            <if test="money != null" >
+                money = #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="ysId != null" >
+                ys_id = #{ysId,jdbcType=INTEGER},
+            </if>
+            <if test="contractId != null" >
+                contract_id = #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="type1 != null" >
+                type1 = #{type1,jdbcType=INTEGER},
+            </if>
+            <if test="useType != null" >
+                use_type = #{useType,jdbcType=INTEGER},
+            </if>
+            <if test="isuse != null" >
+                isuse = #{isuse,jdbcType=INTEGER},
+            </if>
+            <if test="useUid != null" >
+                use_uid = #{useUid,jdbcType=INTEGER},
+            </if>
+            <if test="useDate != null" >
+                use_date = #{useDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="sysbz != null" >
+                sysbz = #{sysbz,jdbcType=NVARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdYssyList" >
+        update sd_yssy_list
+        set yssy_id = #{yssyId,jdbcType=INTEGER},
+            money = #{money,jdbcType=DECIMAL},
+            ys_id = #{ysId,jdbcType=INTEGER},
+            contract_id = #{contractId,jdbcType=INTEGER},
+            status = #{status,jdbcType=INTEGER},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            type1 = #{type1,jdbcType=INTEGER},
+            use_type = #{useType,jdbcType=INTEGER},
+            isuse = #{isuse,jdbcType=INTEGER},
+            use_uid = #{useUid,jdbcType=INTEGER},
+            use_date = #{useDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP},
+            sysbz = #{sysbz,jdbcType=NVARCHAR}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

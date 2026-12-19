@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdVisitMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdVisit" >
+        <id column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="session_id" property="sessionId" jdbcType="NVARCHAR" />
+        <result column="username" property="username" jdbcType="NVARCHAR" />
+        <result column="name" property="name" jdbcType="NVARCHAR" />
+        <result column="uri" property="uri" jdbcType="NVARCHAR" />
+        <result column="ip" property="ip" jdbcType="NVARCHAR" />
+        <result column="visit_date" property="visitDate" jdbcType="NVARCHAR" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        ord, session_id, username, name, uri, ip, visit_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_visit
+        where ord = #{ord,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_visit
+        where ord = #{ord,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdVisit" >
+        insert into sd_visit (session_id, username,
+            name, uri, ip, 
+            visit_date)
+        values (#{sessionId,jdbcType=NVARCHAR}, #{username,jdbcType=NVARCHAR},
+            #{name,jdbcType=NVARCHAR}, #{uri,jdbcType=NVARCHAR}, #{ip,jdbcType=NVARCHAR}, 
+            #{visitDate,jdbcType=NVARCHAR})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdVisit" >
+        insert into sd_visit
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="sessionId != null" >
+                session_id,
+            </if>
+            <if test="username != null" >
+                username,
+            </if>
+            <if test="name != null" >
+                name,
+            </if>
+            <if test="uri != null" >
+                uri,
+            </if>
+            <if test="ip != null" >
+                ip,
+            </if>
+            <if test="visitDate != null" >
+                visit_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="sessionId != null" >
+                #{sessionId,jdbcType=NVARCHAR},
+            </if>
+            <if test="username != null" >
+                #{username,jdbcType=NVARCHAR},
+            </if>
+            <if test="name != null" >
+                #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="uri != null" >
+                #{uri,jdbcType=NVARCHAR},
+            </if>
+            <if test="ip != null" >
+                #{ip,jdbcType=NVARCHAR},
+            </if>
+            <if test="visitDate != null" >
+                #{visitDate,jdbcType=NVARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdVisit" >
+        update sd_visit
+        <set >
+            <if test="sessionId != null" >
+                session_id = #{sessionId,jdbcType=NVARCHAR},
+            </if>
+            <if test="username != null" >
+                username = #{username,jdbcType=NVARCHAR},
+            </if>
+            <if test="name != null" >
+                name = #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="uri != null" >
+                uri = #{uri,jdbcType=NVARCHAR},
+            </if>
+            <if test="ip != null" >
+                ip = #{ip,jdbcType=NVARCHAR},
+            </if>
+            <if test="visitDate != null" >
+                visit_date = #{visitDate,jdbcType=NVARCHAR},
+            </if>
+        </set>
+        where ord = #{ord,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdVisit" >
+        update sd_visit
+        set session_id = #{sessionId,jdbcType=NVARCHAR},
+            username = #{username,jdbcType=NVARCHAR},
+            name = #{name,jdbcType=NVARCHAR},
+            uri = #{uri,jdbcType=NVARCHAR},
+            ip = #{ip,jdbcType=NVARCHAR},
+            visit_date = #{visitDate,jdbcType=NVARCHAR}
+        where ord = #{ord,jdbcType=INTEGER}
+    </update>
+</mapper>

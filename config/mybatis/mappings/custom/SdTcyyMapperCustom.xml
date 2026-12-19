@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdTcyyMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdTcyyCustom" extends="com.zhl.oa.mapper.SdTcyyMapper.BaseResultMap">
+    <result column="areaName" property="areaName" jdbcType="NVARCHAR" />
+    <result column="contract_no" property="contractNo" jdbcType="NVARCHAR" />
+    <result column="gcys" property="gcys" jdbcType="NVARCHAR" />
+    <result column="trans" property="trans" jdbcType="INTEGER" />
+    <result column="con_list_id" property="conListId" jdbcType="INTEGER" />
+    <result column="companyName" property="companyName" jdbcType="NVARCHAR" />
+    <result column="salesUser" property="salesUser" jdbcType="NVARCHAR" />
+    <result column="zpstatus" property="zpstatus" jdbcType="INTEGER" />
+
+    <result column="create_user" property="createUser" jdbcType="NVARCHAR" />
+    <result column="pg_date" property="pgDate" jdbcType="TIMESTAMP" />
+
+    <!--新增仓库名称 240914-->
+    <result column="ck_name" property="ckName" jdbcType="NVARCHAR" />
+
+    <!--新增车型251227-->
+    <result column="typeName" property="typeName" jdbcType="NVARCHAR" />
+  </resultMap>
+
+  <select id="selectById" resultMap="BaseResultMap" parameterType="int">
+    select * from sd_tcyy where id = #{id} and del = 1
+  </select>
+  <select id="selectByContractId" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_tcyy where contract_id = #{contractId} and del = 1
+  </select>
+
+  <select id="selectAllYY" parameterType="com.zhl.oa.model.SdTcyyCustom" resultMap="BaseResultMap">
+    select ct.name typeName, z.status zpstatus, t.id,  l.id con_list_id, yy_date, s.sort1 areaName, c.contract_no, o1.pname gcys, c.trans, d.name companyName, g.name salesUser, tc_type, t.status, t.remark,
+          z.pg_date, g1.name create_user, t.create_date
+    <if test="inku == '1'.toString()">
+      ,ck.sort1 ck_name
+    </if>
+    from sd_tcyy t
+      inner join sd_contract c on c.id = t.contract_id
+      left join sd_contract_list l on c.id = l.contract_id
+      left join sd_option o1 on o1.id = l.gcys
+      left join sortonehy s on s.ord = c.area
+      left join tel d on d.ord = l.company
+      left join gate g on g.ord = l.sales_uid
+      left join sd_zppgd z on z.yy_id = t.id
+      left join gate g1 on g1.ord = z.create_uid
+      left join sd_car_type ct on ct.id = c.type_id
+
+    <if test="inku == '1'.toString()">
+      left join ku u on u.xlh = c.contract_no and u.num2 = 1 and xlh &lt;&gt; ''
+      left join sortck ck on ck.id = u.ck
+    </if>
+
+    <where>
+      t.del = 1 and c.del = 1
+      <if test="contractNo != null and contractNo != ''">and c.contract_no like '%'+#{contractNo}+'%'</if>
+      <if test="ckName != null and ckName != ''">and ck.sort1 like '%'+#{ckName}+'%'</if>
+      <if test="areaName != null and areaName != ''">and s.sort1 like '%'+#{areaName}+'%'</if>
+      <if test="status != null and status != ''">and t.status = #{status}</if>
+      <if test="pgStatus != null and pgStatus != ''">and z.status = #{pgStatus}</if>
+      <if test="yyDateB != null and yyDateB != ''">and yy_date &gt;= #{yyDateB}</if>
+      <if test="yyDateE != null and yyDateE != ''">and yy_date &lt;= #{yyDateE}</if>
+      <if test="pgDateB != null and pgDateB != ''">and pg_date &gt;= #{pgDateB}</if>
+      <if test="pgDateE != null and pgDateE != ''">and pg_date &lt;= #{pgDateE}</if>
+
+      and c.id
+      <if test="inku != '1'.toString()">not</if>
+      in (
+      select c.id from ku k
+      inner join sd_contract c on c.contract_no = k.xlh
+      where num2 = 1 and xlh &lt;&gt; '' and c.del = 1
+      )
+    </where>
+    order by ${orderBy} desc
+  </select>
+
+  <select id="selectTcyyPlan">
+
+  </select>
+</mapper>

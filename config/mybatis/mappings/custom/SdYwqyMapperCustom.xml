@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdYwqyMapperCustom" >
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdYwqyCustom" >
+    <id column="id" property="id" jdbcType="INTEGER" />
+    <result column="area" property="area" jdbcType="INTEGER" />
+    <result column="uid" property="uid" jdbcType="INTEGER" />
+    <result column="nwx" property="nwx" jdbcType="INTEGER" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="bz" property="bz" jdbcType="NVARCHAR" />
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    
+    <result column="qy" property="qy" jdbcType="NVARCHAR" />
+    <result column="aid" property="aid" jdbcType="NVARCHAR" />
+  </resultMap>
+  
+  <select id="selectQy" parameterType="int" resultMap="BaseResultMap">
+   select cast(area as nvarchar) + '-'+ cast(id1 as nvarchar) aid , uid, sort1 as qy from sd_ywqy y
+    left join sortonehy s on y.area = s.ord
+    <where>
+      y.del = 1   
+      <if test="uid != 0 ">and y.uid = #{uid}</if>
+    </where>
+  </select>
+
+  <!-- 根据id查询 -->
+  <select id="selectAreaIds" parameterType="int" resultType="string">
+    select area from sd_ywqy where uid = #{uid} and kc = 1
+  </select>
+</mapper>

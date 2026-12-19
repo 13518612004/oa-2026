@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SortonehyMapperCustom" >
+	<select id="selectUnits" resultType="com.zhl.oa.model.Sortonehy">
+		select id,sort1 from sortonehy where gate2 = 61 order by gate1 desc
+	</select>
+	
+	<!-- 根据分类查询 -->
+	<select id="selectByGate2" resultType="com.zhl.oa.model.Sortonehy" parameterType="int">
+		select * from sortonehy 
+		where gate2 = #{gate2} and del = 1 
+		order by id1
+	</select>
+	
+	<!-- 查询库存区域 -->
+	<select id="selectAreaForKucun" resultType="com.zhl.oa.model.Sortonehy">
+		select distinct s.id, s.ord, s.sort1 ,s.gate1 from sd_contract c 
+			left join sortonehy s on s.ord = c.area
+		where contract_no in(
+			select xlh from ku where ( len(xlh) = 11 or xlh like 'D%') and num2 = 1 )
+		order by s.gate1 desc
+	</select>
+	
+	<!-- 根据条件查询 -->
+	<select id="selectByParam" resultType="com.zhl.oa.model.Sortonehy" parameterType="com.zhl.oa.model.Sortonehy">
+		select * from sortonehy 
+		<where>
+			<if test="gate2 != null and gate2 != ''">gate2 = #{gate2}</if>
+			<if test="color != null and color != ''"> and color = #{color}</if>
+		</where>
+		order by gate1 desc
+	</select>
+	
+	<!-- 修改单位排序 -->
+	<update id="updateGate1" parameterType="int">update sortonehy set gate1 = gate1 + 1 where id = #{id}</update>
+
+	<!--查询所在部门-->
+	<select id="selectDept" parameterType="int" resultType="com.zhl.oa.model.Sortonehy">
+		select s.ord, s.sort1 from sd_gate_dep d inner join sortonehy s on d.sid = s.ord where d.gid = #{ord} and d.del = 1
+	</select>
+
+	<select id="selectOutType" resultType="com.zhl.oa.model.Sortonehy">
+		select ord,sort1 from sortonehy where gate2 = 4502 order by gate1 desc
+	</select>
+
+	<select id="selectLldw" resultType="com.zhl.oa.model.Sortonehy">
+		select ord,sort1 from sortonehy where gate2 = 4501 and del = 1 order by gate1 desc
+	</select>
+</mapper>

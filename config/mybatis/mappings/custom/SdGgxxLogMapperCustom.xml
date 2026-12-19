@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdGgxxLogMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdGgxxLog" extends="com.zhl.oa.mapper.SdGgxxLogMapper.BaseResultMap">
+
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, ggxx_id, ggxh, zj, hx, wxcc, zbzl, ggbz, status, vin, version, sp_uid, sp_date, sp_remark, create_uid,
+        create_date, del_uid, del_date
+    </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long">
+    select
+    <include refid="Base_Column_List"/>
+    from sd_ggxx_log
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from sd_ggxx_log
+        where id = #{id,jdbcType=BIGINT}
+    </delete>
+
+  <insert id="insert" parameterType="com.zhl.oa.model.SdGgxxLog">
+        insert into sd_ggxx_log (ggxx_id, ggxh,
+            zj, hx, wxcc,
+            zbzl, ggbz, status, vin,
+            version, sp_uid, sp_date,
+            create_uid, create_date, del_uid,
+            del_date)
+        values (#{ggxxId,jdbcType=INTEGER}, #{ggxh,jdbcType=NVARCHAR},
+            #{zj,jdbcType=NVARCHAR}, #{hx,jdbcType=NVARCHAR}, #{wxcc,jdbcType=NVARCHAR},
+            #{zbzl,jdbcType=NVARCHAR}, #{ggbz,jdbcType=NVARCHAR}, #{status,jdbcType=INTEGER}, #{vin,jdbcType=NVARCHAR},
+            #{version,jdbcType=INTEGER}, #{spUid,jdbcType=INTEGER}, #{spDate,jdbcType=TIMESTAMP},
+            #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, #{delUid,jdbcType=INTEGER},
+            #{delDate,jdbcType=TIMESTAMP})
+    </insert>
+
+  <insert id="insertSelective" parameterType="com.zhl.oa.model.SdGgxxLog">
+    insert into sd_ggxx_log
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="ggxxId != null">
+        ggxx_id,
+      </if>
+      <if test="ggxh != null">
+        ggxh,
+      </if>
+      <if test="zj != null">
+        zj,
+      </if>
+      <if test="hx != null">
+        hx,
+      </if>
+      <if test="wxcc != null">
+        wxcc,
+      </if>
+      <if test="zbzl != null">
+        zbzl,
+      </if>
+      <if test="ggbz != null">
+        ggbz,
+      </if>
+      <if test="status != null">
+      status,
+      </if>
+      <if test="vin != null">
+        vin,
+      </if>
+      <if test="version != null">
+        version,
+      </if>
+      <if test="spUid != null">
+        sp_uid,
+      </if>
+      <if test="spDate != null">
+        sp_date,
+      </if>
+      <if test="createUid != null">
+        create_uid,
+      </if>
+      <if test="createDate != null">
+        create_date,
+      </if>
+      <if test="delUid != null">
+        del_uid,
+      </if>
+      <if test="delDate != null">
+        del_date,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="ggxxId != null">
+        #{ggxxId,jdbcType=INTEGER},
+      </if>
+      <if test="ggxh != null">
+        #{ggxh,jdbcType=NVARCHAR},
+      </if>
+      <if test="zj != null">
+        #{zj,jdbcType=NVARCHAR},
+      </if>
+      <if test="hx != null">
+        #{hx,jdbcType=NVARCHAR},
+      </if>
+      <if test="wxcc != null">
+        #{wxcc,jdbcType=NVARCHAR},
+      </if>
+      <if test="zbzl != null">
+        #{zbzl,jdbcType=NVARCHAR},
+      </if>
+      <if test="ggbz != null">
+        #{ggbz,jdbcType=NVARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="vin != null">
+        #{vin,jdbcType=NVARCHAR},
+      </if>
+      <if test="version != null">
+        #{version,jdbcType=INTEGER},
+      </if>
+      <if test="spUid != null">
+        #{spUid,jdbcType=INTEGER},
+      </if>
+      <if test="spDate != null">
+        #{spDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUid != null">
+        #{createUid,jdbcType=INTEGER},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="delUid != null">
+        #{delUid,jdbcType=INTEGER},
+      </if>
+      <if test="delDate != null">
+        #{delDate,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdGgxxLog">
+    update sd_ggxx_log
+    <set>
+      <if test="ggxxId != null">
+        ggxx_id = #{ggxxId,jdbcType=INTEGER},
+      </if>
+      <if test="ggxh != null">
+        ggxh = #{ggxh,jdbcType=NVARCHAR},
+      </if>
+      <if test="zj != null">
+        zj = #{zj,jdbcType=NVARCHAR},
+      </if>
+      <if test="hx != null">
+        hx = #{hx,jdbcType=NVARCHAR},
+      </if>
+      <if test="wxcc != null">
+        wxcc = #{wxcc,jdbcType=NVARCHAR},
+      </if>
+      <if test="zbzl != null">
+        zbzl = #{zbzl,jdbcType=NVARCHAR},
+      </if>
+      <if test="ggbz != null">
+        ggbz = #{ggbz,jdbcType=NVARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="vin != null">
+        vin = #{vin,jdbcType=NVARCHAR},
+      </if>
+      <if test="version != null">
+        version = #{version,jdbcType=INTEGER},
+      </if>
+      <if test="spUid != null">
+        sp_uid = #{spUid,jdbcType=INTEGER},
+      </if>
+      <if test="spDate != null">
+        sp_date = #{spDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUid != null">
+        create_uid = #{createUid,jdbcType=INTEGER},
+      </if>
+      <if test="createDate != null">
+        create_date = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="delUid != null">
+        del_uid = #{delUid,jdbcType=INTEGER},
+      </if>
+      <if test="delDate != null">
+        del_date = #{delDate,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdGgxxLog">
+        update sd_ggxx_log
+        set ggxx_id = #{ggxxId,jdbcType=INTEGER},
+            ggxh = #{ggxh,jdbcType=NVARCHAR},
+            zj = #{zj,jdbcType=NVARCHAR},
+            hx = #{hx,jdbcType=NVARCHAR},
+            wxcc = #{wxcc,jdbcType=NVARCHAR},
+            zbzl = #{zbzl,jdbcType=NVARCHAR},
+            ggbz = #{ggbz,jdbcType=NVARCHAR},
+            status = #{status,jdbcType=INTEGER},
+            vin = #{vin,jdbcType=NVARCHAR},
+            version = #{version,jdbcType=INTEGER},
+            sp_uid = #{spUid,jdbcType=INTEGER},
+            sp_date = #{spDate,jdbcType=TIMESTAMP},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            del_uid = #{delUid,jdbcType=INTEGER},
+            del_date = #{delDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+</mapper>

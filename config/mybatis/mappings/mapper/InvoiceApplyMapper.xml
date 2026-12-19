@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.InvoiceApplyMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.InvoiceApply" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="contract_id" property="contractId" jdbcType="INTEGER" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="temp_version" property="tempVersion" jdbcType="INTEGER" />
+        <result column="title" property="title" jdbcType="NVARCHAR" />
+        <result column="appointment_Date" property="appointmentDate" jdbcType="DATE" />
+        <result column="blp" property="blp" jdbcType="INTEGER" />
+        <result column="detail" property="detail" jdbcType="INTEGER" />
+        <result column="nature" property="nature" jdbcType="INTEGER" />
+        <result column="deposit" property="deposit" jdbcType="INTEGER" />
+        <result column="before_remark" property="beforeRemark" jdbcType="NVARCHAR" />
+        <result column="type1" property="type1" jdbcType="INTEGER" />
+        <result column="tax_amount" property="taxAmount" jdbcType="DECIMAL" />
+        <result column="handover" property="handover" jdbcType="INTEGER" />
+        <result column="address" property="address" jdbcType="NVARCHAR" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="tax_remark" property="taxRemark" jdbcType="NVARCHAR" />
+        <result column="check_users" property="checkUsers" jdbcType="NVARCHAR" />
+        <result column="step" property="step" jdbcType="INTEGER" />
+        <result column="invoice_uid" property="invoiceUid" jdbcType="INTEGER" />
+        <result column="invoice_date" property="invoiceDate" jdbcType="TIMESTAMP" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+        <result column="zf_remark" property="zfRemark" jdbcType="NVARCHAR" />
+        <result column="zf_uid" property="zfUid" jdbcType="INTEGER" />
+        <result column="zf_date" property="zfDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, contract_id, status, version, temp_version, title, appointment_Date, blp, detail, 
+        nature, deposit, before_remark, type1, tax_amount, handover, address, remark, tax_remark, 
+        check_users, step, invoice_uid, invoice_date, del, create_uid, create_date, update_uid, 
+        update_date, zf_remark, zf_uid, zf_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from invoice_apply
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from invoice_apply
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.InvoiceApply" keyProperty="id" useGeneratedKeys="true" >
+        insert into invoice_apply ( contract_id, status, 
+            version, temp_version, title, 
+            appointment_Date, blp, detail, 
+            nature, deposit, before_remark, 
+            type1, tax_amount, handover, 
+            address, remark, tax_remark, 
+            check_users, step, invoice_uid, 
+            invoice_date, del, create_uid, 
+            create_date, update_uid, update_date, 
+            zf_remark, zf_uid, zf_date
+            )
+        values ( #{contractId,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, 
+            #{version,jdbcType=INTEGER}, #{tempVersion,jdbcType=INTEGER}, #{title,jdbcType=NVARCHAR}, 
+            #{appointmentDate,jdbcType=DATE}, #{blp,jdbcType=INTEGER}, #{detail,jdbcType=INTEGER}, 
+            #{nature,jdbcType=INTEGER}, #{deposit,jdbcType=INTEGER}, #{beforeRemark,jdbcType=NVARCHAR}, 
+            #{type1,jdbcType=INTEGER}, #{taxAmount,jdbcType=DECIMAL}, #{handover,jdbcType=INTEGER}, 
+            #{address,jdbcType=NVARCHAR}, #{remark,jdbcType=NVARCHAR}, #{taxRemark,jdbcType=NVARCHAR}, 
+            #{checkUsers,jdbcType=NVARCHAR}, #{step,jdbcType=INTEGER}, #{invoiceUid,jdbcType=INTEGER}, 
+            #{invoiceDate,jdbcType=TIMESTAMP}, #{del,jdbcType=INTEGER}, #{createUid,jdbcType=INTEGER}, 
+            #{createDate,jdbcType=TIMESTAMP}, #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP}, 
+            #{zfRemark,jdbcType=NVARCHAR}, #{zfUid,jdbcType=INTEGER}, #{zfDate,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.InvoiceApply" keyProperty="id" useGeneratedKeys="true" >
+        insert into invoice_apply
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="contractId != null" >
+                contract_id,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="tempVersion != null" >
+                temp_version,
+            </if>
+            <if test="title != null" >
+                title,
+            </if>
+            <if test="appointmentDate != null" >
+                appointment_Date,
+            </if>
+            <if test="blp != null" >
+                blp,
+            </if>
+            <if test="detail != null" >
+                detail,
+            </if>
+            <if test="nature != null" >
+                nature,
+            </if>
+            <if test="deposit != null" >
+                deposit,
+            </if>
+            <if test="beforeRemark != null" >
+                before_remark,
+            </if>
+            <if test="type1 != null" >
+                type1,
+            </if>
+            <if test="taxAmount != null" >
+                tax_amount,
+            </if>
+            <if test="handover != null" >
+                handover,
+            </if>
+            <if test="address != null" >
+                address,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="taxRemark != null" >
+                tax_remark,
+            </if>
+            <if test="checkUsers != null" >
+                check_users,
+            </if>
+            <if test="step != null" >
+                step,
+            </if>
+            <if test="invoiceUid != null" >
+                invoice_uid,
+            </if>
+            <if test="invoiceDate != null" >
+                invoice_date,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+            <if test="zfRemark != null" >
+                zf_remark,
+            </if>
+            <if test="zfUid != null" >
+                zf_uid,
+            </if>
+            <if test="zfDate != null" >
+                zf_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="contractId != null" >
+                #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="tempVersion != null" >
+                #{tempVersion,jdbcType=INTEGER},
+            </if>
+            <if test="title != null" >
+                #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="appointmentDate != null" >
+                #{appointmentDate,jdbcType=DATE},
+            </if>
+            <if test="blp != null" >
+                #{blp,jdbcType=INTEGER},
+            </if>
+            <if test="detail != null" >
+                #{detail,jdbcType=INTEGER},
+            </if>
+            <if test="nature != null" >
+                #{nature,jdbcType=INTEGER},
+            </if>
+            <if test="deposit != null" >
+                #{deposit,jdbcType=INTEGER},
+            </if>
+            <if test="beforeRemark != null" >
+                #{beforeRemark,jdbcType=NVARCHAR},
+            </if>
+            <if test="type1 != null" >
+                #{type1,jdbcType=INTEGER},
+            </if>
+            <if test="taxAmount != null" >
+                #{taxAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="handover != null" >
+                #{handover,jdbcType=INTEGER},
+            </if>
+            <if test="address != null" >
+                #{address,jdbcType=NVARCHAR},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="taxRemark != null" >
+                #{taxRemark,jdbcType=NVARCHAR},
+            </if>
+            <if test="checkUsers != null" >
+                #{checkUsers,jdbcType=NVARCHAR},
+            </if>
+            <if test="step != null" >
+                #{step,jdbcType=INTEGER},
+            </if>
+            <if test="invoiceUid != null" >
+                #{invoiceUid,jdbcType=INTEGER},
+            </if>
+            <if test="invoiceDate != null" >
+                #{invoiceDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="zfRemark != null" >
+                #{zfRemark,jdbcType=NVARCHAR},
+            </if>
+            <if test="zfUid != null" >
+                #{zfUid,jdbcType=INTEGER},
+            </if>
+            <if test="zfDate != null" >
+                #{zfDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.InvoiceApply" >
+        update invoice_apply
+        <set >
+            <if test="contractId != null" >
+                contract_id = #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="tempVersion != null" >
+                temp_version = #{tempVersion,jdbcType=INTEGER},
+            </if>
+            <if test="title != null" >
+                title = #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="appointmentDate != null" >
+                appointment_Date = #{appointmentDate,jdbcType=DATE},
+            </if>
+            <if test="blp != null" >
+                blp = #{blp,jdbcType=INTEGER},
+            </if>
+            <if test="detail != null" >
+                detail = #{detail,jdbcType=INTEGER},
+            </if>
+            <if test="nature != null" >
+                nature = #{nature,jdbcType=INTEGER},
+            </if>
+            <if test="deposit != null" >
+                deposit = #{deposit,jdbcType=INTEGER},
+            </if>
+            <if test="beforeRemark != null" >
+                before_remark = #{beforeRemark,jdbcType=NVARCHAR},
+            </if>
+            <if test="type1 != null" >
+                type1 = #{type1,jdbcType=INTEGER},
+            </if>
+            <if test="taxAmount != null" >
+                tax_amount = #{taxAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="handover != null" >
+                handover = #{handover,jdbcType=INTEGER},
+            </if>
+            <if test="address != null" >
+                address = #{address,jdbcType=NVARCHAR},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="taxRemark != null" >
+                tax_remark = #{taxRemark,jdbcType=NVARCHAR},
+            </if>
+            <if test="checkUsers != null" >
+                check_users = #{checkUsers,jdbcType=NVARCHAR},
+            </if>
+            <if test="step != null" >
+                step = #{step,jdbcType=INTEGER},
+            </if>
+            <if test="invoiceUid != null" >
+                invoice_uid = #{invoiceUid,jdbcType=INTEGER},
+            </if>
+            <if test="invoiceDate != null" >
+                invoice_date = #{invoiceDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="zfRemark != null" >
+                zf_remark = #{zfRemark,jdbcType=NVARCHAR},
+            </if>
+            <if test="zfUid != null" >
+                zf_uid = #{zfUid,jdbcType=INTEGER},
+            </if>
+            <if test="zfDate != null" >
+                zf_date = #{zfDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.InvoiceApply" >
+        update invoice_apply
+        set contract_id = #{contractId,jdbcType=INTEGER},
+            status = #{status,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            temp_version = #{tempVersion,jdbcType=INTEGER},
+            title = #{title,jdbcType=NVARCHAR},
+            appointment_Date = #{appointmentDate,jdbcType=DATE},
+            blp = #{blp,jdbcType=INTEGER},
+            detail = #{detail,jdbcType=INTEGER},
+            nature = #{nature,jdbcType=INTEGER},
+            deposit = #{deposit,jdbcType=INTEGER},
+            before_remark = #{beforeRemark,jdbcType=NVARCHAR},
+            type1 = #{type1,jdbcType=INTEGER},
+            tax_amount = #{taxAmount,jdbcType=DECIMAL},
+            handover = #{handover,jdbcType=INTEGER},
+            address = #{address,jdbcType=NVARCHAR},
+            remark = #{remark,jdbcType=NVARCHAR},
+            tax_remark = #{taxRemark,jdbcType=NVARCHAR},
+            check_users = #{checkUsers,jdbcType=NVARCHAR},
+            step = #{step,jdbcType=INTEGER},
+            invoice_uid = #{invoiceUid,jdbcType=INTEGER},
+            invoice_date = #{invoiceDate,jdbcType=TIMESTAMP},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP},
+            zf_remark = #{zfRemark,jdbcType=NVARCHAR},
+            zf_uid = #{zfUid,jdbcType=INTEGER},
+            zf_date = #{zfDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

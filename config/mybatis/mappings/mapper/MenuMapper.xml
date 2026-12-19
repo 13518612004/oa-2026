@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.MenuMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.Menu" >
+        <result column="id" property="id" jdbcType="INTEGER" />
+        <result column="id1" property="id1" jdbcType="INTEGER" />
+        <result column="menuname" property="menuname" jdbcType="NVARCHAR" />
+        <result column="gate1" property="gate1" jdbcType="INTEGER" />
+        <result column="gate2" property="gate2" jdbcType="INTEGER" />
+        <result column="priceMode" property="pricemode" jdbcType="INTEGER" />
+        <result column="toproduct" property="toproduct" jdbcType="INTEGER" />
+        <result column="User_List" property="userList" jdbcType="NVARCHAR" />
+        <result column="hasChild" property="haschild" jdbcType="INTEGER" />
+        <result column="ProToSame" property="protosame" jdbcType="INTEGER" />
+        <result column="User_List1" property="userList1" jdbcType="VARCHAR" />
+        <result column="fullids" property="fullids" jdbcType="VARCHAR" />
+        <result column="fullpath" property="fullpath" jdbcType="NVARCHAR" />
+        <result column="fullsort" property="fullsort" jdbcType="INTEGER" />
+        <result column="deep" property="deep" jdbcType="INTEGER" />
+        <result column="RootId" property="rootid" jdbcType="INTEGER" />
+        <result column="jcname" property="jcname" jdbcType="NVARCHAR" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Menu" >
+        insert into menu (id, id1, menuname, 
+            gate1, gate2, priceMode, 
+            toproduct, User_List, hasChild, 
+            ProToSame, User_List1, fullids, 
+            fullpath, fullsort, deep, 
+            RootId, jcname)
+        values (#{id,jdbcType=INTEGER}, #{id1,jdbcType=INTEGER}, #{menuname,jdbcType=NVARCHAR}, 
+            #{gate1,jdbcType=INTEGER}, #{gate2,jdbcType=INTEGER}, #{pricemode,jdbcType=INTEGER}, 
+            #{toproduct,jdbcType=INTEGER}, #{userList,jdbcType=NVARCHAR}, #{haschild,jdbcType=INTEGER}, 
+            #{protosame,jdbcType=INTEGER}, #{userList1,jdbcType=VARCHAR}, #{fullids,jdbcType=VARCHAR}, 
+            #{fullpath,jdbcType=NVARCHAR}, #{fullsort,jdbcType=INTEGER}, #{deep,jdbcType=INTEGER}, 
+            #{rootid,jdbcType=INTEGER}, #{jcname,jdbcType=NVARCHAR})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.Menu" >
+        insert into menu
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="id1 != null" >
+                id1,
+            </if>
+            <if test="menuname != null" >
+                menuname,
+            </if>
+            <if test="gate1 != null" >
+                gate1,
+            </if>
+            <if test="gate2 != null" >
+                gate2,
+            </if>
+            <if test="pricemode != null" >
+                priceMode,
+            </if>
+            <if test="toproduct != null" >
+                toproduct,
+            </if>
+            <if test="userList != null" >
+                User_List,
+            </if>
+            <if test="haschild != null" >
+                hasChild,
+            </if>
+            <if test="protosame != null" >
+                ProToSame,
+            </if>
+            <if test="userList1 != null" >
+                User_List1,
+            </if>
+            <if test="fullids != null" >
+                fullids,
+            </if>
+            <if test="fullpath != null" >
+                fullpath,
+            </if>
+            <if test="fullsort != null" >
+                fullsort,
+            </if>
+            <if test="deep != null" >
+                deep,
+            </if>
+            <if test="rootid != null" >
+                RootId,
+            </if>
+            <if test="jcname != null" >
+                jcname,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="id1 != null" >
+                #{id1,jdbcType=INTEGER},
+            </if>
+            <if test="menuname != null" >
+                #{menuname,jdbcType=NVARCHAR},
+            </if>
+            <if test="gate1 != null" >
+                #{gate1,jdbcType=INTEGER},
+            </if>
+            <if test="gate2 != null" >
+                #{gate2,jdbcType=INTEGER},
+            </if>
+            <if test="pricemode != null" >
+                #{pricemode,jdbcType=INTEGER},
+            </if>
+            <if test="toproduct != null" >
+                #{toproduct,jdbcType=INTEGER},
+            </if>
+            <if test="userList != null" >
+                #{userList,jdbcType=NVARCHAR},
+            </if>
+            <if test="haschild != null" >
+                #{haschild,jdbcType=INTEGER},
+            </if>
+            <if test="protosame != null" >
+                #{protosame,jdbcType=INTEGER},
+            </if>
+            <if test="userList1 != null" >
+                #{userList1,jdbcType=VARCHAR},
+            </if>
+            <if test="fullids != null" >
+                #{fullids,jdbcType=VARCHAR},
+            </if>
+            <if test="fullpath != null" >
+                #{fullpath,jdbcType=NVARCHAR},
+            </if>
+            <if test="fullsort != null" >
+                #{fullsort,jdbcType=INTEGER},
+            </if>
+            <if test="deep != null" >
+                #{deep,jdbcType=INTEGER},
+            </if>
+            <if test="rootid != null" >
+                #{rootid,jdbcType=INTEGER},
+            </if>
+            <if test="jcname != null" >
+                #{jcname,jdbcType=NVARCHAR},
+            </if>
+        </trim>
+    </insert>
+</mapper>

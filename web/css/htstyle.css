@@ -1,0 +1,42 @@
+table {
+  margin: .3125rem; /* 外边距50px */
+  border-collapse: collapse; /* 合并为单一的边框线 */
+}
+
+table tr {
+  height: .94rem;
+}
+
+table tr td {
+  /*    border: 1px solid #C0CCDD; */
+  vertical-align: middle;
+  padding: 1px;
+  border: .0625rem solid #000;
+  background:#FFF;
+  font-size: .75rem
+}
+
+#info tr  {
+  border: 0;
+}
+#info tr td {
+  border: 0;
+}
+
+.fb {
+  font-family: "宋体";
+  font-weight: bold;
+  font-size: .875rem;
+}
+
+.bt {
+  font-family: "宋体";
+  font-weight: bold;
+  font-size: 2rem
+}
+
+.fs {
+  font-family: "宋体";
+  font-weight: normal;
+  font-size: .75rem
+}

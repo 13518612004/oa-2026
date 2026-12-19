@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdTaskDetailMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdTaskDetail" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="task_id" property="taskId" jdbcType="INTEGER" />
+        <result column="team_id" property="teamId" jdbcType="INTEGER" />
+        <result column="title" property="title" jdbcType="NVARCHAR" />
+        <result column="unit" property="unit" jdbcType="NVARCHAR" />
+        <result column="price" property="price" jdbcType="DECIMAL" />
+        <result column="count" property="count" jdbcType="DOUBLE" />
+        <result column="money" property="money" jdbcType="DECIMAL" />
+        <result column="worker" property="worker" jdbcType="NVARCHAR" />
+        <result column="hour" property="hour" jdbcType="DOUBLE" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="record_date" property="recordDate" jdbcType="DATE" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, task_id, team_id, title, unit, price, count, money, worker, hour, remark, del, 
+        record_date, create_uid, create_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_task_detail
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_task_detail
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdTaskDetail" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_task_detail ( task_id, team_id,             title, unit, price, 
+            count, money, worker, 
+            hour, remark, del, 
+            record_date, create_uid, create_date
+            )
+        values ( #{taskId,jdbcType=INTEGER}, #{teamId,jdbcType=INTEGER},             #{title,jdbcType=NVARCHAR}, #{unit,jdbcType=NVARCHAR}, #{price,jdbcType=DECIMAL}, 
+            #{count,jdbcType=DOUBLE}, #{money,jdbcType=DECIMAL}, #{worker,jdbcType=NVARCHAR}, 
+            #{hour,jdbcType=DOUBLE}, #{remark,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER}, 
+            #{recordDate,jdbcType=DATE}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdTaskDetail" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_task_detail
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="taskId != null" >
+                task_id,
+            </if>
+            <if test="teamId != null" >
+                team_id,
+            </if>
+            <if test="title != null" >
+                title,
+            </if>
+            <if test="unit != null" >
+                unit,
+            </if>
+            <if test="price != null" >
+                price,
+            </if>
+            <if test="count != null" >
+                count,
+            </if>
+            <if test="money != null" >
+                money,
+            </if>
+            <if test="worker != null" >
+                worker,
+            </if>
+            <if test="hour != null" >
+                hour,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="recordDate != null" >
+                record_date,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="taskId != null" >
+                #{taskId,jdbcType=INTEGER},
+            </if>
+            <if test="teamId != null" >
+                #{teamId,jdbcType=INTEGER},
+            </if>
+            <if test="title != null" >
+                #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="unit != null" >
+                #{unit,jdbcType=NVARCHAR},
+            </if>
+            <if test="price != null" >
+                #{price,jdbcType=DECIMAL},
+            </if>
+            <if test="count != null" >
+                #{count,jdbcType=DOUBLE},
+            </if>
+            <if test="money != null" >
+                #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="worker != null" >
+                #{worker,jdbcType=NVARCHAR},
+            </if>
+            <if test="hour != null" >
+                #{hour,jdbcType=DOUBLE},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="recordDate != null" >
+                #{recordDate,jdbcType=DATE},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdTaskDetail" >
+        update sd_task_detail
+        <set >
+            <if test="taskId != null" >
+                task_id = #{taskId,jdbcType=INTEGER},
+            </if>
+            <if test="teamId != null" >
+                team_id = #{teamId,jdbcType=INTEGER},
+            </if>
+            <if test="title != null" >
+                title = #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="unit != null" >
+                unit = #{unit,jdbcType=NVARCHAR},
+            </if>
+            <if test="price != null" >
+                price = #{price,jdbcType=DECIMAL},
+            </if>
+            <if test="count != null" >
+                count = #{count,jdbcType=DOUBLE},
+            </if>
+            <if test="money != null" >
+                money = #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="worker != null" >
+                worker = #{worker,jdbcType=NVARCHAR},
+            </if>
+            <if test="hour != null" >
+                hour = #{hour,jdbcType=DOUBLE},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="recordDate != null" >
+                record_date = #{recordDate,jdbcType=DATE},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdTaskDetail" >
+        update sd_task_detail
+        set task_id = #{taskId,jdbcType=INTEGER},
+            team_id = #{teamId,jdbcType=INTEGER},
+            title = #{title,jdbcType=NVARCHAR},
+            unit = #{unit,jdbcType=NVARCHAR},
+            price = #{price,jdbcType=DECIMAL},
+            count = #{count,jdbcType=DOUBLE},
+            money = #{money,jdbcType=DECIMAL},
+            worker = #{worker,jdbcType=NVARCHAR},
+            hour = #{hour,jdbcType=DOUBLE},
+            remark = #{remark,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            record_date = #{recordDate,jdbcType=DATE},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

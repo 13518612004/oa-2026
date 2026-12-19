@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.KuinMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.Kuin" >
+        <result column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="title" property="title" jdbcType="NVARCHAR" />
+        <result column="ck" property="ck" jdbcType="INTEGER" />
+        <result column="complete1" property="complete1" jdbcType="INTEGER" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="date3" property="date3" jdbcType="TIMESTAMP" />
+        <result column="date5" property="date5" jdbcType="TIMESTAMP" />
+        <result column="catein" property="catein" jdbcType="INTEGER" />
+        <result column="intro" property="intro" jdbcType="LONGNVARCHAR" />
+        <result column="intro2" property="intro2" jdbcType="NVARCHAR" />
+        <result column="company" property="company" jdbcType="INTEGER" />
+        <result column="caigou" property="caigou" jdbcType="INTEGER" />
+        <result column="Joinkuhh" property="joinkuhh" jdbcType="INTEGER" />
+        <result column="sort" property="sort" jdbcType="INTEGER" />
+        <result column="cateid" property="cateid" jdbcType="INTEGER" />
+        <result column="cateid2" property="cateid2" jdbcType="INTEGER" />
+        <result column="cateid3" property="cateid3" jdbcType="INTEGER" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="delcate" property="delcate" jdbcType="INTEGER" />
+        <result column="deldate" property="deldate" jdbcType="TIMESTAMP" />
+        <result column="date7" property="date7" jdbcType="TIMESTAMP" />
+        <result column="kg" property="kg" jdbcType="INTEGER" />
+        <result column="sort1" property="sort1" jdbcType="INTEGER" />
+        <result column="rkbh" property="rkbh" jdbcType="NVARCHAR" />
+        <result column="zdy1" property="zdy1" jdbcType="NVARCHAR" />
+        <result column="zdy2" property="zdy2" jdbcType="NVARCHAR" />
+        <result column="zdy3" property="zdy3" jdbcType="NVARCHAR" />
+        <result column="zdy4" property="zdy4" jdbcType="NVARCHAR" />
+        <result column="zdy5" property="zdy5" jdbcType="INTEGER" />
+        <result column="zdy6" property="zdy6" jdbcType="INTEGER" />
+        <result column="QTID" property="qtid" jdbcType="INTEGER" />
+        <result column="source" property="source" jdbcType="INTEGER" />
+        <result column="fromid" property="fromid" jdbcType="INTEGER" />
+        <result column="ModifyStamp" property="modifystamp" jdbcType="VARCHAR" />
+        <result column="alt" property="alt" jdbcType="INTEGER" />
+        <result column="kuin" property="kuin" jdbcType="INTEGER" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Kuin" >
+        insert into kuin (ord, title, ck, 
+            complete1, status, date3, 
+            date5, catein, intro, 
+            intro2, company, caigou, 
+            Joinkuhh, sort, cateid, 
+            cateid2, cateid3, del, 
+            delcate, deldate, date7, 
+            kg, sort1, rkbh, 
+            zdy1, zdy2, zdy3, 
+            zdy4, zdy5, zdy6, 
+            QTID, source, fromid, 
+            ModifyStamp, alt, kuin
+            )
+        values (#{ord,jdbcType=INTEGER}, #{title,jdbcType=NVARCHAR}, #{ck,jdbcType=INTEGER}, 
+            #{complete1,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, #{date3,jdbcType=TIMESTAMP}, 
+            #{date5,jdbcType=TIMESTAMP}, #{catein,jdbcType=INTEGER}, #{intro,jdbcType=LONGNVARCHAR}, 
+            #{intro2,jdbcType=NVARCHAR}, #{company,jdbcType=INTEGER}, #{caigou,jdbcType=INTEGER}, 
+            #{joinkuhh,jdbcType=INTEGER}, #{sort,jdbcType=INTEGER}, #{cateid,jdbcType=INTEGER}, 
+            #{cateid2,jdbcType=INTEGER}, #{cateid3,jdbcType=INTEGER}, #{del,jdbcType=INTEGER}, 
+            #{delcate,jdbcType=INTEGER}, #{deldate,jdbcType=TIMESTAMP}, #{date7,jdbcType=TIMESTAMP}, 
+            #{kg,jdbcType=INTEGER}, #{sort1,jdbcType=INTEGER}, #{rkbh,jdbcType=NVARCHAR}, 
+            #{zdy1,jdbcType=NVARCHAR}, #{zdy2,jdbcType=NVARCHAR}, #{zdy3,jdbcType=NVARCHAR}, 
+            #{zdy4,jdbcType=NVARCHAR}, #{zdy5,jdbcType=INTEGER}, #{zdy6,jdbcType=INTEGER}, 
+            #{qtid,jdbcType=INTEGER}, #{source,jdbcType=INTEGER}, #{fromid,jdbcType=INTEGER}, 
+            #{modifystamp,jdbcType=VARCHAR}, #{alt,jdbcType=INTEGER}, #{kuin,jdbcType=INTEGER}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.Kuin" >
+        insert into kuin
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="title != null" >
+                title,
+            </if>
+            <if test="ck != null" >
+                ck,
+            </if>
+            <if test="complete1 != null" >
+                complete1,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="date3 != null" >
+                date3,
+            </if>
+            <if test="date5 != null" >
+                date5,
+            </if>
+            <if test="catein != null" >
+                catein,
+            </if>
+            <if test="intro != null" >
+                intro,
+            </if>
+            <if test="intro2 != null" >
+                intro2,
+            </if>
+            <if test="company != null" >
+                company,
+            </if>
+            <if test="caigou != null" >
+                caigou,
+            </if>
+            <if test="joinkuhh != null" >
+                Joinkuhh,
+            </if>
+            <if test="sort != null" >
+                sort,
+            </if>
+            <if test="cateid != null" >
+                cateid,
+            </if>
+            <if test="cateid2 != null" >
+                cateid2,
+            </if>
+            <if test="cateid3 != null" >
+                cateid3,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="delcate != null" >
+                delcate,
+            </if>
+            <if test="deldate != null" >
+                deldate,
+            </if>
+            <if test="date7 != null" >
+                date7,
+            </if>
+            <if test="kg != null" >
+                kg,
+            </if>
+            <if test="sort1 != null" >
+                sort1,
+            </if>
+            <if test="rkbh != null" >
+                rkbh,
+            </if>
+            <if test="zdy1 != null" >
+                zdy1,
+            </if>
+            <if test="zdy2 != null" >
+                zdy2,
+            </if>
+            <if test="zdy3 != null" >
+                zdy3,
+            </if>
+            <if test="zdy4 != null" >
+                zdy4,
+            </if>
+            <if test="zdy5 != null" >
+                zdy5,
+            </if>
+            <if test="zdy6 != null" >
+                zdy6,
+            </if>
+            <if test="qtid != null" >
+                QTID,
+            </if>
+            <if test="source != null" >
+                source,
+            </if>
+            <if test="fromid != null" >
+                fromid,
+            </if>
+            <if test="modifystamp != null" >
+                ModifyStamp,
+            </if>
+            <if test="alt != null" >
+                alt,
+            </if>
+            <if test="kuin != null" >
+                kuin,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="title != null" >
+                #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="ck != null" >
+                #{ck,jdbcType=INTEGER},
+            </if>
+            <if test="complete1 != null" >
+                #{complete1,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="date3 != null" >
+                #{date3,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date5 != null" >
+                #{date5,jdbcType=TIMESTAMP},
+            </if>
+            <if test="catein != null" >
+                #{catein,jdbcType=INTEGER},
+            </if>
+            <if test="intro != null" >
+                #{intro,jdbcType=LONGNVARCHAR},
+            </if>
+            <if test="intro2 != null" >
+                #{intro2,jdbcType=NVARCHAR},
+            </if>
+            <if test="company != null" >
+                #{company,jdbcType=INTEGER},
+            </if>
+            <if test="caigou != null" >
+                #{caigou,jdbcType=INTEGER},
+            </if>
+            <if test="joinkuhh != null" >
+                #{joinkuhh,jdbcType=INTEGER},
+            </if>
+            <if test="sort != null" >
+                #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="cateid != null" >
+                #{cateid,jdbcType=INTEGER},
+            </if>
+            <if test="cateid2 != null" >
+                #{cateid2,jdbcType=INTEGER},
+            </if>
+            <if test="cateid3 != null" >
+                #{cateid3,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="delcate != null" >
+                #{delcate,jdbcType=INTEGER},
+            </if>
+            <if test="deldate != null" >
+                #{deldate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date7 != null" >
+                #{date7,jdbcType=TIMESTAMP},
+            </if>
+            <if test="kg != null" >
+                #{kg,jdbcType=INTEGER},
+            </if>
+            <if test="sort1 != null" >
+                #{sort1,jdbcType=INTEGER},
+            </if>
+            <if test="rkbh != null" >
+                #{rkbh,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy1 != null" >
+                #{zdy1,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy2 != null" >
+                #{zdy2,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy3 != null" >
+                #{zdy3,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy4 != null" >
+                #{zdy4,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy5 != null" >
+                #{zdy5,jdbcType=INTEGER},
+            </if>
+            <if test="zdy6 != null" >
+                #{zdy6,jdbcType=INTEGER},
+            </if>
+            <if test="qtid != null" >
+                #{qtid,jdbcType=INTEGER},
+            </if>
+            <if test="source != null" >
+                #{source,jdbcType=INTEGER},
+            </if>
+            <if test="fromid != null" >
+                #{fromid,jdbcType=INTEGER},
+            </if>
+            <if test="modifystamp != null" >
+                #{modifystamp,jdbcType=VARCHAR},
+            </if>
+            <if test="alt != null" >
+                #{alt,jdbcType=INTEGER},
+            </if>
+            <if test="kuin != null" >
+                #{kuin,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+</mapper>

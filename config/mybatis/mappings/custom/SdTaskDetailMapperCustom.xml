@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdTaskDetailMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdTaskDetailCustom"
+             extends="com.zhl.oa.mapper.SdTaskDetailMapper.BaseResultMap">
+
+  </resultMap>
+
+  <select id="selectByParams" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdTaskCustom">
+    select * from sd_task_detail
+    <where>
+      del = 1 and task_id = 0
+      <if test="teamId != '' and teamId != null">and team_id = #{teamId}</if>
+      <if test="beginRecordDate != '' and beginRecordDate != null">and convert(nvarchar, record_date, 23) &gt;= #{beginRecordDate}</if>
+      <if test="endRecordDate != '' and endRecordDate != null">and convert(nvarchar, record_date, 23) &lt;= #{endRecordDate}</if>
+    </where>
+  </select>
+</mapper>

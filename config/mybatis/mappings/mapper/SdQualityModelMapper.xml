@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdQualityModelMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdQualityModel" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="procee_id" property="proceeId" jdbcType="INTEGER" />
+        <result column="num" property="num" jdbcType="NVARCHAR" />
+        <result column="title" property="title" jdbcType="NVARCHAR" />
+        <result column="sort" property="sort" jdbcType="INTEGER" />
+        <result column="qmtype" property="qmtype" jdbcType="INTEGER" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, procee_id, num, title, sort, qmtype, remark, del, create_uid, create_date, update_uid,
+        update_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_quality_model
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_quality_model
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdQualityModel" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_quality_model ( procee_id, num,             title, sort, qmtype, remark,
+            del, create_uid, create_date, 
+            update_uid, update_date)
+        values ( #{proceeId,jdbcType=INTEGER}, #{num,jdbcType=NVARCHAR},             #{title,jdbcType=NVARCHAR}, #{sort,jdbcType=INTEGER}, #{qmtype,jdbcType=INTEGER}, #{remark,jdbcType=NVARCHAR},
+            #{del,jdbcType=INTEGER}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, 
+            #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdQualityModel" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_quality_model
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="proceeId != null" >
+                procee_id,
+            </if>
+            <if test="num != null" >
+                num,
+            </if>
+            <if test="title != null" >
+                title,
+            </if>
+            <if test="sort != null" >
+                sort,
+            </if>
+            <if test="qmtype != null" >
+                qmtype,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="proceeId != null" >
+                #{proceeId,jdbcType=INTEGER},
+            </if>
+            <if test="num != null" >
+                #{num,jdbcType=NVARCHAR},
+            </if>
+            <if test="title != null" >
+                #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="sort != null" >
+                #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="qmtype != null" >
+                #{qmtype,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdQualityModel" >
+        update sd_quality_model
+        <set >
+            <if test="proceeId != null" >
+                procee_id = #{proceeId,jdbcType=INTEGER},
+            </if>
+            <if test="num != null" >
+                num = #{num,jdbcType=NVARCHAR},
+            </if>
+            <if test="title != null" >
+                title = #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="sort != null" >
+                sort = #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="qmtype != null" >
+                qmtype = #{qmtype,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdQualityModel" >
+        update sd_quality_model
+        set procee_id = #{proceeId,jdbcType=INTEGER},
+            num = #{num,jdbcType=NVARCHAR},
+            title = #{title,jdbcType=NVARCHAR},
+            sort = #{sort,jdbcType=INTEGER},
+            qmtype = #{qmtype,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

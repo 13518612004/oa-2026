@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdTaskZhouMapperCustom">
+
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.SdTaskZhou">
+		<id column="id" property="id" jdbcType="INTEGER" />
+		<result column="task_id" property="taskId" jdbcType="INTEGER" />
+		<result column="zhou_ord" property="zhouOrd" jdbcType="INTEGER" />
+		<result column="count" property="count" jdbcType="INTEGER" />
+		<result column="create_uid" property="createUid" jdbcType="INTEGER" />
+		<result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+	</resultMap>
+
+	<insert id="insert" parameterType="com.zhl.oa.model.SdTaskZhou">
+		insert into sd_task_zhou (task_id, zhou_ord,count, create_uid, create_date)
+		values (#{taskId,jdbcType=INTEGER}, #{zhouOrd,jdbcType=INTEGER},
+		#{count,jdbcType=INTEGER}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}
+		)
+	</insert>
+</mapper>

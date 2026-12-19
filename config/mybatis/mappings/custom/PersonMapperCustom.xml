@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.PersonMapperCustom">
+
+  <!-- 根据客户id查询联系人信息 -->
+  <select id="selectPersons" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select ord, name, mobile from person where company = #{customerId}
+  </select>
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.PersonCustom" >
+	  <result column="ord" property="ord" jdbcType="INTEGER" />
+	  <result column="name" property="name" jdbcType="NVARCHAR" />
+	  <result column="sex" property="sex" jdbcType="NVARCHAR" />
+	  <result column="age" property="age" jdbcType="NVARCHAR" />
+	  <result column="jg" property="jg" jdbcType="NVARCHAR" />
+	  <result column="part1" property="part1" jdbcType="NVARCHAR" />
+	  <result column="job" property="job" jdbcType="NVARCHAR" />
+	  <result column="phone" property="phone" jdbcType="NVARCHAR" />
+	  <result column="phone2" property="phone2" jdbcType="NVARCHAR" />
+	  <result column="fax" property="fax" jdbcType="NVARCHAR" />
+	  <result column="mobile" property="mobile" jdbcType="NVARCHAR" />
+	  <result column="email" property="email" jdbcType="NVARCHAR" />
+	  <result column="msn" property="msn" jdbcType="NVARCHAR" />
+	  <result column="qq" property="qq" jdbcType="NVARCHAR" />
+	  <result column="zip" property="zip" jdbcType="NVARCHAR" />
+	  <result column="address" property="address" jdbcType="NVARCHAR" />
+	  <result column="photos" property="photos" jdbcType="NVARCHAR" />
+	  <result column="gate" property="gate" jdbcType="NVARCHAR" />
+	  <result column="year1" property="year1" jdbcType="VARCHAR" />
+	  <result column="joy" property="joy" jdbcType="LONGNVARCHAR" />
+	  <result column="company" property="company" jdbcType="INTEGER" />
+	  <result column="area" property="area" jdbcType="INTEGER" />
+	  <result column="sort" property="sort" jdbcType="NVARCHAR" />
+	  <result column="sort1" property="sort1" jdbcType="NVARCHAR" />
+	  <result column="trade" property="trade" jdbcType="NVARCHAR" />
+	  <result column="intro" property="intro" jdbcType="LONGNVARCHAR" />
+	  <result column="event" property="event" jdbcType="INTEGER" />
+	  <result column="chance" property="chance" jdbcType="INTEGER" />
+	  <result column="plan1" property="plan1" jdbcType="INTEGER" />
+	  <result column="numc1" property="numc1" jdbcType="INTEGER" />
+	  <result column="order1" property="order1" jdbcType="INTEGER" />
+	  <result column="xl" property="xl" jdbcType="NVARCHAR" />
+	  <result column="xw" property="xw" jdbcType="NVARCHAR" />
+	  <result column="zy" property="zy" jdbcType="NVARCHAR" />
+	  <result column="yx" property="yx" jdbcType="NVARCHAR" />
+	  <result column="mz" property="mz" jdbcType="NVARCHAR" />
+	  <result column="mobile2" property="mobile2" jdbcType="NVARCHAR" />
+	  <result column="sg" property="sg" jdbcType="NVARCHAR" />
+	  <result column="tz" property="tz" jdbcType="NVARCHAR" />
+	  <result column="tx" property="tx" jdbcType="NVARCHAR" />
+	  <result column="xm" property="xm" jdbcType="NVARCHAR" />
+	  <result column="xy" property="xy" jdbcType="NVARCHAR" />
+	  <result column="xyname" property="xyname" jdbcType="NVARCHAR" />
+	  <result column="yj" property="yj" jdbcType="NVARCHAR" />
+	  <result column="yjsort" property="yjsort" jdbcType="NVARCHAR" />
+	  <result column="yjname" property="yjname" jdbcType="NVARCHAR" />
+	  <result column="yjsize" property="yjsize" jdbcType="NVARCHAR" />
+	  <result column="hc" property="hc" jdbcType="NVARCHAR" />
+	  <result column="hcsort" property="hcsort" jdbcType="NVARCHAR" />
+	  <result column="jk" property="jk" jdbcType="NVARCHAR" />
+	  <result column="jb" property="jb" jdbcType="NVARCHAR" />
+	  <result column="jz" property="jz" jdbcType="NVARCHAR" />
+	  <result column="sc" property="sc" jdbcType="NVARCHAR" />
+	  <result column="scsort" property="scsort" jdbcType="NVARCHAR" />
+	  <result column="scys" property="scys" jdbcType="NVARCHAR" />
+	  <result column="scpz" property="scpz" jdbcType="NVARCHAR" />
+	  <result column="tezheng" property="tezheng" jdbcType="NVARCHAR" />
+	  <result column="person" property="person" jdbcType="INTEGER" />
+	  <result column="gx" property="gx" jdbcType="NVARCHAR" />
+	  <result column="cateid" property="cateid" jdbcType="INTEGER" />
+	  <result column="cateid2" property="cateid2" jdbcType="INTEGER" />
+	  <result column="cateid3" property="cateid3" jdbcType="INTEGER" />
+	  <result column="date7" property="date7" jdbcType="TIMESTAMP" />
+	  <result column="date4" property="date4" jdbcType="TIMESTAMP" />
+	  <result column="date5" property="date5" jdbcType="TIMESTAMP" />
+	  <result column="del" property="del" jdbcType="INTEGER" />
+	  <result column="delcate" property="delcate" jdbcType="INTEGER" />
+	  <result column="deldate" property="deldate" jdbcType="TIMESTAMP" />
+	  <result column="date8" property="date8" jdbcType="TIMESTAMP" />
+	  <result column="pym" property="pym" jdbcType="NVARCHAR" />
+	  <result column="sort3" property="sort3" jdbcType="INTEGER" />
+	  <result column="tezhen" property="tezhen" jdbcType="NVARCHAR" />
+	  <result column="alt" property="alt" jdbcType="VARCHAR" />
+	  <result column="birthdayType" property="birthdaytype" jdbcType="INTEGER" />
+	  <result column="person_excel_drSign" property="personExcelDrsign" jdbcType="BIGINT" />
+	  <result column="person_excel_drUser" property="personExcelDruser" jdbcType="INTEGER" />
+	  <result column="role" property="role" jdbcType="INTEGER" />
+	  <result column="bDays" property="bdays" jdbcType="INTEGER" />
+	  <result column="bDaysYear" property="bdaysyear" jdbcType="INTEGER" />
+	  <result column="weixinAcc" property="weixinacc" jdbcType="NVARCHAR" />
+  </resultMap>
+</mapper>

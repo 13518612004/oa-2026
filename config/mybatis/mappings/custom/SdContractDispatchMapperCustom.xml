@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdContractDispatchMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdContractDispatchCustom" extends="com.zhl.oa.mapper.SdContractDispatchMapper.BaseResultMap">
+    <result column="prod_no" property="prodNo" jdbcType="NVARCHAR" />
+    <result column="zd_user" property="zdUser" jdbcType="NVARCHAR" />
+    <result column="fh_user" property="fhUser" jdbcType="NVARCHAR" />
+    <result column="batch_id" property="batchId" jdbcType="NVARCHAR" />
+    <result column="batch_count" property="batchCount" jdbcType="NVARCHAR" />
+    <result column="conLstatus" property="conLstatus" jdbcType="INTEGER" />
+  </resultMap>
+
+  <select id="selectByPrimaryKey" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_contract_dispatch where id = #{id} and del = 1
+  </select>
+
+  <select id="selectByContractId" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_contract_dispatch where con_id = #{contractId} and del = 1
+  </select>
+  <select id="selectDispatcheByconId" parameterType="int" resultMap="BaseResultMap">
+    select l.status conLstatus, c.batch_id, c.batch_count, c.prod_no, g.name zd_user, g1.name fh_user, d.*
+    from sd_contract_dispatch d
+       inner join sd_contract c on c.id = d.con_id
+       left join sd_contract_list l on l.contract_id = c.id
+       left join gate g on g.ord = d.zdr
+       left join gate g1 on g1.ord = d.fhr
+    where  batch_id = #{contractId} and c.del = 1 and d.del = 1
+  </select>
+</mapper>

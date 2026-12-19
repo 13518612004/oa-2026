@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdZhouMapperCustom">
+
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.SdZhou">
+		<id column="id" property="id" jdbcType="INTEGER" />
+		<result column="ord" property="ord" jdbcType="INTEGER" />
+		<result column="name" property="name" jdbcType="NVARCHAR" />
+		<result column="unit_pay" property="unitPay" jdbcType="DECIMAL" />
+		<result column="xc" property="xc" jdbcType="INTEGER" />
+		<result column="jc" property="jc" jdbcType="INTEGER" />
+		<result column="del" property="del" jdbcType="INTEGER" />
+	</resultMap>
+
+	<select id="selectByParam" parameterType="com.zhl.oa.model.SdZhouCustom" resultMap="BaseResultMap">
+		select * from sd_zhou where del = 1 order by ${orderBy} asc
+	</select>
+</mapper>

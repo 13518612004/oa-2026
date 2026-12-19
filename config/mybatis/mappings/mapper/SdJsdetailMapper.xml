@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdJsdetailMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdJsdetail" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="contract_id" property="contractId" jdbcType="INTEGER" />
+        <result column="yssy_id" property="yssyId" jdbcType="INTEGER" />
+        <result column="cjje" property="cjje" jdbcType="DECIMAL" />
+        <result column="dj" property="dj" jdbcType="DECIMAL" />
+        <result column="khfl" property="khfl" jdbcType="DECIMAL" />
+        <result column="grfl" property="grfl" jdbcType="DECIMAL" />
+        <result column="jddk" property="jddk" jdbcType="DECIMAL" />
+        <result column="qtyh" property="qtyh" jdbcType="DECIMAL" />
+        <result column="jpje" property="jpje" jdbcType="DECIMAL" />
+        <result column="ysje" property="ysje" jdbcType="DECIMAL" />
+        <result column="sjys" property="sjys" jdbcType="DECIMAL" />
+        <result column="ssje" property="ssje" jdbcType="DECIMAL" />
+        <result column="dsje" property="dsje" jdbcType="DECIMAL" />
+        <result column="kpje" property="kpje" jdbcType="DECIMAL" />
+        <result column="js_bz" property="jsBz" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="js_uid" property="jsUid" jdbcType="INTEGER" />
+        <result column="js_date" property="jsDate" jdbcType="TIMESTAMP" />
+        <result column="dfr" property="dfr" jdbcType="NVARCHAR" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+        <result column="qzwj_uid" property="qzwjUid" jdbcType="INTEGER" />
+        <result column="qzwj_date" property="qzwjDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, contract_id, yssy_id, cjje, dj, khfl, grfl, jddk, qtyh, jpje, ysje, sjys, ssje, 
+        dsje, kpje, js_bz, del, js_uid, js_date, dfr, update_uid, update_date, qzwj_uid, 
+        qzwj_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_jsdetail
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_jsdetail
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdJsdetail" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_jsdetail ( contract_id, yssy_id, 
+            cjje, dj, khfl, grfl, 
+            jddk, qtyh, jpje, 
+            ysje, sjys, ssje, 
+            dsje, kpje, js_bz, 
+            del, js_uid, js_date, 
+            dfr, update_uid, update_date, 
+            qzwj_uid, qzwj_date)
+        values ( #{contractId,jdbcType=INTEGER}, #{yssyId,jdbcType=INTEGER}, 
+            #{cjje,jdbcType=DECIMAL}, #{dj,jdbcType=DECIMAL}, #{khfl,jdbcType=DECIMAL}, #{grfl,jdbcType=DECIMAL}, 
+            #{jddk,jdbcType=DECIMAL}, #{qtyh,jdbcType=DECIMAL}, #{jpje,jdbcType=DECIMAL}, 
+            #{ysje,jdbcType=DECIMAL}, #{sjys,jdbcType=DECIMAL}, #{ssje,jdbcType=DECIMAL}, 
+            #{dsje,jdbcType=DECIMAL}, #{kpje,jdbcType=DECIMAL}, #{jsBz,jdbcType=NVARCHAR}, 
+            #{del,jdbcType=INTEGER}, #{jsUid,jdbcType=INTEGER}, #{jsDate,jdbcType=TIMESTAMP}, 
+            #{dfr,jdbcType=NVARCHAR}, #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP}, 
+            #{qzwjUid,jdbcType=INTEGER}, #{qzwjDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdJsdetail" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_jsdetail
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="contractId != null" >
+                contract_id,
+            </if>
+            <if test="yssyId != null" >
+                yssy_id,
+            </if>
+            <if test="cjje != null" >
+                cjje,
+            </if>
+            <if test="dj != null" >
+                dj,
+            </if>
+            <if test="khfl != null" >
+                khfl,
+            </if>
+            <if test="grfl != null" >
+                grfl,
+            </if>
+            <if test="jddk != null" >
+                jddk,
+            </if>
+            <if test="qtyh != null" >
+                qtyh,
+            </if>
+            <if test="jpje != null" >
+                jpje,
+            </if>
+            <if test="ysje != null" >
+                ysje,
+            </if>
+            <if test="sjys != null" >
+                sjys,
+            </if>
+            <if test="ssje != null" >
+                ssje,
+            </if>
+            <if test="dsje != null" >
+                dsje,
+            </if>
+            <if test="kpje != null" >
+                kpje,
+            </if>
+            <if test="jsBz != null" >
+                js_bz,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="jsUid != null" >
+                js_uid,
+            </if>
+            <if test="jsDate != null" >
+                js_date,
+            </if>
+            <if test="dfr != null" >
+                dfr,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+            <if test="qzwjUid != null" >
+                qzwj_uid,
+            </if>
+            <if test="qzwjDate != null" >
+                qzwj_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="contractId != null" >
+                #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="yssyId != null" >
+                #{yssyId,jdbcType=INTEGER},
+            </if>
+            <if test="cjje != null" >
+                #{cjje,jdbcType=DECIMAL},
+            </if>
+            <if test="dj != null" >
+                #{dj,jdbcType=DECIMAL},
+            </if>
+            <if test="khfl != null" >
+                #{khfl,jdbcType=DECIMAL},
+            </if>
+            <if test="grfl != null" >
+                #{grfl,jdbcType=DECIMAL},
+            </if>
+            <if test="jddk != null" >
+                #{jddk,jdbcType=DECIMAL},
+            </if>
+            <if test="qtyh != null" >
+                #{qtyh,jdbcType=DECIMAL},
+            </if>
+            <if test="jpje != null" >
+                #{jpje,jdbcType=DECIMAL},
+            </if>
+            <if test="ysje != null" >
+                #{ysje,jdbcType=DECIMAL},
+            </if>
+            <if test="sjys != null" >
+                #{sjys,jdbcType=DECIMAL},
+            </if>
+            <if test="ssje != null" >
+                #{ssje,jdbcType=DECIMAL},
+            </if>
+            <if test="dsje != null" >
+                #{dsje,jdbcType=DECIMAL},
+            </if>
+            <if test="kpje != null" >
+                #{kpje,jdbcType=DECIMAL},
+            </if>
+            <if test="jsBz != null" >
+                #{jsBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="jsUid != null" >
+                #{jsUid,jdbcType=INTEGER},
+            </if>
+            <if test="jsDate != null" >
+                #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="dfr != null" >
+                #{dfr,jdbcType=NVARCHAR},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="qzwjUid != null" >
+                #{qzwjUid,jdbcType=INTEGER},
+            </if>
+            <if test="qzwjDate != null" >
+                #{qzwjDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdJsdetail" >
+        update sd_jsdetail
+        <set >
+            <if test="contractId != null" >
+                contract_id = #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="yssyId != null" >
+                yssy_id = #{yssyId,jdbcType=INTEGER},
+            </if>
+            <if test="cjje != null" >
+                cjje = #{cjje,jdbcType=DECIMAL},
+            </if>
+            <if test="dj != null" >
+                dj = #{dj,jdbcType=DECIMAL},
+            </if>
+            <if test="khfl != null" >
+                khfl = #{khfl,jdbcType=DECIMAL},
+            </if>
+            <if test="grfl != null" >
+                grfl = #{grfl,jdbcType=DECIMAL},
+            </if>
+            <if test="jddk != null" >
+                jddk = #{jddk,jdbcType=DECIMAL},
+            </if>
+            <if test="qtyh != null" >
+                qtyh = #{qtyh,jdbcType=DECIMAL},
+            </if>
+            <if test="jpje != null" >
+                jpje = #{jpje,jdbcType=DECIMAL},
+            </if>
+            <if test="ysje != null" >
+                ysje = #{ysje,jdbcType=DECIMAL},
+            </if>
+            <if test="sjys != null" >
+                sjys = #{sjys,jdbcType=DECIMAL},
+            </if>
+            <if test="ssje != null" >
+                ssje = #{ssje,jdbcType=DECIMAL},
+            </if>
+            <if test="dsje != null" >
+                dsje = #{dsje,jdbcType=DECIMAL},
+            </if>
+            <if test="kpje != null" >
+                kpje = #{kpje,jdbcType=DECIMAL},
+            </if>
+            <if test="jsBz != null" >
+                js_bz = #{jsBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="jsUid != null" >
+                js_uid = #{jsUid,jdbcType=INTEGER},
+            </if>
+            <if test="jsDate != null" >
+                js_date = #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="dfr != null" >
+                dfr = #{dfr,jdbcType=NVARCHAR},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="qzwjUid != null" >
+                qzwj_uid = #{qzwjUid,jdbcType=INTEGER},
+            </if>
+            <if test="qzwjDate != null" >
+                qzwj_date = #{qzwjDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdJsdetail" >
+        update sd_jsdetail
+        set contract_id = #{contractId,jdbcType=INTEGER},
+            yssy_id = #{yssyId,jdbcType=INTEGER},
+            cjje = #{cjje,jdbcType=DECIMAL},
+            dj = #{dj,jdbcType=DECIMAL},
+            khfl = #{khfl,jdbcType=DECIMAL},
+            grfl = #{grfl,jdbcType=DECIMAL},
+            jddk = #{jddk,jdbcType=DECIMAL},
+            qtyh = #{qtyh,jdbcType=DECIMAL},
+            jpje = #{jpje,jdbcType=DECIMAL},
+            ysje = #{ysje,jdbcType=DECIMAL},
+            sjys = #{sjys,jdbcType=DECIMAL},
+            ssje = #{ssje,jdbcType=DECIMAL},
+            dsje = #{dsje,jdbcType=DECIMAL},
+            kpje = #{kpje,jdbcType=DECIMAL},
+            js_bz = #{jsBz,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            js_uid = #{jsUid,jdbcType=INTEGER},
+            js_date = #{jsDate,jdbcType=TIMESTAMP},
+            dfr = #{dfr,jdbcType=NVARCHAR},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP},
+            qzwj_uid = #{qzwjUid,jdbcType=INTEGER},
+            qzwj_date = #{qzwjDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.InvoiceApplySpMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.InvoiceApplySp" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="invoice_apply_id" property="invoiceApplyId" jdbcType="INTEGER" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="step" property="step" jdbcType="INTEGER" />
+        <result column="check_uid" property="checkUid" jdbcType="INTEGER" />
+        <result column="result" property="result" jdbcType="INTEGER" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="check_date" property="checkDate" jdbcType="TIMESTAMP" />
+        <result column="approval_duration" property="approvalDuration" jdbcType="DECIMAL" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, invoice_apply_id, version, step, check_uid, result, remark, check_date, approval_duration, 
+        del
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from invoice_apply_sp
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from invoice_apply_sp
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.InvoiceApplySp" keyProperty="id" useGeneratedKeys="true" >
+        insert into invoice_apply_sp ( invoice_apply_id, version, 
+            step, check_uid, result, 
+            remark, check_date, approval_duration, 
+            del)
+        values ( #{invoiceApplyId,jdbcType=INTEGER}, #{version,jdbcType=INTEGER}, 
+            #{step,jdbcType=INTEGER}, #{checkUid,jdbcType=INTEGER}, #{result,jdbcType=INTEGER}, 
+            #{remark,jdbcType=NVARCHAR}, #{checkDate,jdbcType=TIMESTAMP}, #{approvalDuration,jdbcType=DECIMAL}, 
+            #{del,jdbcType=INTEGER})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.InvoiceApplySp" keyProperty="id" useGeneratedKeys="true" >
+        insert into invoice_apply_sp
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="invoiceApplyId != null" >
+                invoice_apply_id,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="step != null" >
+                step,
+            </if>
+            <if test="checkUid != null" >
+                check_uid,
+            </if>
+            <if test="result != null" >
+                result,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="checkDate != null" >
+                check_date,
+            </if>
+            <if test="approvalDuration != null" >
+                approval_duration,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="invoiceApplyId != null" >
+                #{invoiceApplyId,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="step != null" >
+                #{step,jdbcType=INTEGER},
+            </if>
+            <if test="checkUid != null" >
+                #{checkUid,jdbcType=INTEGER},
+            </if>
+            <if test="result != null" >
+                #{result,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="checkDate != null" >
+                #{checkDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="approvalDuration != null" >
+                #{approvalDuration,jdbcType=DECIMAL},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.InvoiceApplySp" >
+        update invoice_apply_sp
+        <set >
+            <if test="invoiceApplyId != null" >
+                invoice_apply_id = #{invoiceApplyId,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="step != null" >
+                step = #{step,jdbcType=INTEGER},
+            </if>
+            <if test="checkUid != null" >
+                check_uid = #{checkUid,jdbcType=INTEGER},
+            </if>
+            <if test="result != null" >
+                result = #{result,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="checkDate != null" >
+                check_date = #{checkDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="approvalDuration != null" >
+                approval_duration = #{approvalDuration,jdbcType=DECIMAL},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.InvoiceApplySp" >
+        update invoice_apply_sp
+        set invoice_apply_id = #{invoiceApplyId,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            step = #{step,jdbcType=INTEGER},
+            check_uid = #{checkUid,jdbcType=INTEGER},
+            result = #{result,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=NVARCHAR},
+            check_date = #{checkDate,jdbcType=TIMESTAMP},
+            approval_duration = #{approvalDuration,jdbcType=DECIMAL},
+            del = #{del,jdbcType=INTEGER}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

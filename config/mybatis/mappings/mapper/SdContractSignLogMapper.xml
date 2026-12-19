@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdContractSignLogMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdContractSignLog" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="cont_list_id" property="contListId" jdbcType="INTEGER" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="sign_flow_id" property="signFlowId" jdbcType="NVARCHAR" />
+        <result column="sign_status" property="signStatus" jdbcType="INTEGER" />
+        <result column="sign_text" property="signText" jdbcType="NVARCHAR" />
+        <result column="sign_remark" property="signRemark" jdbcType="NVARCHAR" />
+        <result column="start_time" property="startTime" jdbcType="TIMESTAMP" />
+        <result column="finish_time" property="finishTime" jdbcType="TIMESTAMP" />
+        <result column="sign_company" property="signCompany" jdbcType="NVARCHAR" />
+        <result column="sign_name" property="signName" jdbcType="NVARCHAR" />
+        <result column="sign_mobile" property="signMobile" jdbcType="NVARCHAR" />
+        <result column="sign_url" property="signUrl" jdbcType="NCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+        <result column="sysbz" property="sysbz" jdbcType="NVARCHAR" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, cont_list_id, version, sign_flow_id, sign_status, sign_text, sign_remark, start_time, 
+        finish_time, sign_company, sign_name, sign_mobile, sign_url, del, create_uid, create_date, 
+        update_uid, update_date, sysbz
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_contract_sign_log
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_contract_sign_log
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdContractSignLog" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_contract_sign_log ( cont_list_id, version,             sign_flow_id, sign_status, sign_text, 
+            sign_remark, start_time, finish_time, 
+            sign_company, sign_name, sign_mobile, 
+            sign_url, del, create_uid, 
+            create_date, update_uid, update_date, 
+            sysbz)
+        values ( #{contListId,jdbcType=INTEGER}, #{version,jdbcType=INTEGER},             #{signFlowId,jdbcType=NVARCHAR}, #{signStatus,jdbcType=INTEGER}, #{signText,jdbcType=NVARCHAR}, 
+            #{signRemark,jdbcType=NVARCHAR}, #{startTime,jdbcType=TIMESTAMP}, #{finishTime,jdbcType=TIMESTAMP}, 
+            #{signCompany,jdbcType=NVARCHAR}, #{signName,jdbcType=NVARCHAR}, #{signMobile,jdbcType=NVARCHAR}, 
+            #{signUrl,jdbcType=NCHAR}, #{del,jdbcType=INTEGER}, #{createUid,jdbcType=INTEGER}, 
+            #{createDate,jdbcType=TIMESTAMP}, #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP}, 
+            #{sysbz,jdbcType=NVARCHAR})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdContractSignLog" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_contract_sign_log
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="contListId != null" >
+                cont_list_id,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="signFlowId != null" >
+                sign_flow_id,
+            </if>
+            <if test="signStatus != null" >
+                sign_status,
+            </if>
+            <if test="signText != null" >
+                sign_text,
+            </if>
+            <if test="signRemark != null" >
+                sign_remark,
+            </if>
+            <if test="startTime != null" >
+                start_time,
+            </if>
+            <if test="finishTime != null" >
+                finish_time,
+            </if>
+            <if test="signCompany != null" >
+                sign_company,
+            </if>
+            <if test="signName != null" >
+                sign_name,
+            </if>
+            <if test="signMobile != null" >
+                sign_mobile,
+            </if>
+            <if test="signUrl != null" >
+                sign_url,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+            <if test="sysbz != null" >
+                sysbz,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="contListId != null" >
+                #{contListId,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="signFlowId != null" >
+                #{signFlowId,jdbcType=NVARCHAR},
+            </if>
+            <if test="signStatus != null" >
+                #{signStatus,jdbcType=INTEGER},
+            </if>
+            <if test="signText != null" >
+                #{signText,jdbcType=NVARCHAR},
+            </if>
+            <if test="signRemark != null" >
+                #{signRemark,jdbcType=NVARCHAR},
+            </if>
+            <if test="startTime != null" >
+                #{startTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="finishTime != null" >
+                #{finishTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="signCompany != null" >
+                #{signCompany,jdbcType=NVARCHAR},
+            </if>
+            <if test="signName != null" >
+                #{signName,jdbcType=NVARCHAR},
+            </if>
+            <if test="signMobile != null" >
+                #{signMobile,jdbcType=NVARCHAR},
+            </if>
+            <if test="signUrl != null" >
+                #{signUrl,jdbcType=NCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="sysbz != null" >
+                #{sysbz,jdbcType=NVARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdContractSignLog" >
+        update sd_contract_sign_log
+        <set >
+            <if test="contListId != null" >
+                cont_list_id = #{contListId,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="signFlowId != null" >
+                sign_flow_id = #{signFlowId,jdbcType=NVARCHAR},
+            </if>
+            <if test="signStatus != null" >
+                sign_status = #{signStatus,jdbcType=INTEGER},
+            </if>
+            <if test="signText != null" >
+                sign_text = #{signText,jdbcType=NVARCHAR},
+            </if>
+            <if test="signRemark != null" >
+                sign_remark = #{signRemark,jdbcType=NVARCHAR},
+            </if>
+            <if test="startTime != null" >
+                start_time = #{startTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="finishTime != null" >
+                finish_time = #{finishTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="signCompany != null" >
+                sign_company = #{signCompany,jdbcType=NVARCHAR},
+            </if>
+            <if test="signName != null" >
+                sign_name = #{signName,jdbcType=NVARCHAR},
+            </if>
+            <if test="signMobile != null" >
+                sign_mobile = #{signMobile,jdbcType=NVARCHAR},
+            </if>
+            <if test="signUrl != null" >
+                sign_url = #{signUrl,jdbcType=NCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="sysbz != null" >
+                sysbz = #{sysbz,jdbcType=NVARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdContractSignLog" >
+        update sd_contract_sign_log
+        set cont_list_id = #{contListId,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            sign_flow_id = #{signFlowId,jdbcType=NVARCHAR},
+            sign_status = #{signStatus,jdbcType=INTEGER},
+            sign_text = #{signText,jdbcType=NVARCHAR},
+            sign_remark = #{signRemark,jdbcType=NVARCHAR},
+            start_time = #{startTime,jdbcType=TIMESTAMP},
+            finish_time = #{finishTime,jdbcType=TIMESTAMP},
+            sign_company = #{signCompany,jdbcType=NVARCHAR},
+            sign_name = #{signName,jdbcType=NVARCHAR},
+            sign_mobile = #{signMobile,jdbcType=NVARCHAR},
+            sign_url = #{signUrl,jdbcType=NCHAR},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP},
+            sysbz = #{sysbz,jdbcType=NVARCHAR}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

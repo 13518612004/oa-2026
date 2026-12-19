@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdContractDisSpMapperCustom" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdContractDisSpCustom"
+               extends="com.zhl.oa.mapper.SdContractDisSpMapper.BaseResultMap" >
+        <result column="sp_name" property="spName" jdbcType="NVARCHAR" />
+    </resultMap>
+
+    <select id="selectByDispId" parameterType="int" resultMap="BaseResultMap">
+        select g.name sp_name, d.* from sd_contract_dis_sp d
+          inner join gate g on g.ord = d.sp_uid
+        where dis_id = #{id}
+    </select>
+</mapper>

@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdSalesMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSales" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="area" property="area" jdbcType="INTEGER" />
+        <result column="quotiety" property="quotiety" jdbcType="DOUBLE" />
+        <result column="year_month" property="yearMonth" jdbcType="NVARCHAR" />
+        <result column="quarter" property="quarter" jdbcType="INTEGER" />
+        <result column="standard" property="standard" jdbcType="INTEGER" />
+        <result column="task_total" property="taskTotal" jdbcType="INTEGER" />
+        <result column="wc_total" property="wcTotal" jdbcType="DOUBLE" />
+        <result column="kuout" property="kuout" jdbcType="DOUBLE" />
+        <result column="js_count" property="jsCount" jdbcType="DOUBLE" />
+        <result column="js_rate" property="jsRate" jdbcType="DOUBLE" />
+        <result column="js_money" property="jsMoney" jdbcType="DECIMAL" />
+        <result column="js_date" property="jsDate" jdbcType="TIMESTAMP" />
+        <result column="js_uid" property="jsUid" jdbcType="INTEGER" />
+        <result column="total" property="total" jdbcType="DOUBLE" />
+        <result column="rate" property="rate" jdbcType="INTEGER" />
+        <result column="last_date" property="lastDate" jdbcType="DATE" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="sysbz" property="sysbz" jdbcType="NVARCHAR" />
+        <result column="cont_total1" property="contTotal1" jdbcType="INTEGER" />
+        <result column="calc_total1" property="calcTotal1" jdbcType="DOUBLE" />
+        <result column="calc_rate_count1" property="calcRateCount1" jdbcType="DOUBLE" />
+        <result column="rate1" property="rate1" jdbcType="DOUBLE" />
+        <result column="money1" property="money1" jdbcType="DECIMAL" />
+        <result column="kuout1" property="kuout1" jdbcType="INTEGER" />
+        <result column="cont_total2" property="contTotal2" jdbcType="INTEGER" />
+        <result column="calc_total2" property="calcTotal2" jdbcType="DOUBLE" />
+        <result column="calc_rate_count2" property="calcRateCount2" jdbcType="DOUBLE" />
+        <result column="rate2" property="rate2" jdbcType="DOUBLE" />
+        <result column="money2" property="money2" jdbcType="DECIMAL" />
+        <result column="kuout2" property="kuout2" jdbcType="INTEGER" />
+        <result column="degree" property="degree" jdbcType="DOUBLE" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="js1_uid" property="js1Uid" jdbcType="INTEGER" />
+        <result column="js1_date" property="js1Date" jdbcType="TIMESTAMP" />
+        <result column="js2_uid" property="js2Uid" jdbcType="INTEGER" />
+        <result column="js2_date" property="js2Date" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, area, quotiety, year_month, quarter, standard, task_total, wc_total, kuout, js_count, 
+        js_rate, js_money, js_date, js_uid, total, rate, last_date, status, sysbz, cont_total1, 
+        calc_total1, calc_rate_count1, rate1, money1, kuout1, cont_total2, calc_total2, calc_rate_count2, 
+        rate2, money2, kuout2, degree, del, create_uid, create_date, js1_uid, js1_date, js2_uid, 
+        js2_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_sales
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_sales
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdSales" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_sales (id, area, quotiety, 
+            year_month, quarter, standard, 
+            task_total, wc_total, kuout, 
+            js_count, js_rate, js_money, 
+            js_date, js_uid, total, 
+            rate, last_date, status, 
+            sysbz, cont_total1, calc_total1, 
+            calc_rate_count1, rate1, money1, 
+            kuout1, cont_total2, calc_total2, 
+            calc_rate_count2, rate2, money2, 
+            kuout2, degree, del, 
+            create_uid, create_date, js1_uid, 
+            js1_date, js2_uid, js2_date
+            )
+        values (#{id,jdbcType=INTEGER}, #{area,jdbcType=INTEGER}, #{quotiety,jdbcType=DOUBLE}, 
+            #{yearMonth,jdbcType=NVARCHAR}, #{quarter,jdbcType=INTEGER}, #{standard,jdbcType=INTEGER}, 
+            #{taskTotal,jdbcType=INTEGER}, #{wcTotal,jdbcType=DOUBLE}, #{kuout,jdbcType=DOUBLE},
+            #{jsCount,jdbcType=DOUBLE}, #{jsRate,jdbcType=DOUBLE}, #{jsMoney,jdbcType=DECIMAL}, 
+            #{jsDate,jdbcType=TIMESTAMP}, #{jsUid,jdbcType=INTEGER}, #{total,jdbcType=DOUBLE}, 
+            #{rate,jdbcType=INTEGER}, #{lastDate,jdbcType=DATE}, #{status,jdbcType=INTEGER}, 
+            #{sysbz,jdbcType=NVARCHAR}, #{contTotal1,jdbcType=INTEGER}, #{calcTotal1,jdbcType=DOUBLE}, 
+            #{calcRateCount1,jdbcType=DOUBLE}, #{rate1,jdbcType=DOUBLE}, #{money1,jdbcType=DECIMAL}, 
+            #{kuout1,jdbcType=INTEGER}, #{contTotal2,jdbcType=INTEGER}, #{calcTotal2,jdbcType=DOUBLE}, 
+            #{calcRateCount2,jdbcType=DOUBLE}, #{rate2,jdbcType=DOUBLE}, #{money2,jdbcType=DECIMAL}, 
+            #{kuout2,jdbcType=INTEGER}, #{degree,jdbcType=DOUBLE}, #{del,jdbcType=INTEGER}, 
+            #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, #{js1Uid,jdbcType=INTEGER}, 
+            #{js1Date,jdbcType=TIMESTAMP}, #{js2Uid,jdbcType=INTEGER}, #{js2Date,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdSales" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_sales
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="area != null" >
+                area,
+            </if>
+            <if test="quotiety != null" >
+                quotiety,
+            </if>
+            <if test="yearMonth != null" >
+                year_month,
+            </if>
+            <if test="quarter != null" >
+                quarter,
+            </if>
+            <if test="standard != null" >
+                standard,
+            </if>
+            <if test="taskTotal != null" >
+                task_total,
+            </if>
+            <if test="wcTotal != null" >
+                wc_total,
+            </if>
+            <if test="kuout != null" >
+                kuout,
+            </if>
+            <if test="jsCount != null" >
+                js_count,
+            </if>
+            <if test="jsRate != null" >
+                js_rate,
+            </if>
+            <if test="jsMoney != null" >
+                js_money,
+            </if>
+            <if test="jsDate != null" >
+                js_date,
+            </if>
+            <if test="jsUid != null" >
+                js_uid,
+            </if>
+            <if test="total != null" >
+                total,
+            </if>
+            <if test="rate != null" >
+                rate,
+            </if>
+            <if test="lastDate != null" >
+                last_date,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="sysbz != null" >
+                sysbz,
+            </if>
+            <if test="contTotal1 != null" >
+                cont_total1,
+            </if>
+            <if test="calcTotal1 != null" >
+                calc_total1,
+            </if>
+            <if test="calcRateCount1 != null" >
+                calc_rate_count1,
+            </if>
+            <if test="rate1 != null" >
+                rate1,
+            </if>
+            <if test="money1 != null" >
+                money1,
+            </if>
+            <if test="kuout1 != null" >
+                kuout1,
+            </if>
+            <if test="contTotal2 != null" >
+                cont_total2,
+            </if>
+            <if test="calcTotal2 != null" >
+                calc_total2,
+            </if>
+            <if test="calcRateCount2 != null" >
+                calc_rate_count2,
+            </if>
+            <if test="rate2 != null" >
+                rate2,
+            </if>
+            <if test="money2 != null" >
+                money2,
+            </if>
+            <if test="kuout2 != null" >
+                kuout2,
+            </if>
+            <if test="degree != null" >
+                degree,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="js1Uid != null" >
+                js1_uid,
+            </if>
+            <if test="js1Date != null" >
+                js1_date,
+            </if>
+            <if test="js2Uid != null" >
+                js2_uid,
+            </if>
+            <if test="js2Date != null" >
+                js2_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="area != null" >
+                #{area,jdbcType=INTEGER},
+            </if>
+            <if test="quotiety != null" >
+                #{quotiety,jdbcType=DOUBLE},
+            </if>
+            <if test="yearMonth != null" >
+                #{yearMonth,jdbcType=NVARCHAR},
+            </if>
+            <if test="quarter != null" >
+                #{quarter,jdbcType=INTEGER},
+            </if>
+            <if test="standard != null" >
+                #{standard,jdbcType=INTEGER},
+            </if>
+            <if test="taskTotal != null" >
+                #{taskTotal,jdbcType=INTEGER},
+            </if>
+            <if test="wcTotal != null" >
+                #{wcTotal,jdbcType=DOUBLE},
+            </if>
+            <if test="kuout != null" >
+                #{kuout,jdbcType=DOUBLE},
+            </if>
+            <if test="jsCount != null" >
+                #{jsCount,jdbcType=DOUBLE},
+            </if>
+            <if test="jsRate != null" >
+                #{jsRate,jdbcType=DOUBLE},
+            </if>
+            <if test="jsMoney != null" >
+                #{jsMoney,jdbcType=DECIMAL},
+            </if>
+            <if test="jsDate != null" >
+                #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jsUid != null" >
+                #{jsUid,jdbcType=INTEGER},
+            </if>
+            <if test="total != null" >
+                #{total,jdbcType=DOUBLE},
+            </if>
+            <if test="rate != null" >
+                #{rate,jdbcType=INTEGER},
+            </if>
+            <if test="lastDate != null" >
+                #{lastDate,jdbcType=DATE},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="sysbz != null" >
+                #{sysbz,jdbcType=NVARCHAR},
+            </if>
+            <if test="contTotal1 != null" >
+                #{contTotal1,jdbcType=INTEGER},
+            </if>
+            <if test="calcTotal1 != null" >
+                #{calcTotal1,jdbcType=DOUBLE},
+            </if>
+            <if test="calcRateCount1 != null" >
+                #{calcRateCount1,jdbcType=DOUBLE},
+            </if>
+            <if test="rate1 != null" >
+                #{rate1,jdbcType=DOUBLE},
+            </if>
+            <if test="money1 != null" >
+                #{money1,jdbcType=DECIMAL},
+            </if>
+            <if test="kuout1 != null" >
+                #{kuout1,jdbcType=INTEGER},
+            </if>
+            <if test="contTotal2 != null" >
+                #{contTotal2,jdbcType=INTEGER},
+            </if>
+            <if test="calcTotal2 != null" >
+                #{calcTotal2,jdbcType=DOUBLE},
+            </if>
+            <if test="calcRateCount2 != null" >
+                #{calcRateCount2,jdbcType=DOUBLE},
+            </if>
+            <if test="rate2 != null" >
+                #{rate2,jdbcType=DOUBLE},
+            </if>
+            <if test="money2 != null" >
+                #{money2,jdbcType=DECIMAL},
+            </if>
+            <if test="kuout2 != null" >
+                #{kuout2,jdbcType=INTEGER},
+            </if>
+            <if test="degree != null" >
+                #{degree,jdbcType=DOUBLE},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="js1Uid != null" >
+                #{js1Uid,jdbcType=INTEGER},
+            </if>
+            <if test="js1Date != null" >
+                #{js1Date,jdbcType=TIMESTAMP},
+            </if>
+            <if test="js2Uid != null" >
+                #{js2Uid,jdbcType=INTEGER},
+            </if>
+            <if test="js2Date != null" >
+                #{js2Date,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdSales" >
+        update sd_sales
+        <set >
+            <if test="area != null" >
+                area = #{area,jdbcType=INTEGER},
+            </if>
+            <if test="quotiety != null" >
+                quotiety = #{quotiety,jdbcType=DOUBLE},
+            </if>
+            <if test="yearMonth != null" >
+                year_month = #{yearMonth,jdbcType=NVARCHAR},
+            </if>
+            <if test="quarter != null" >
+                quarter = #{quarter,jdbcType=INTEGER},
+            </if>
+            <if test="standard != null" >
+                standard = #{standard,jdbcType=INTEGER},
+            </if>
+            <if test="taskTotal != null" >
+                task_total = #{taskTotal,jdbcType=INTEGER},
+            </if>
+            <if test="wcTotal != null" >
+                wc_total = #{wcTotal,jdbcType=DOUBLE},
+            </if>
+            <if test="kuout != null" >
+                kuout = #{kuout,jdbcType=DOUBLE},
+            </if>
+            <if test="jsCount != null" >
+                js_count = #{jsCount,jdbcType=DOUBLE},
+            </if>
+            <if test="jsRate != null" >
+                js_rate = #{jsRate,jdbcType=DOUBLE},
+            </if>
+            <if test="jsMoney != null" >
+                js_money = #{jsMoney,jdbcType=DECIMAL},
+            </if>
+            <if test="jsDate != null" >
+                js_date = #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jsUid != null" >
+                js_uid = #{jsUid,jdbcType=INTEGER},
+            </if>
+            <if test="total != null" >
+                total = #{total,jdbcType=DOUBLE},
+            </if>
+            <if test="rate != null" >
+                rate = #{rate,jdbcType=INTEGER},
+            </if>
+            <if test="lastDate != null" >
+                last_date = #{lastDate,jdbcType=DATE},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="sysbz != null" >
+                sysbz = #{sysbz,jdbcType=NVARCHAR},
+            </if>
+            <if test="contTotal1 != null" >
+                cont_total1 = #{contTotal1,jdbcType=INTEGER},
+            </if>
+            <if test="calcTotal1 != null" >
+                calc_total1 = #{calcTotal1,jdbcType=DOUBLE},
+            </if>
+            <if test="calcRateCount1 != null" >
+                calc_rate_count1 = #{calcRateCount1,jdbcType=DOUBLE},
+            </if>
+            <if test="rate1 != null" >
+                rate1 = #{rate1,jdbcType=DOUBLE},
+            </if>
+            <if test="money1 != null" >
+                money1 = #{money1,jdbcType=DECIMAL},
+            </if>
+            <if test="kuout1 != null" >
+                kuout1 = #{kuout1,jdbcType=INTEGER},
+            </if>
+            <if test="contTotal2 != null" >
+                cont_total2 = #{contTotal2,jdbcType=INTEGER},
+            </if>
+            <if test="calcTotal2 != null" >
+                calc_total2 = #{calcTotal2,jdbcType=DOUBLE},
+            </if>
+            <if test="calcRateCount2 != null" >
+                calc_rate_count2 = #{calcRateCount2,jdbcType=DOUBLE},
+            </if>
+            <if test="rate2 != null" >
+                rate2 = #{rate2,jdbcType=DOUBLE},
+            </if>
+            <if test="money2 != null" >
+                money2 = #{money2,jdbcType=DECIMAL},
+            </if>
+            <if test="kuout2 != null" >
+                kuout2 = #{kuout2,jdbcType=INTEGER},
+            </if>
+            <if test="degree != null" >
+                degree = #{degree,jdbcType=DOUBLE},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="js1Uid != null" >
+                js1_uid = #{js1Uid,jdbcType=INTEGER},
+            </if>
+            <if test="js1Date != null" >
+                js1_date = #{js1Date,jdbcType=TIMESTAMP},
+            </if>
+            <if test="js2Uid != null" >
+                js2_uid = #{js2Uid,jdbcType=INTEGER},
+            </if>
+            <if test="js2Date != null" >
+                js2_date = #{js2Date,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdSales" >
+        update sd_sales
+        set area = #{area,jdbcType=INTEGER},
+            quotiety = #{quotiety,jdbcType=DOUBLE},
+            year_month = #{yearMonth,jdbcType=NVARCHAR},
+            quarter = #{quarter,jdbcType=INTEGER},
+            standard = #{standard,jdbcType=INTEGER},
+            task_total = #{taskTotal,jdbcType=INTEGER},
+            wc_total = #{wcTotal,jdbcType=DOUBLE},
+            kuout = #{kuout,jdbcType=DOUBLE},
+            js_count = #{jsCount,jdbcType=DOUBLE},
+            js_rate = #{jsRate,jdbcType=DOUBLE},
+            js_money = #{jsMoney,jdbcType=DECIMAL},
+            js_date = #{jsDate,jdbcType=TIMESTAMP},
+            js_uid = #{jsUid,jdbcType=INTEGER},
+            total = #{total,jdbcType=DOUBLE},
+            rate = #{rate,jdbcType=INTEGER},
+            last_date = #{lastDate,jdbcType=DATE},
+            status = #{status,jdbcType=INTEGER},
+            sysbz = #{sysbz,jdbcType=NVARCHAR},
+            cont_total1 = #{contTotal1,jdbcType=INTEGER},
+            calc_total1 = #{calcTotal1,jdbcType=DOUBLE},
+            calc_rate_count1 = #{calcRateCount1,jdbcType=DOUBLE},
+            rate1 = #{rate1,jdbcType=DOUBLE},
+            money1 = #{money1,jdbcType=DECIMAL},
+            kuout1 = #{kuout1,jdbcType=INTEGER},
+            cont_total2 = #{contTotal2,jdbcType=INTEGER},
+            calc_total2 = #{calcTotal2,jdbcType=DOUBLE},
+            calc_rate_count2 = #{calcRateCount2,jdbcType=DOUBLE},
+            rate2 = #{rate2,jdbcType=DOUBLE},
+            money2 = #{money2,jdbcType=DECIMAL},
+            kuout2 = #{kuout2,jdbcType=INTEGER},
+            degree = #{degree,jdbcType=DOUBLE},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            js1_uid = #{js1Uid,jdbcType=INTEGER},
+            js1_date = #{js1Date,jdbcType=TIMESTAMP},
+            js2_uid = #{js2Uid,jdbcType=INTEGER},
+            js2_date = #{js2Date,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

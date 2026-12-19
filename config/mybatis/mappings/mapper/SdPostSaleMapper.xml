@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdPostSaleMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdPostSale" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="ps_no" property="psNo" jdbcType="NVARCHAR" />
+        <result column="contract_no" property="contractNo" jdbcType="NVARCHAR" />
+        <result column="type" property="type" jdbcType="INTEGER" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="temp_ver" property="tempVer" jdbcType="INTEGER" />
+        <result column="last_kuout" property="lastKuout" jdbcType="NVARCHAR" />
+        <result column="last_status" property="lastStatus" jdbcType="INTEGER" />
+        <result column="post_type" property="postType" jdbcType="INTEGER" />
+        <result column="company" property="company" jdbcType="NVARCHAR" />
+        <result column="person" property="person" jdbcType="NVARCHAR" />
+        <result column="tel" property="tel" jdbcType="NVARCHAR" />
+        <result column="address" property="address" jdbcType="NVARCHAR" />
+        <result column="ccrq" property="ccrq" jdbcType="DATE" />
+        <result column="gcys" property="gcys" jdbcType="INTEGER" />
+        <result column="ggxx" property="ggxx" jdbcType="NVARCHAR" />
+        <result column="vin" property="vin" jdbcType="NVARCHAR" />
+        <result column="cxys" property="cxys" jdbcType="INTEGER" />
+        <result column="dlys" property="dlys" jdbcType="INTEGER" />
+        <result column="total" property="total" jdbcType="INTEGER" />
+        <result column="tmoney" property="tmoney" jdbcType="DECIMAL" />
+        <result column="old_tmoney" property="oldTmoney" jdbcType="DECIMAL" />
+        <result column="sale_uid" property="saleUid" jdbcType="INTEGER" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="update_status" property="updateStatus" jdbcType="INTEGER" />
+        <result column="sfpg" property="sfpg" jdbcType="INTEGER" />
+        <result column="sp_uid" property="spUid" jdbcType="NVARCHAR" />
+        <result column="nord" property="nord" jdbcType="INTEGER" />
+        <result column="sptg_date" property="sptgDate" jdbcType="TIMESTAMP" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+        <result column="complete_uid" property="completeUid" jdbcType="INTEGER" />
+        <result column="complete_date" property="completeDate" jdbcType="TIMESTAMP" />
+        <result column="check_uid" property="checkUid" jdbcType="INTEGER" />
+        <result column="check_date" property="checkDate" jdbcType="TIMESTAMP" />
+        <result column="check_remark" property="checkRemark" jdbcType="NVARCHAR" />
+        <result column="pg_uid" property="pgUid" jdbcType="INTEGER" />
+        <result column="pg_date" property="pgDate" jdbcType="TIMESTAMP" />
+        <result column="sysbz" property="sysbz" jdbcType="NVARCHAR" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, ps_no, contract_no, type, version, temp_ver, last_kuout, last_status, post_type, 
+        company, person, tel, address, ccrq, gcys, ggxx, vin, cxys, dlys, total, tmoney, 
+        old_tmoney, sale_uid, status, update_status, sfpg, sp_uid, nord, sptg_date, del, 
+        create_uid, create_date, update_uid, update_date, complete_uid, complete_date, check_uid, 
+        check_date, check_remark, pg_uid, pg_date, sysbz
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_post_sale
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_post_sale
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdPostSale" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_post_sale ( ps_no, contract_no,             type, version, temp_ver, 
+            last_kuout, last_status, post_type, 
+            company, person, tel, 
+            address, ccrq, gcys, 
+            ggxx, vin, cxys, 
+            dlys, total, tmoney, 
+            old_tmoney, sale_uid, status, 
+            update_status, sfpg, sp_uid, 
+            nord, sptg_date, del, 
+            create_uid, create_date, update_uid, 
+            update_date, complete_uid, complete_date, 
+            check_uid, check_date, check_remark, 
+            pg_uid, pg_date, sysbz
+            )
+        values ( #{psNo,jdbcType=NVARCHAR}, #{contractNo,jdbcType=NVARCHAR},             #{type,jdbcType=INTEGER}, #{version,jdbcType=INTEGER}, #{tempVer,jdbcType=INTEGER}, 
+            #{lastKuout,jdbcType=NVARCHAR}, #{lastStatus,jdbcType=INTEGER}, #{postType,jdbcType=INTEGER}, 
+            #{company,jdbcType=NVARCHAR}, #{person,jdbcType=NVARCHAR}, #{tel,jdbcType=NVARCHAR}, 
+            #{address,jdbcType=NVARCHAR}, #{ccrq,jdbcType=DATE}, #{gcys,jdbcType=INTEGER}, 
+            #{ggxx,jdbcType=NVARCHAR}, #{vin,jdbcType=NVARCHAR}, #{cxys,jdbcType=INTEGER}, 
+            #{dlys,jdbcType=INTEGER}, #{total,jdbcType=INTEGER}, #{tmoney,jdbcType=DECIMAL}, 
+            #{oldTmoney,jdbcType=DECIMAL}, #{saleUid,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, 
+            #{updateStatus,jdbcType=INTEGER}, #{sfpg,jdbcType=INTEGER}, #{spUid,jdbcType=NVARCHAR}, 
+            #{nord,jdbcType=INTEGER}, #{sptgDate,jdbcType=TIMESTAMP}, #{del,jdbcType=INTEGER}, 
+            #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, #{updateUid,jdbcType=INTEGER}, 
+            #{updateDate,jdbcType=TIMESTAMP}, #{completeUid,jdbcType=INTEGER}, #{completeDate,jdbcType=TIMESTAMP}, 
+            #{checkUid,jdbcType=INTEGER}, #{checkDate,jdbcType=TIMESTAMP}, #{checkRemark,jdbcType=NVARCHAR}, 
+            #{pgUid,jdbcType=INTEGER}, #{pgDate,jdbcType=TIMESTAMP}, #{sysbz,jdbcType=NVARCHAR}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdPostSale" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_post_sale
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="psNo != null" >
+                ps_no,
+            </if>
+            <if test="contractNo != null" >
+                contract_no,
+            </if>
+            <if test="type != null" >
+                type,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="tempVer != null" >
+                temp_ver,
+            </if>
+            <if test="lastKuout != null" >
+                last_kuout,
+            </if>
+            <if test="lastStatus != null" >
+                last_status,
+            </if>
+            <if test="postType != null" >
+                post_type,
+            </if>
+            <if test="company != null" >
+                company,
+            </if>
+            <if test="person != null" >
+                person,
+            </if>
+            <if test="tel != null" >
+                tel,
+            </if>
+            <if test="address != null" >
+                address,
+            </if>
+            <if test="ccrq != null" >
+                ccrq,
+            </if>
+            <if test="gcys != null" >
+                gcys,
+            </if>
+            <if test="ggxx != null" >
+                ggxx,
+            </if>
+            <if test="vin != null" >
+                vin,
+            </if>
+            <if test="cxys != null" >
+                cxys,
+            </if>
+            <if test="dlys != null" >
+                dlys,
+            </if>
+            <if test="total != null" >
+                total,
+            </if>
+            <if test="tmoney != null" >
+                tmoney,
+            </if>
+            <if test="oldTmoney != null" >
+                old_tmoney,
+            </if>
+            <if test="saleUid != null" >
+                sale_uid,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="updateStatus != null" >
+                update_status,
+            </if>
+            <if test="sfpg != null" >
+                sfpg,
+            </if>
+            <if test="spUid != null" >
+                sp_uid,
+            </if>
+            <if test="nord != null" >
+                nord,
+            </if>
+            <if test="sptgDate != null" >
+                sptg_date,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+            <if test="completeUid != null" >
+                complete_uid,
+            </if>
+            <if test="completeDate != null" >
+                complete_date,
+            </if>
+            <if test="checkUid != null" >
+                check_uid,
+            </if>
+            <if test="checkDate != null" >
+                check_date,
+            </if>
+            <if test="checkRemark != null" >
+                check_remark,
+            </if>
+            <if test="pgUid != null" >
+                pg_uid,
+            </if>
+            <if test="pgDate != null" >
+                pg_date,
+            </if>
+            <if test="sysbz != null" >
+                sysbz,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="psNo != null" >
+                #{psNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="contractNo != null" >
+                #{contractNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="type != null" >
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="tempVer != null" >
+                #{tempVer,jdbcType=INTEGER},
+            </if>
+            <if test="lastKuout != null" >
+                #{lastKuout,jdbcType=NVARCHAR},
+            </if>
+            <if test="lastStatus != null" >
+                #{lastStatus,jdbcType=INTEGER},
+            </if>
+            <if test="postType != null" >
+                #{postType,jdbcType=INTEGER},
+            </if>
+            <if test="company != null" >
+                #{company,jdbcType=NVARCHAR},
+            </if>
+            <if test="person != null" >
+                #{person,jdbcType=NVARCHAR},
+            </if>
+            <if test="tel != null" >
+                #{tel,jdbcType=NVARCHAR},
+            </if>
+            <if test="address != null" >
+                #{address,jdbcType=NVARCHAR},
+            </if>
+            <if test="ccrq != null" >
+                #{ccrq,jdbcType=DATE},
+            </if>
+            <if test="gcys != null" >
+                #{gcys,jdbcType=INTEGER},
+            </if>
+            <if test="ggxx != null" >
+                #{ggxx,jdbcType=NVARCHAR},
+            </if>
+            <if test="vin != null" >
+                #{vin,jdbcType=NVARCHAR},
+            </if>
+            <if test="cxys != null" >
+                #{cxys,jdbcType=INTEGER},
+            </if>
+            <if test="dlys != null" >
+                #{dlys,jdbcType=INTEGER},
+            </if>
+            <if test="total != null" >
+                #{total,jdbcType=INTEGER},
+            </if>
+            <if test="tmoney != null" >
+                #{tmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="oldTmoney != null" >
+                #{oldTmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="saleUid != null" >
+                #{saleUid,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="updateStatus != null" >
+                #{updateStatus,jdbcType=INTEGER},
+            </if>
+            <if test="sfpg != null" >
+                #{sfpg,jdbcType=INTEGER},
+            </if>
+            <if test="spUid != null" >
+                #{spUid,jdbcType=NVARCHAR},
+            </if>
+            <if test="nord != null" >
+                #{nord,jdbcType=INTEGER},
+            </if>
+            <if test="sptgDate != null" >
+                #{sptgDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="completeUid != null" >
+                #{completeUid,jdbcType=INTEGER},
+            </if>
+            <if test="completeDate != null" >
+                #{completeDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="checkUid != null" >
+                #{checkUid,jdbcType=INTEGER},
+            </if>
+            <if test="checkDate != null" >
+                #{checkDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="checkRemark != null" >
+                #{checkRemark,jdbcType=NVARCHAR},
+            </if>
+            <if test="pgUid != null" >
+                #{pgUid,jdbcType=INTEGER},
+            </if>
+            <if test="pgDate != null" >
+                #{pgDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="sysbz != null" >
+                #{sysbz,jdbcType=NVARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdPostSale" >
+        update sd_post_sale
+        <set >
+            <if test="psNo != null" >
+                ps_no = #{psNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="contractNo != null" >
+                contract_no = #{contractNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="type != null" >
+                type = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="tempVer != null" >
+                temp_ver = #{tempVer,jdbcType=INTEGER},
+            </if>
+            <if test="lastKuout != null" >
+                last_kuout = #{lastKuout,jdbcType=NVARCHAR},
+            </if>
+            <if test="lastStatus != null" >
+                last_status = #{lastStatus,jdbcType=INTEGER},
+            </if>
+            <if test="postType != null" >
+                post_type = #{postType,jdbcType=INTEGER},
+            </if>
+            <if test="company != null" >
+                company = #{company,jdbcType=NVARCHAR},
+            </if>
+            <if test="person != null" >
+                person = #{person,jdbcType=NVARCHAR},
+            </if>
+            <if test="tel != null" >
+                tel = #{tel,jdbcType=NVARCHAR},
+            </if>
+            <if test="address != null" >
+                address = #{address,jdbcType=NVARCHAR},
+            </if>
+            <if test="ccrq != null" >
+                ccrq = #{ccrq,jdbcType=DATE},
+            </if>
+            <if test="gcys != null" >
+                gcys = #{gcys,jdbcType=INTEGER},
+            </if>
+            <if test="ggxx != null" >
+                ggxx = #{ggxx,jdbcType=NVARCHAR},
+            </if>
+            <if test="vin != null" >
+                vin = #{vin,jdbcType=NVARCHAR},
+            </if>
+            <if test="cxys != null" >
+                cxys = #{cxys,jdbcType=INTEGER},
+            </if>
+            <if test="dlys != null" >
+                dlys = #{dlys,jdbcType=INTEGER},
+            </if>
+            <if test="total != null" >
+                total = #{total,jdbcType=INTEGER},
+            </if>
+            <if test="tmoney != null" >
+                tmoney = #{tmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="oldTmoney != null" >
+                old_tmoney = #{oldTmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="saleUid != null" >
+                sale_uid = #{saleUid,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="updateStatus != null" >
+                update_status = #{updateStatus,jdbcType=INTEGER},
+            </if>
+            <if test="sfpg != null" >
+                sfpg = #{sfpg,jdbcType=INTEGER},
+            </if>
+            <if test="spUid != null" >
+                sp_uid = #{spUid,jdbcType=NVARCHAR},
+            </if>
+            <if test="nord != null" >
+                nord = #{nord,jdbcType=INTEGER},
+            </if>
+            <if test="sptgDate != null" >
+                sptg_date = #{sptgDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="completeUid != null" >
+                complete_uid = #{completeUid,jdbcType=INTEGER},
+            </if>
+            <if test="completeDate != null" >
+                complete_date = #{completeDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="checkUid != null" >
+                check_uid = #{checkUid,jdbcType=INTEGER},
+            </if>
+            <if test="checkDate != null" >
+                check_date = #{checkDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="checkRemark != null" >
+                check_remark = #{checkRemark,jdbcType=NVARCHAR},
+            </if>
+            <if test="pgUid != null" >
+                pg_uid = #{pgUid,jdbcType=INTEGER},
+            </if>
+            <if test="pgDate != null" >
+                pg_date = #{pgDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="sysbz != null" >
+                sysbz = #{sysbz,jdbcType=NVARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdPostSale" >
+        update sd_post_sale
+        set ps_no = #{psNo,jdbcType=NVARCHAR},
+            contract_no = #{contractNo,jdbcType=NVARCHAR},
+            type = #{type,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            temp_ver = #{tempVer,jdbcType=INTEGER},
+            last_kuout = #{lastKuout,jdbcType=NVARCHAR},
+            last_status = #{lastStatus,jdbcType=INTEGER},
+            post_type = #{postType,jdbcType=INTEGER},
+            company = #{company,jdbcType=NVARCHAR},
+            person = #{person,jdbcType=NVARCHAR},
+            tel = #{tel,jdbcType=NVARCHAR},
+            address = #{address,jdbcType=NVARCHAR},
+            ccrq = #{ccrq,jdbcType=DATE},
+            gcys = #{gcys,jdbcType=INTEGER},
+            ggxx = #{ggxx,jdbcType=NVARCHAR},
+            vin = #{vin,jdbcType=NVARCHAR},
+            cxys = #{cxys,jdbcType=INTEGER},
+            dlys = #{dlys,jdbcType=INTEGER},
+            total = #{total,jdbcType=INTEGER},
+            tmoney = #{tmoney,jdbcType=DECIMAL},
+            old_tmoney = #{oldTmoney,jdbcType=DECIMAL},
+            sale_uid = #{saleUid,jdbcType=INTEGER},
+            status = #{status,jdbcType=INTEGER},
+            update_status = #{updateStatus,jdbcType=INTEGER},
+            sfpg = #{sfpg,jdbcType=INTEGER},
+            sp_uid = #{spUid,jdbcType=NVARCHAR},
+            nord = #{nord,jdbcType=INTEGER},
+            sptg_date = #{sptgDate,jdbcType=TIMESTAMP},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP},
+            complete_uid = #{completeUid,jdbcType=INTEGER},
+            complete_date = #{completeDate,jdbcType=TIMESTAMP},
+            check_uid = #{checkUid,jdbcType=INTEGER},
+            check_date = #{checkDate,jdbcType=TIMESTAMP},
+            check_remark = #{checkRemark,jdbcType=NVARCHAR},
+            pg_uid = #{pgUid,jdbcType=INTEGER},
+            pg_date = #{pgDate,jdbcType=TIMESTAMP},
+            sysbz = #{sysbz,jdbcType=NVARCHAR}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

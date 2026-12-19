@@ -1,0 +1,20 @@
+QL Server 想要**查询并锁定行（悲观锁，其他事务不能改 / 删，直到当前事务提交）**，核心用 **WITH (UPDLOCK, HOLDLOCK)**，`UPDLOCK` 更新锁、`HOLDLOCK` = SERIALIZABLE 隔离级别，锁到事务结束。
+
+>
+> 注意：必须在**显式事务**里才生效，单独一句不加事务，锁瞬间释放。
+
+## 1、你的语句，加锁版本（推荐，行级更新锁）
+
+```
+BEGIN TRANSACTION; -- 开启事务
+
+SELECT *
+FROM sd_contract WITH (UPDLOCK, HOLDLOCK)
+WHERE contract_no  = '222' AND del = 1;
+
+-- 这里可以执行更新/删除逻辑
+-- UPDATE sd_contract SET xxx WHERE contract_no = '222' and del=1
+
+COMMIT TRANSACTION; -- 提交，释放锁
+-- ROLLBACK; 出错回滚
+```

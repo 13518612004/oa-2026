@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdYssyMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdYssyCustom" extends="com.zhl.oa.mapper.SdYssyMapper.BaseResultMap">
+    <!--区域名称-->
+    <result column="areaName" property="areaName" jdbcType="NVARCHAR"/>
+    <!--合同编号-->
+    <result column="contractNo" property="contractNo" jdbcType="NVARCHAR"/>
+    <!--预收提报人-->
+    <result column="ysUser" property="ysUser" jdbcType="NVARCHAR"/>
+    <!--客户-->
+    <result column="company_name" property="companyName" jdbcType="NVARCHAR"/>
+    <!--转账人-->
+    <result column="zzr" property="zzr" jdbcType="NVARCHAR"/>
+
+    <!--定金明细-->
+    <result column="detail_money" property="detailMoney" jdbcType="DECIMAL"/>
+
+    <!--记账状态-->
+    <result column="isuse" property="isuse" jdbcType="INTEGER"/>
+
+    <!--合同listId-->
+    <result column="con_list_id" property="conListId" jdbcType="INTEGER"/>
+
+
+    <!--预收使用明细Id-->
+    <result column="ylid" property="ylid" jdbcType="INTEGER"/>
+
+    <!--预收到账日期-->
+    <result column="indate" property="indate" jdbcType="TIMESTAMP"/>
+
+    <!--银行账号-->
+    <result column="bank" property="bank" jdbcType="NVARCHAR"/>
+    <result column="type1" property="type1" jdbcType="INTEGER"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, contract_id, money, type, status, stop, remark, sp_uid, sp_date, sp_bz, create_uid, 
+        create_date, update_uid, update_date
+    </sql>
+
+  <!--查询预收信息for审核-->
+  <select id="selectYsForAudit" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdYssyCustom">
+     select c.id contractId, y.id, l.id con_list_id, s.sort1 areaName, c.contract_no contractNo, y.status, y.type, y.money, g.name ysUser, y.create_date, y.stop
+      from sd_contract c
+        inner join sd_contract_list l on c.id = l.contract_id
+        inner join sortonehy s on s.ord = c.area
+        inner join sd_yssy y on y.contract_id = c.id
+        inner join gate g on g.ord = y.create_uid
+      where c.del = 1 and y.del = 1 and y.status = #{status} and y.stop = #{stop} and y.isuse = #{isuse} and c.contract_no is not null
+      order by y.create_date
+    </select>
+
+  <select id="selectYsForAuditDownload" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdYssyCustom">
+    select c.id contractId, y.id, s.sort1 areaName, c.contract_no contractNo, y.status, y.type, y.money, g.name ysUser, y.create_date, y.stop,
+         yl.money detail_money, ys.indate, ys.account, b.name bank, t.name company_name,ys.zzr
+      from sd_contract c
+        inner join sortonehy s on s.ord = c.area
+        inner join sd_yssy y on y.contract_id = c.id
+        inner join gate g on g.ord = y.create_uid
+        inner join sd_yssy_list yl on yl.yssy_id = y.id
+        inner join sd_ys ys on ys.id = yl.ys_id
+        inner join sd_bank b on b.account = ys.account
+        inner join tel t on t.ord = ys.company
+      where y.del = 1 and c.del = 1 and y.status = #{status} and y.stop = #{stop} and y.isuse = #{isuse} and c.contract_no is not null
+      order by y.create_date
+  </select>
+
+
+
+  <!--查询预收使用明细-->
+  <select id="selectYssyList" resultMap="BaseResultMap" parameterType="integer">
+    select t.name company_name, ys.zzr, l.money,g.name ysUser, y.create_date, ys.indate, l.isuse, b.name bank
+    from sd_yssy y
+      inner join sd_yssy_list l on l.yssy_id = y.id
+      inner join sd_ys ys on ys.id = l.ys_id
+      inner join tel t on t.ord = ys.company
+      inner join gate g on g.ord = y.create_uid
+      inner join sd_bank b on b.account = ys.account
+    where y.id = #{id} and y.del = 1
+    </select>
+
+  <select id="selectYssyByParams" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdYssyCustom">
+    select * from sd_yssy where contract_id = #{contractId} and del = 1
+    <if test="status != null and status != ''"> and status = #{status}</if>
+    <if test="ydjFlag != null and ydjFlag == 1"> and status in (1,2) and type in (1,2)</if>
+    <if test="stop != null and stop != ''"> and stop = #{stop}</if>
+  </select>
+
+  <select id="selectBySwitchId" resultMap="BaseResultMap" parameterType="integer">
+    select * from sd_yssy where switch_id = #{switchId} and del = 1
+  </select>
+
+  <select id="selectForJZ" parameterType="int" resultMap="BaseResultMap">
+    select s.sort1 area_name, c.contract_no, y.money, y.qr_date, t.name company_name, ys.zzr, yl.money detail_money, yl.isuse, yl.id ylid
+    from sd_yssy y
+    left join sd_contract c on c.id = y.contract_id
+    left join sortonehy s on s.ord = c.area
+    inner join sd_yssy_list yl on yl.yssy_id = y.id
+    inner join sd_ys ys on ys.id = yl.ys_id
+    inner join tel t on t.ord = ys.company
+
+    where y.status = #{status} and y.del = 1
+  </select>
+
+  <select id="selectYssyByContract" parameterType="int" resultType="com.zhl.oa.model.SdYssyCustom">
+    select * from sd_yssy where contract_id = #{contractId} and del = 1 --and status = 1 and stop = 1
+  </select>
+
+  <select id="selectYssyById" parameterType="int" resultType="com.zhl.oa.model.SdYssyCustom">
+    select * from sd_yssy where id = #{id} and del = 1 and status &lt; 3 and stop = 1
+  </select>
+
+  <select id="selectByContForUpdate" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_yssy WITH (UPDLOCK, HOLDLOCK) where contract_id = #{contractId} and type &lt;= 2 and ys_status = 1 and del = 1
+  </select>
+  <select id="selectSyDetail" parameterType="int" resultMap="BaseResultMap">
+    select l.money, b.type1, y.zzr from sd_yssy ys
+      inner join sd_yssy_list l on ys.id = l.yssy_id
+      inner join sd_ys y on y.id = l.ys_id
+      inner join sd_bank b on b.account = y.account
+    where ys.contract_id = #{contractId} and ys.del = 1 and l.del = 1 and y.del = 1
+  </select>
+
+  <select id="selectById4Update" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_yssy WITH (UPDLOCK, HOLDLOCK) where id = #{id} and del = 1
+  </select>
+</mapper>

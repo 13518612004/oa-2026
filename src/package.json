@@ -1,0 +1,68 @@
+{
+  "signFlowConfig": {
+    "autoFinish": true,
+    "signFlowTitle": "首达汽车销售合同签署"
+  },
+  "signers": [
+    {
+      "signFields": [
+        {
+          "normalSignFieldConfig": {
+            "signFieldPosition": {
+              "positionY": "700",
+              "positionPage": "1",
+              "positionX": "500"
+            },
+            "signFieldStyle": 1
+          },
+          "customBizNum": "D20240113001",
+          "fileId": "74fda8e9989345df8778b58b1eab8595"
+        }
+      ],
+      "signerType": 0,
+      "psnSignerInfo": {
+        "psnInfo": {
+          "psnName": "张龙"
+        },
+        "psnAccount": "17862298056"
+      },
+      "noticeConfig": {
+        "noticeTypes": "1"
+      }
+    },
+    {
+      "orgSignerInfo": {
+        "orgName": "山东首达汽车制造有限公司",
+        "transactorInfo": {
+          "psnAccount": "17862298056"
+        }
+      },
+      "signConfig": {
+        "forcedReadingTime": 10,
+        "signOrder": 1
+      },
+      "signerType": 1,
+      "signFields": [
+        {
+          "customBizNum": "供方",
+          "fileId": "3040f1bfc9bd4bb1b1d50a20ea659f05",
+          "normalSignFieldConfig": {
+            "signFieldPosition": {
+              "positionPage": "1",
+              "positionX": 80,
+              "positionY": 700
+            },
+            "signFieldStyle": 1,
+            "assignedSealId": "75712803-7335-479b-9666-670ed39d8ae2"
+          }
+        }
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "fileName": "D20240113001",
+      "fileId": "74fda8e9989345df8778b58b1eab8595"
+    }
+  ]
+}

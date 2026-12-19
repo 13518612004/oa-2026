@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.KuinMapperCustom">
+
+	<!-- 系统中最大的入库编号 -->
+	<select id="selectMaxRkbh" parameterType="string" resultType="string">
+		<!-- <bind name="currentDate" value="'%' + currentDateStr + '%'" /> -->
+		select max(right(rkbh, 11)) from kuin where  del = 1 and rkbh like 'SCRK_' + #{currentDateStr} + '%'
+	</select>
+	
+	<!-- 新增 -->
+	<insert id="insert" useGeneratedKeys="true" keyProperty="ord" parameterType="com.zhl.oa.model.Kuin">
+		insert into kuin (title, ck,
+		complete1, status, date3,
+		date5, catein, intro,
+		intro2, company, caigou,
+		Joinkuhh, sort, cateid,
+		cateid2, cateid3, del,
+		delcate, deldate, date7,
+		kg, sort1, rkbh,
+		zdy1, zdy2, zdy3,
+		zdy4, zdy5, zdy6,
+		QTID, source, fromid,
+		ModifyStamp, alt, kuin
+		)
+		values (#{title,jdbcType=NVARCHAR}, #{ck,jdbcType=INTEGER},
+		#{complete1,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, #{date3,jdbcType=TIMESTAMP},
+		#{date5,jdbcType=TIMESTAMP}, #{catein,jdbcType=INTEGER}, #{intro,jdbcType=LONGNVARCHAR},
+		#{intro2,jdbcType=NVARCHAR}, #{company,jdbcType=INTEGER}, #{caigou,jdbcType=INTEGER},
+		#{joinkuhh,jdbcType=INTEGER}, #{sort,jdbcType=INTEGER}, #{cateid,jdbcType=INTEGER},
+		#{cateid2,jdbcType=INTEGER}, #{cateid3,jdbcType=INTEGER}, #{del,jdbcType=INTEGER},
+		#{delcate,jdbcType=INTEGER}, #{deldate,jdbcType=TIMESTAMP}, #{date7,jdbcType=TIMESTAMP},
+		#{kg,jdbcType=INTEGER}, #{sort1,jdbcType=INTEGER}, #{rkbh,jdbcType=NVARCHAR},
+		#{zdy1,jdbcType=NVARCHAR}, #{zdy2,jdbcType=NVARCHAR}, #{zdy3,jdbcType=NVARCHAR},
+		#{zdy4,jdbcType=NVARCHAR}, #{zdy5,jdbcType=INTEGER}, #{zdy6,jdbcType=INTEGER},
+		#{qtid,jdbcType=INTEGER}, #{source,jdbcType=INTEGER}, #{fromid,jdbcType=INTEGER},
+		#{modifystamp,jdbcType=VARCHAR}, #{alt,jdbcType=INTEGER}, #{kuin,jdbcType=INTEGER}
+		)
+	</insert>
+
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.Kuin">
+		<result column="ord" property="ord" jdbcType="INTEGER" />
+		<result column="title" property="title" jdbcType="NVARCHAR" />
+		<result column="ck" property="ck" jdbcType="INTEGER" />
+		<result column="complete1" property="complete1" jdbcType="INTEGER" />
+		<result column="status" property="status" jdbcType="INTEGER" />
+		<result column="date3" property="date3" jdbcType="TIMESTAMP" />
+		<result column="date5" property="date5" jdbcType="TIMESTAMP" />
+		<result column="catein" property="catein" jdbcType="INTEGER" />
+		<result column="intro" property="intro" jdbcType="LONGNVARCHAR" />
+		<result column="intro2" property="intro2" jdbcType="NVARCHAR" />
+		<result column="company" property="company" jdbcType="INTEGER" />
+		<result column="caigou" property="caigou" jdbcType="INTEGER" />
+		<result column="Joinkuhh" property="joinkuhh" jdbcType="INTEGER" />
+		<result column="sort" property="sort" jdbcType="INTEGER" />
+		<result column="cateid" property="cateid" jdbcType="INTEGER" />
+		<result column="cateid2" property="cateid2" jdbcType="INTEGER" />
+		<result column="cateid3" property="cateid3" jdbcType="INTEGER" />
+		<result column="del" property="del" jdbcType="INTEGER" />
+		<result column="delcate" property="delcate" jdbcType="INTEGER" />
+		<result column="deldate" property="deldate" jdbcType="TIMESTAMP" />
+		<result column="date7" property="date7" jdbcType="TIMESTAMP" />
+		<result column="kg" property="kg" jdbcType="INTEGER" />
+		<result column="sort1" property="sort1" jdbcType="INTEGER" />
+		<result column="rkbh" property="rkbh" jdbcType="NVARCHAR" />
+		<result column="zdy1" property="zdy1" jdbcType="NVARCHAR" />
+		<result column="zdy2" property="zdy2" jdbcType="NVARCHAR" />
+		<result column="zdy3" property="zdy3" jdbcType="NVARCHAR" />
+		<result column="zdy4" property="zdy4" jdbcType="NVARCHAR" />
+		<result column="zdy5" property="zdy5" jdbcType="INTEGER" />
+		<result column="zdy6" property="zdy6" jdbcType="INTEGER" />
+		<result column="QTID" property="qtid" jdbcType="INTEGER" />
+		<result column="source" property="source" jdbcType="INTEGER" />
+		<result column="fromid" property="fromid" jdbcType="INTEGER" />
+		<result column="ModifyStamp" property="modifystamp" jdbcType="VARCHAR" />
+		<result column="alt" property="alt" jdbcType="INTEGER" />
+		<result column="kuin" property="kuin" jdbcType="INTEGER" />
+	</resultMap>
+</mapper>

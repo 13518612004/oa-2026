@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdPsBzMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdPsBz" extends="com.zhl.oa.mapper.SdPsBzMapper.BaseResultMap">
+
+  </resultMap>
+
+  <sql id="Base_Column_List">
+      id, ps_id, version, remark, create_uid, create_date, del, sysbz
+  </sql>
+
+  <select id="selectList" parameterType="com.zhl.oa.model.SdPostSaleCustom" resultMap="BaseResultMap">
+    select * from sd_ps_bz
+    <where>
+      <if test="id != null and id != ''">and ps_id = #{id}</if>
+      <if test="version != null and version != ''">and version = #{version}</if>
+    </where>
+    order by version, id asc
+  </select>
+
+  <update id="updateLastVer" parameterType="com.zhl.oa.model.SdPostSaleCustom">
+    update sd_ps_bz set status = #{status}, del = #{del}, update_uid = #{updateUid}, update_date = #{updateDate}
+    <where>
+      <if test="id != null and id != ''">ps_id = #{id}</if>
+      <if test="version != null and version != ''">and version = #{version}</if>
+      <if test="del != null and del != ''">and del = #{del}</if>
+    </where>
+  </update>
+
+  <select id="selectPsBzByPsId" parameterType="com.zhl.oa.model.SdPostSaleCustom" resultMap="BaseResultMap">
+    select * from sd_ps_bz where ps_id = #{id} and version &lt; #{tempVer} order by version desc
+  </select>
+
+</mapper>

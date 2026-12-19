@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SortonehyMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.Sortonehy" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="sort1" property="sort1" jdbcType="NVARCHAR" />
+        <result column="gate1" property="gate1" jdbcType="INTEGER" />
+        <result column="gate2" property="gate2" jdbcType="INTEGER" />
+        <result column="id1" property="id1" jdbcType="INTEGER" />
+        <result column="deepth" property="deepth" jdbcType="INTEGER" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="NowMoney" property="nowmoney" jdbcType="DECIMAL" />
+        <result column="isStop" property="isstop" jdbcType="INTEGER" />
+        <result column="color" property="color" jdbcType="VARCHAR" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, ord, sort1, gate1, gate2, id1, deepth, del, NowMoney, isStop, color
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sortonehy
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sortonehy
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Sortonehy" >
+        insert into sortonehy (id, ord, sort1, 
+            gate1, gate2, id1, 
+            deepth, del, NowMoney, 
+            isStop, color)
+        values (#{id,jdbcType=INTEGER}, #{ord,jdbcType=INTEGER}, #{sort1,jdbcType=NVARCHAR}, 
+            #{gate1,jdbcType=INTEGER}, #{gate2,jdbcType=INTEGER}, #{id1,jdbcType=INTEGER}, 
+            #{deepth,jdbcType=INTEGER}, #{del,jdbcType=INTEGER}, #{nowmoney,jdbcType=DECIMAL}, 
+            #{isstop,jdbcType=INTEGER}, #{color,jdbcType=VARCHAR})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.Sortonehy" >
+        insert into sortonehy
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="sort1 != null" >
+                sort1,
+            </if>
+            <if test="gate1 != null" >
+                gate1,
+            </if>
+            <if test="gate2 != null" >
+                gate2,
+            </if>
+            <if test="id1 != null" >
+                id1,
+            </if>
+            <if test="deepth != null" >
+                deepth,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="nowmoney != null" >
+                NowMoney,
+            </if>
+            <if test="isstop != null" >
+                isStop,
+            </if>
+            <if test="color != null" >
+                color,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="sort1 != null" >
+                #{sort1,jdbcType=NVARCHAR},
+            </if>
+            <if test="gate1 != null" >
+                #{gate1,jdbcType=INTEGER},
+            </if>
+            <if test="gate2 != null" >
+                #{gate2,jdbcType=INTEGER},
+            </if>
+            <if test="id1 != null" >
+                #{id1,jdbcType=INTEGER},
+            </if>
+            <if test="deepth != null" >
+                #{deepth,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="nowmoney != null" >
+                #{nowmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="isstop != null" >
+                #{isstop,jdbcType=INTEGER},
+            </if>
+            <if test="color != null" >
+                #{color,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.Sortonehy" >
+        update sortonehy
+        <set >
+            <if test="ord != null" >
+                ord = #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="sort1 != null" >
+                sort1 = #{sort1,jdbcType=NVARCHAR},
+            </if>
+            <if test="gate1 != null" >
+                gate1 = #{gate1,jdbcType=INTEGER},
+            </if>
+            <if test="gate2 != null" >
+                gate2 = #{gate2,jdbcType=INTEGER},
+            </if>
+            <if test="id1 != null" >
+                id1 = #{id1,jdbcType=INTEGER},
+            </if>
+            <if test="deepth != null" >
+                deepth = #{deepth,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="nowmoney != null" >
+                NowMoney = #{nowmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="isstop != null" >
+                isStop = #{isstop,jdbcType=INTEGER},
+            </if>
+            <if test="color != null" >
+                color = #{color,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.Sortonehy" >
+        update sortonehy
+        set ord = #{ord,jdbcType=INTEGER},
+            sort1 = #{sort1,jdbcType=NVARCHAR},
+            gate1 = #{gate1,jdbcType=INTEGER},
+            gate2 = #{gate2,jdbcType=INTEGER},
+            id1 = #{id1,jdbcType=INTEGER},
+            deepth = #{deepth,jdbcType=INTEGER},
+            del = #{del,jdbcType=INTEGER},
+            NowMoney = #{nowmoney,jdbcType=DECIMAL},
+            isStop = #{isstop,jdbcType=INTEGER},
+            color = #{color,jdbcType=VARCHAR}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,160 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:task="http://www.springframework.org/schema/task"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+		http://www.springframework.org/schema/beans/spring-beans.xsd 
+		http://www.springframework.org/schema/mvc 
+		http://www.springframework.org/schema/mvc/spring-mvc.xsd 
+		http://www.springframework.org/schema/context 
+		http://www.springframework.org/schema/context/spring-context.xsd 
+		http://www.springframework.org/schema/aop 
+		http://www.springframework.org/schema/aop/spring-aop.xsd 
+		http://www.springframework.org/schema/tx 
+		http://www.springframework.org/schema/tx/spring-tx.xsd
+	  http://www.springframework.org/schema/task
+	  http://www.springframework.org/schema/task/spring-task.xsd ">
+
+  <!--配置注释驱动-->
+  <mvc:annotation-driven conversion-service="myConvert"/>
+
+  <!-- 排程注入 -->
+  <task:annotation-driven/>
+
+  <!--类型转换器-->
+  <bean id="myConvert" class="org.springframework.format.support.FormattingConversionServiceFactoryBean">
+    <property name="converters">
+      <set>
+        <bean class="com.zhl.interceptor.DateConverter"/>
+      </set>
+    </property>
+  </bean>
+
+  <!-- 用组件扫描器，扫描controller包 -->
+  <context:component-scan base-package="com.zhl.oa.controller"/>
+
+  <!-- 开启注解处理器适配器、处理器映射器等开关 -->
+  <mvc:annotation-driven>
+    <!-- 指定http返回编码格式，不然返回ajax请求json会出现中文乱码 -->
+             <mvc:message-converters>
+                 <bean class="org.springframework.http.converter.StringHttpMessageConverter">
+                    <property name="supportedMediaTypes">
+                         <list>
+                             <value>text/html;charset=UTF-8</value>
+                             <value>application/json;charset=UTF-8</value>
+                             <value>*/*;charset=UTF-8</value>
+                         </list>
+                     </property>
+                 </bean>
+             </mvc:message-converters>
+  </mvc:annotation-driven>
+
+  <!-- 定时任务 -->
+  <!--<task:scheduled-tasks>-->
+    <!--<task:scheduled ref="commonService" method="testA" cron="0 10 0 1 * ?"/>-->
+  <!--</task:scheduled-tasks>-->
+
+  <!--&lt;!&ndash; 配置定时任务的线程池 &ndash;&gt;-->
+  <!--<task:scheduler id="myScheduler" pool-size="10"/>-->
+
+  <!--&lt;!&ndash;定时器开关，配置定时任务的线程池&ndash;&gt;-->
+  <!--<task:annotation-driven scheduler="myScheduler" mode="proxy" />-->
+
+  <!--配置自动扫描的包-->
+  <!--<context:component-scan base-package="com.zhl.oa.task" use-default-filters="false"/>-->
+
+  <!-- 配置拦截器 -->
+  <mvc:interceptors>
+    <mvc:interceptor>
+      <!-- 需要拦截的地址 -->
+      <mvc:mapping path="/**"/>
+      <mvc:exclude-mapping path="/index.jsp"/>
+      <mvc:exclude-mapping path="/m"/> <!-- 手机端 -->
+      <mvc:exclude-mapping path="/initLogin"/>
+      <mvc:exclude-mapping path="/erpLogin"/>
+      <mvc:exclude-mapping path="/json/**"/>
+      <mvc:exclude-mapping path="/getCode"/>
+      <mvc:exclude-mapping path="/task/mobileSearch"/>
+      <mvc:exclude-mapping path="/sgt/**"/>
+      <mvc:exclude-mapping path="/task/createMCost2"/>
+      <bean class="com.zhl.interceptor.SecurityInterceptor"/>
+    </mvc:interceptor>
+  </mvc:interceptors>
+
+  <!-- 配置多媒体解析器 -->
+  <!-- 定义文件上传解析器 -->
+  <bean id="multipartResolver"
+        class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+    <!-- 设定默认编码 -->
+    <property name="defaultEncoding" value="UTF-8"></property>
+    <!-- 设定文件上传的最大值5MB，5*1024*1024 -->
+    <!--<property name="maxUploadSize" value="5242880"></property>-->
+    <!-- 设定文件上传的最大值15MB，15*1024*1024 -->
+    <property name="maxUploadSize" value="15728640"></property>
+  </bean>
+
+  <bean class="org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter">
+    <property name="messageConverters">
+      <list>
+        <ref bean="mappingJacksonHttpMessageConverter"/>
+      </list>
+    </property>
+  </bean>
+
+  <!-- springmvc返回支持json类型   -->
+  <bean id="mappingJacksonHttpMessageConverter"
+        class="org.springframework.http.converter.json.MappingJackson2HttpMessageConverter">
+    <property name="supportedMediaTypes">
+      <list>
+        <value>application/json;charset=UTF-8</value>
+        <value>text/html;charset=UTF-8</value>
+        <value>text/plain;charset=UTF-8</value>
+      </list>
+    </property>
+  </bean>
+
+
+<!--
+  <bean class="org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer">
+    <property name="templateLoaderPath" value="/WEB-INF/html/"/>
+  </bean>
+
+  <bean id="freemarkerConfiguration" class="org.springframework.beans.factory.config.PropertiesFactoryBean"/>
+
+  <bean id="viewResolver" class="org.springframework.web.servlet.view.freemarker.FreeMarkerViewResolver">
+    <property name="viewClass" value="org.springframework.web.servlet.view.freemarker.FreeMarkerView"/>
+    <property name="contentType" value="text/html;charset=utf-8"/>
+    <property name="suffix" value=".html"/>
+    <property name="order" value="0"/>
+  </bean>
+-->
+
+  <bean id="freemarkerConfiguration"
+        class="org.springframework.beans.factory.config.PropertiesFactoryBean">
+    <property name="location" value="classpath:freemarker.properties" />
+  </bean>
+  <!-- html视图解析器 必须先配置freemarkerConfig,注意html是没有prefix前缀属性的 -->
+  <bean id="freemarkerConfig"
+        class="org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer">
+    <property name="freemarkerSettings" ref="freemarkerConfiguration" />
+    <property name="templateLoaderPath">
+      <value>/WEB-INF/html/</value>
+    </property>
+  </bean>
+  <bean id="htmlviewResolver"
+        class="org.springframework.web.servlet.view.freemarker.FreeMarkerViewResolver">
+    <property name="suffix" value=".html" />
+    <property name="order" value="0"></property>
+    <property name="contentType" value="text/html;charset=UTF-8"></property>
+  </bean>
+
+  <!-- 配置jsp的视图解析器 -->
+  <bean id="viewResolverJsp" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+    <property name="prefix" value="/WEB-INF/views/"/>
+    <property name="suffix" value=".jsp"/>
+    <property name="order" value="2"/>
+  </bean>
+</beans>

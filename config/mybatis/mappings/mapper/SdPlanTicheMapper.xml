@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdPlanTicheMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdPlanTiche" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="title" property="title" jdbcType="NVARCHAR" />
+        <result column="ytcrq" property="ytcrq" jdbcType="DATE" />
+        <result column="mdd" property="mdd" jdbcType="NVARCHAR" />
+        <result column="gnxx" property="gnxx" jdbcType="INTEGER" />
+        <result column="qyct" property="qyct" jdbcType="INTEGER" />
+        <result column="tclx" property="tclx" jdbcType="INTEGER" />
+        <result column="fyfs" property="fyfs" jdbcType="INTEGER" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="tcmx" property="tcmx" jdbcType="NVARCHAR" />
+        <result column="tcbz" property="tcbz" jdbcType="NVARCHAR" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="js_uid" property="jsUid" jdbcType="INTEGER" />
+        <result column="js_date" property="jsDate" jdbcType="TIMESTAMP" />
+        <result column="fc_uid" property="fcUid" jdbcType="INTEGER" />
+        <result column="fc_date" property="fcDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, title, ytcrq, mdd, gnxx, qyct, tclx, fyfs, status, tcmx, tcbz, create_uid, create_date, 
+        js_uid, js_date, fc_uid, fc_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_plan_tiche
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_plan_tiche
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdPlanTiche" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_plan_tiche (id, title, ytcrq, 
+            mdd, gnxx, qyct, 
+            tclx, fyfs, status, 
+            tcmx, tcbz, create_uid, 
+            create_date, js_uid, js_date, 
+            fc_uid, fc_date)
+        values (#{id,jdbcType=INTEGER}, #{title,jdbcType=NVARCHAR}, #{ytcrq,jdbcType=DATE}, 
+            #{mdd,jdbcType=NVARCHAR}, #{gnxx,jdbcType=INTEGER}, #{qyct,jdbcType=INTEGER}, 
+            #{tclx,jdbcType=INTEGER}, #{fyfs,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, 
+            #{tcmx,jdbcType=NVARCHAR}, #{tcbz,jdbcType=NVARCHAR}, #{createUid,jdbcType=INTEGER}, 
+            #{createDate,jdbcType=TIMESTAMP}, #{jsUid,jdbcType=INTEGER}, #{jsDate,jdbcType=TIMESTAMP}, 
+            #{fcUid,jdbcType=INTEGER}, #{fcDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdPlanTiche" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_plan_tiche
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="title != null" >
+                title,
+            </if>
+            <if test="ytcrq != null" >
+                ytcrq,
+            </if>
+            <if test="mdd != null" >
+                mdd,
+            </if>
+            <if test="gnxx != null" >
+                gnxx,
+            </if>
+            <if test="qyct != null" >
+                qyct,
+            </if>
+            <if test="tclx != null" >
+                tclx,
+            </if>
+            <if test="fyfs != null" >
+                fyfs,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="tcmx != null" >
+                tcmx,
+            </if>
+            <if test="tcbz != null" >
+                tcbz,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="jsUid != null" >
+                js_uid,
+            </if>
+            <if test="jsDate != null" >
+                js_date,
+            </if>
+            <if test="fcUid != null" >
+                fc_uid,
+            </if>
+            <if test="fcDate != null" >
+                fc_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="title != null" >
+                #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="ytcrq != null" >
+                #{ytcrq,jdbcType=DATE},
+            </if>
+            <if test="mdd != null" >
+                #{mdd,jdbcType=NVARCHAR},
+            </if>
+            <if test="gnxx != null" >
+                #{gnxx,jdbcType=INTEGER},
+            </if>
+            <if test="qyct != null" >
+                #{qyct,jdbcType=INTEGER},
+            </if>
+            <if test="tclx != null" >
+                #{tclx,jdbcType=INTEGER},
+            </if>
+            <if test="fyfs != null" >
+                #{fyfs,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="tcmx != null" >
+                #{tcmx,jdbcType=NVARCHAR},
+            </if>
+            <if test="tcbz != null" >
+                #{tcbz,jdbcType=NVARCHAR},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jsUid != null" >
+                #{jsUid,jdbcType=INTEGER},
+            </if>
+            <if test="jsDate != null" >
+                #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="fcUid != null" >
+                #{fcUid,jdbcType=INTEGER},
+            </if>
+            <if test="fcDate != null" >
+                #{fcDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdPlanTiche" >
+        update sd_plan_tiche
+        <set >
+            <if test="title != null" >
+                title = #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="ytcrq != null" >
+                ytcrq = #{ytcrq,jdbcType=DATE},
+            </if>
+            <if test="mdd != null" >
+                mdd = #{mdd,jdbcType=NVARCHAR},
+            </if>
+            <if test="gnxx != null" >
+                gnxx = #{gnxx,jdbcType=INTEGER},
+            </if>
+            <if test="qyct != null" >
+                qyct = #{qyct,jdbcType=INTEGER},
+            </if>
+            <if test="tclx != null" >
+                tclx = #{tclx,jdbcType=INTEGER},
+            </if>
+            <if test="fyfs != null" >
+                fyfs = #{fyfs,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="tcmx != null" >
+                tcmx = #{tcmx,jdbcType=NVARCHAR},
+            </if>
+            <if test="tcbz != null" >
+                tcbz = #{tcbz,jdbcType=NVARCHAR},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jsUid != null" >
+                js_uid = #{jsUid,jdbcType=INTEGER},
+            </if>
+            <if test="jsDate != null" >
+                js_date = #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="fcUid != null" >
+                fc_uid = #{fcUid,jdbcType=INTEGER},
+            </if>
+            <if test="fcDate != null" >
+                fc_date = #{fcDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdPlanTiche" >
+        update sd_plan_tiche
+        set title = #{title,jdbcType=NVARCHAR},
+            ytcrq = #{ytcrq,jdbcType=DATE},
+            mdd = #{mdd,jdbcType=NVARCHAR},
+            gnxx = #{gnxx,jdbcType=INTEGER},
+            qyct = #{qyct,jdbcType=INTEGER},
+            tclx = #{tclx,jdbcType=INTEGER},
+            fyfs = #{fyfs,jdbcType=INTEGER},
+            status = #{status,jdbcType=INTEGER},
+            tcmx = #{tcmx,jdbcType=NVARCHAR},
+            tcbz = #{tcbz,jdbcType=NVARCHAR},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            js_uid = #{jsUid,jdbcType=INTEGER},
+            js_date = #{jsDate,jdbcType=TIMESTAMP},
+            fc_uid = #{fcUid,jdbcType=INTEGER},
+            fc_date = #{fcDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

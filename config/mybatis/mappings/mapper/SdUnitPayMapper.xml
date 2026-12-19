@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdUnitPayMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdUnitPay" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="type_id" property="typeId" jdbcType="INTEGER" />
+        <result column="process_id" property="processId" jdbcType="INTEGER" />
+        <result column="unit_pay" property="unitPay" jdbcType="DECIMAL" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, type_id, process_id, unit_pay, remark, del, create_uid, create_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_unit_pay
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_unit_pay
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdUnitPay" >
+        insert into sd_unit_pay (id, type_id, process_id, 
+            unit_pay, remark, del, 
+            create_uid, create_date)
+        values (#{id,jdbcType=INTEGER}, #{typeId,jdbcType=INTEGER}, #{processId,jdbcType=INTEGER}, 
+            #{unitPay,jdbcType=DECIMAL}, #{remark,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER}, 
+            #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdUnitPay" >
+        insert into sd_unit_pay
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="typeId != null" >
+                type_id,
+            </if>
+            <if test="processId != null" >
+                process_id,
+            </if>
+            <if test="unitPay != null" >
+                unit_pay,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="typeId != null" >
+                #{typeId,jdbcType=INTEGER},
+            </if>
+            <if test="processId != null" >
+                #{processId,jdbcType=INTEGER},
+            </if>
+            <if test="unitPay != null" >
+                #{unitPay,jdbcType=DECIMAL},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdUnitPay" >
+        update sd_unit_pay
+        <set >
+            <if test="typeId != null" >
+                type_id = #{typeId,jdbcType=INTEGER},
+            </if>
+            <if test="processId != null" >
+                process_id = #{processId,jdbcType=INTEGER},
+            </if>
+            <if test="unitPay != null" >
+                unit_pay = #{unitPay,jdbcType=DECIMAL},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdUnitPay" >
+        update sd_unit_pay
+        set type_id = #{typeId,jdbcType=INTEGER},
+            process_id = #{processId,jdbcType=INTEGER},
+            unit_pay = #{unitPay,jdbcType=DECIMAL},
+            remark = #{remark,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdYssyMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdYssy" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="contract_id" property="contractId" jdbcType="INTEGER" />
+        <result column="switch_id" property="switchId" jdbcType="INTEGER" />
+        <result column="money" property="money" jdbcType="DECIMAL" />
+        <result column="type" property="type" jdbcType="INTEGER" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="stop" property="stop" jdbcType="INTEGER" />
+        <result column="ys_status" property="ysStatus" jdbcType="INTEGER" />
+        <result column="isuse" property="isuse" jdbcType="INTEGER" />
+        <result column="use_type" property="useType" jdbcType="INTEGER" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="qrsp_uid" property="qrspUid" jdbcType="INTEGER" />
+        <result column="qr_date" property="qrDate" jdbcType="TIMESTAMP" />
+        <result column="qr_bz" property="qrBz" jdbcType="NVARCHAR" />
+        <result column="js_uid" property="jsUid" jdbcType="INTEGER" />
+        <result column="js_date" property="jsDate" jdbcType="TIMESTAMP" />
+        <result column="js_bz" property="jsBz" jdbcType="NVARCHAR" />
+        <result column="thsp_uid" property="thspUid" jdbcType="INTEGER" />
+        <result column="th_date" property="thDate" jdbcType="TIMESTAMP" />
+        <result column="th_bz" property="thBz" jdbcType="NVARCHAR" />
+        <result column="jz_uid" property="jzUid" jdbcType="INTEGER" />
+        <result column="jz_date" property="jzDate" jdbcType="TIMESTAMP" />
+        <result column="jz_bz" property="jzBz" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, contract_id, switch_id, money, type, status, stop, ys_status, isuse, use_type, 
+        remark, qrsp_uid, qr_date, qr_bz, js_uid, js_date, js_bz, thsp_uid, th_date, th_bz, 
+        jz_uid, jz_date, jz_bz, del, create_uid, create_date, update_uid, update_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_yssy
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_yssy
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdYssy" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_yssy ( contract_id, switch_id, 
+            money, type, status, 
+            stop, ys_status, isuse, 
+            use_type, remark, qrsp_uid, 
+            qr_date, qr_bz, js_uid, 
+            js_date, js_bz, thsp_uid, 
+            th_date, th_bz, jz_uid, 
+            jz_date, jz_bz, del, 
+            create_uid, create_date, update_uid, 
+            update_date)
+        values ( #{contractId,jdbcType=INTEGER}, #{switchId,jdbcType=INTEGER}, 
+            #{money,jdbcType=DECIMAL}, #{type,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, 
+            #{stop,jdbcType=INTEGER}, #{ysStatus,jdbcType=INTEGER}, #{isuse,jdbcType=INTEGER}, 
+            #{useType,jdbcType=INTEGER}, #{remark,jdbcType=NVARCHAR}, #{qrspUid,jdbcType=INTEGER}, 
+            #{qrDate,jdbcType=TIMESTAMP}, #{qrBz,jdbcType=NVARCHAR}, #{jsUid,jdbcType=INTEGER}, 
+            #{jsDate,jdbcType=TIMESTAMP}, #{jsBz,jdbcType=NVARCHAR}, #{thspUid,jdbcType=INTEGER}, 
+            #{thDate,jdbcType=TIMESTAMP}, #{thBz,jdbcType=NVARCHAR}, #{jzUid,jdbcType=INTEGER}, 
+            #{jzDate,jdbcType=TIMESTAMP}, #{jzBz,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER}, 
+            #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, #{updateUid,jdbcType=INTEGER}, 
+            #{updateDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdYssy" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_yssy
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="contractId != null" >
+                contract_id,
+            </if>
+            <if test="switchId != null" >
+                switch_id,
+            </if>
+            <if test="money != null" >
+                money,
+            </if>
+            <if test="type != null" >
+                type,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="stop != null" >
+                stop,
+            </if>
+            <if test="ysStatus != null" >
+                ys_status,
+            </if>
+            <if test="isuse != null" >
+                isuse,
+            </if>
+            <if test="useType != null" >
+                use_type,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="qrspUid != null" >
+                qrsp_uid,
+            </if>
+            <if test="qrDate != null" >
+                qr_date,
+            </if>
+            <if test="qrBz != null" >
+                qr_bz,
+            </if>
+            <if test="jsUid != null" >
+                js_uid,
+            </if>
+            <if test="jsDate != null" >
+                js_date,
+            </if>
+            <if test="jsBz != null" >
+                js_bz,
+            </if>
+            <if test="thspUid != null" >
+                thsp_uid,
+            </if>
+            <if test="thDate != null" >
+                th_date,
+            </if>
+            <if test="thBz != null" >
+                th_bz,
+            </if>
+            <if test="jzUid != null" >
+                jz_uid,
+            </if>
+            <if test="jzDate != null" >
+                jz_date,
+            </if>
+            <if test="jzBz != null" >
+                jz_bz,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="contractId != null" >
+                #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="switchId != null" >
+                #{switchId,jdbcType=INTEGER},
+            </if>
+            <if test="money != null" >
+                #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="type != null" >
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="stop != null" >
+                #{stop,jdbcType=INTEGER},
+            </if>
+            <if test="ysStatus != null" >
+                #{ysStatus,jdbcType=INTEGER},
+            </if>
+            <if test="isuse != null" >
+                #{isuse,jdbcType=INTEGER},
+            </if>
+            <if test="useType != null" >
+                #{useType,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="qrspUid != null" >
+                #{qrspUid,jdbcType=INTEGER},
+            </if>
+            <if test="qrDate != null" >
+                #{qrDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="qrBz != null" >
+                #{qrBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="jsUid != null" >
+                #{jsUid,jdbcType=INTEGER},
+            </if>
+            <if test="jsDate != null" >
+                #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jsBz != null" >
+                #{jsBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="thspUid != null" >
+                #{thspUid,jdbcType=INTEGER},
+            </if>
+            <if test="thDate != null" >
+                #{thDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="thBz != null" >
+                #{thBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="jzUid != null" >
+                #{jzUid,jdbcType=INTEGER},
+            </if>
+            <if test="jzDate != null" >
+                #{jzDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jzBz != null" >
+                #{jzBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdYssy" >
+        update sd_yssy
+        <set >
+            <if test="contractId != null" >
+                contract_id = #{contractId,jdbcType=INTEGER},
+            </if>
+            <if test="switchId != null" >
+                switch_id = #{switchId,jdbcType=INTEGER},
+            </if>
+            <if test="money != null" >
+                money = #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="type != null" >
+                type = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="stop != null" >
+                stop = #{stop,jdbcType=INTEGER},
+            </if>
+            <if test="ysStatus != null" >
+                ys_status = #{ysStatus,jdbcType=INTEGER},
+            </if>
+            <if test="isuse != null" >
+                isuse = #{isuse,jdbcType=INTEGER},
+            </if>
+            <if test="useType != null" >
+                use_type = #{useType,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="qrspUid != null" >
+                qrsp_uid = #{qrspUid,jdbcType=INTEGER},
+            </if>
+            <if test="qrDate != null" >
+                qr_date = #{qrDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="qrBz != null" >
+                qr_bz = #{qrBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="jsUid != null" >
+                js_uid = #{jsUid,jdbcType=INTEGER},
+            </if>
+            <if test="jsDate != null" >
+                js_date = #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jsBz != null" >
+                js_bz = #{jsBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="thspUid != null" >
+                thsp_uid = #{thspUid,jdbcType=INTEGER},
+            </if>
+            <if test="thDate != null" >
+                th_date = #{thDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="thBz != null" >
+                th_bz = #{thBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="jzUid != null" >
+                jz_uid = #{jzUid,jdbcType=INTEGER},
+            </if>
+            <if test="jzDate != null" >
+                jz_date = #{jzDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jzBz != null" >
+                jz_bz = #{jzBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdYssy" >
+        update sd_yssy
+        set contract_id = #{contractId,jdbcType=INTEGER},
+            switch_id = #{switchId,jdbcType=INTEGER},
+            money = #{money,jdbcType=DECIMAL},
+            type = #{type,jdbcType=INTEGER},
+            status = #{status,jdbcType=INTEGER},
+            stop = #{stop,jdbcType=INTEGER},
+            ys_status = #{ysStatus,jdbcType=INTEGER},
+            isuse = #{isuse,jdbcType=INTEGER},
+            use_type = #{useType,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=NVARCHAR},
+            qrsp_uid = #{qrspUid,jdbcType=INTEGER},
+            qr_date = #{qrDate,jdbcType=TIMESTAMP},
+            qr_bz = #{qrBz,jdbcType=NVARCHAR},
+            js_uid = #{jsUid,jdbcType=INTEGER},
+            js_date = #{jsDate,jdbcType=TIMESTAMP},
+            js_bz = #{jsBz,jdbcType=NVARCHAR},
+            thsp_uid = #{thspUid,jdbcType=INTEGER},
+            th_date = #{thDate,jdbcType=TIMESTAMP},
+            th_bz = #{thBz,jdbcType=NVARCHAR},
+            jz_uid = #{jzUid,jdbcType=INTEGER},
+            jz_date = #{jzDate,jdbcType=TIMESTAMP},
+            jz_bz = #{jzBz,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

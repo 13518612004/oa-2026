@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdProcessMapperCustom">
+
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.SdProcessCustom">
+	 	<id column="id" property="id" jdbcType="INTEGER" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="sort" property="sort" jdbcType="INTEGER" />
+    <result column="pid" property="pid" jdbcType="INTEGER" />
+    <result column="ord" property="ord" jdbcType="INTEGER" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+	</resultMap>
+
+	<!-- 根据车型查询工序 -->
+	<select id="selectByCarType" resultMap="BaseResultMap"
+		parameterType="java.lang.Integer">
+		select pro.*
+		from sd_process pro
+			left join sd_unit_pay pay on pay.process_id = pro.id
+		where 
+			pro.del = 1 and pay.type_id = #{typeId}
+		order by pro.sort
+	</select>
+	
+	<select id="selectForMcost" resultType="com.zhl.oa.model.SdProcessCustom">
+		select id , name from sd_process where pid = 0 and del = 1 order by sort
+	</select>
+
+</mapper>

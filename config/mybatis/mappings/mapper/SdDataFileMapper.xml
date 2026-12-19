@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdDataFileMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdDataFile" >
+        <id column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="type" property="type" jdbcType="INTEGER" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="upload_date" property="uploadDate" jdbcType="NVARCHAR" />
+        <result column="address" property="address" jdbcType="NVARCHAR" />
+        <result column="count" property="count" jdbcType="INTEGER" />
+        <result column="download_log" property="downloadLog" jdbcType="NVARCHAR" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_user" property="createUser" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        ord, type, version, upload_date, address, count, download_log, remark, del, create_user, 
+        create_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_data_file
+        where ord = #{ord,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_data_file
+        where ord = #{ord,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdDataFile" >
+        insert into sd_data_file (type, version,
+            upload_date, address, count, 
+            download_log, remark, del, 
+            create_user, create_date)
+        values (#{type,jdbcType=INTEGER}, #{version,jdbcType=INTEGER},
+            #{uploadDate,jdbcType=NVARCHAR}, #{address,jdbcType=NVARCHAR}, #{count,jdbcType=INTEGER}, 
+            #{downloadLog,jdbcType=NVARCHAR}, #{remark,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER}, 
+            #{createUser,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdDataFile" >
+        insert into sd_data_file
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="type != null" >
+                type,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="uploadDate != null" >
+                upload_date,
+            </if>
+            <if test="address != null" >
+                address,
+            </if>
+            <if test="count != null" >
+                count,
+            </if>
+            <if test="downloadLog != null" >
+                download_log,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUser != null" >
+                create_user,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="type != null" >
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="uploadDate != null" >
+                #{uploadDate,jdbcType=NVARCHAR},
+            </if>
+            <if test="address != null" >
+                #{address,jdbcType=NVARCHAR},
+            </if>
+            <if test="count != null" >
+                #{count,jdbcType=INTEGER},
+            </if>
+            <if test="downloadLog != null" >
+                #{downloadLog,jdbcType=NVARCHAR},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUser != null" >
+                #{createUser,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdDataFile" >
+        update sd_data_file
+        <set >
+            <if test="type != null" >
+                type = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="uploadDate != null" >
+                upload_date = #{uploadDate,jdbcType=NVARCHAR},
+            </if>
+            <if test="address != null" >
+                address = #{address,jdbcType=NVARCHAR},
+            </if>
+            <if test="count != null" >
+                count = #{count,jdbcType=INTEGER},
+            </if>
+            <if test="downloadLog != null" >
+                download_log = #{downloadLog,jdbcType=NVARCHAR},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUser != null" >
+                create_user = #{createUser,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where ord = #{ord,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdDataFile" >
+        update sd_data_file
+        set type = #{type,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            upload_date = #{uploadDate,jdbcType=NVARCHAR},
+            address = #{address,jdbcType=NVARCHAR},
+            count = #{count,jdbcType=INTEGER},
+            download_log = #{downloadLog,jdbcType=NVARCHAR},
+            remark = #{remark,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            create_user = #{createUser,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP}
+        where ord = #{ord,jdbcType=INTEGER}
+    </update>
+</mapper>

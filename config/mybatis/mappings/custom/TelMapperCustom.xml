@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.TelMapperCustom" >
+
+  <!-- 查询领用客户信息 -->
+  <select id="selectCustomer" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select ord, name, sort2 from tel where sort1 > 0
+    <if test="uid != null and uid != ''"> and (cateid = #{uid} or charindex(#{uid}+',', share+',') &gt; 0) and del = 1</if>
+    order by name collate Chinese_PRC_CI_AI_WS
+  </select>
+
+  <select id="selectByName" parameterType="string" resultMap="BaseResultMap">
+    select ord, name  from tel where name like '%' + #{khmc} +'%'
+    order by name collate Chinese_PRC_CI_AI_WS
+  </select>
+  
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.TelCustom">
+    <result column="ord" property="ord" jdbcType="INTEGER" />
+    <result column="sort" property="sort" jdbcType="NVARCHAR" />
+    <result column="name" property="name" jdbcType="NVARCHAR" />
+    <result column="khid" property="khid" jdbcType="NVARCHAR" />
+    <result column="area" property="area" jdbcType="INTEGER" />
+    <result column="trade" property="trade" jdbcType="INTEGER" />
+    <result column="sort1" property="sort1" jdbcType="INTEGER" />
+    <result column="sort2" property="sort2" jdbcType="INTEGER" />
+    <result column="ly" property="ly" jdbcType="INTEGER" />
+    <result column="jz" property="jz" jdbcType="INTEGER" />
+    <result column="person" property="person" jdbcType="INTEGER" />
+    <result column="phone" property="phone" jdbcType="NVARCHAR" />
+    <result column="fax" property="fax" jdbcType="NVARCHAR" />
+    <result column="email" property="email" jdbcType="NVARCHAR" />
+    <result column="faren" property="faren" jdbcType="NVARCHAR" />
+    <result column="zijin" property="zijin" jdbcType="DECIMAL" />
+    <result column="pernum1" property="pernum1" jdbcType="INTEGER" />
+    <result column="pernum2" property="pernum2" jdbcType="INTEGER" />
+    <result column="url" property="url" jdbcType="NVARCHAR" />
+    <result column="zip" property="zip" jdbcType="NVARCHAR" />
+    <result column="address" property="address" jdbcType="NVARCHAR" />
+    <result column="gate" property="gate" jdbcType="NVARCHAR" />
+    <result column="product" property="product" jdbcType="LONGNVARCHAR" />
+    <result column="intro" property="intro" jdbcType="LONGNVARCHAR" />
+    <result column="c2" property="c2" jdbcType="LONGNVARCHAR" />
+    <result column="c3" property="c3" jdbcType="LONGNVARCHAR" />
+    <result column="c4" property="c4" jdbcType="LONGNVARCHAR" />
+    <result column="x" property="x" jdbcType="NVARCHAR" />
+    <result column="h" property="h" jdbcType="NVARCHAR" />
+    <result column="f" property="f" jdbcType="NVARCHAR" />
+    <result column="num1" property="num1" jdbcType="DECIMAL" />
+    <result column="num2" property="num2" jdbcType="DECIMAL" />
+    <result column="share" property="share" jdbcType="NVARCHAR" />
+    <result column="order1" property="order1" jdbcType="INTEGER" />
+    <result column="cateadd" property="cateadd" jdbcType="INTEGER" />
+    <result column="cateorder1" property="cateorder1" jdbcType="INTEGER" />
+    <result column="cateid" property="cateid" jdbcType="INTEGER" />
+    <result column="cateid2" property="cateid2" jdbcType="INTEGER" />
+    <result column="cateid3" property="cateid3" jdbcType="INTEGER" />
+    <result column="cateid4" property="cateid4" jdbcType="INTEGER" />
+    <result column="cateidgq" property="cateidgq" jdbcType="INTEGER" />
+    <result column="date2" property="date2" jdbcType="TIMESTAMP" />
+    <result column="date1" property="date1" jdbcType="TIMESTAMP" />
+    <result column="datepro" property="datepro" jdbcType="TIMESTAMP" />
+    <result column="dategq" property="dategq" jdbcType="TIMESTAMP" />
+    <result column="profect1" property="profect1" jdbcType="INTEGER" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="delcate" property="delcate" jdbcType="INTEGER" />
+    <result column="deldate" property="deldate" jdbcType="TIMESTAMP" />
+    <result column="date8" property="date8" jdbcType="TIMESTAMP" />
+    <result column="datealt" property="datealt" jdbcType="TIMESTAMP" />
+    <result column="bank_1" property="bank1" jdbcType="NVARCHAR" />
+    <result column="bank_2" property="bank2" jdbcType="NVARCHAR" />
+    <result column="bank_7" property="bank7" jdbcType="NVARCHAR" />
+    <result column="bank_3" property="bank3" jdbcType="NVARCHAR" />
+    <result column="bank_4" property="bank4" jdbcType="NVARCHAR" />
+    <result column="bank_5" property="bank5" jdbcType="NVARCHAR" />
+    <result column="bank_6" property="bank6" jdbcType="NVARCHAR" />
+    <result column="bank2_1" property="bank21" jdbcType="NVARCHAR" />
+    <result column="bank2_2" property="bank22" jdbcType="NVARCHAR" />
+    <result column="bank2_7" property="bank27" jdbcType="NVARCHAR" />
+    <result column="bank2_3" property="bank23" jdbcType="NVARCHAR" />
+    <result column="bank2_4" property="bank24" jdbcType="NVARCHAR" />
+    <result column="bank2_5" property="bank25" jdbcType="NVARCHAR" />
+    <result column="bank2_6" property="bank26" jdbcType="NVARCHAR" />
+    <result column="fkdays" property="fkdays" jdbcType="INTEGER" />
+    <result column="fkdate" property="fkdate" jdbcType="INTEGER" />
+    <result column="jf" property="jf" jdbcType="DECIMAL" />
+    <result column="jf2" property="jf2" jdbcType="DECIMAL" />
+    <result column="company" property="company" jdbcType="INTEGER" />
+    <result column="pym" property="pym" jdbcType="NVARCHAR" />
+    <result column="sort3" property="sort3" jdbcType="INTEGER" />
+    <result column="datelast" property="datelast" jdbcType="TIMESTAMP" />
+    <result column="sortfq" property="sortfq" jdbcType="INTEGER" />
+    <result column="zdy1" property="zdy1" jdbcType="NVARCHAR" />
+    <result column="zdy2" property="zdy2" jdbcType="NVARCHAR" />
+    <result column="zdy3" property="zdy3" jdbcType="NVARCHAR" />
+    <result column="zdy4" property="zdy4" jdbcType="NVARCHAR" />
+    <result column="zdy5" property="zdy5" jdbcType="INTEGER" />
+    <result column="zdy6" property="zdy6" jdbcType="INTEGER" />
+    <result column="hk_xz" property="hkXz" jdbcType="DECIMAL" />
+    <result column="money1" property="money1" jdbcType="DECIMAL" />
+    <result column="hmd" property="hmd" jdbcType="INTEGER" />
+    <result column="sharecontact" property="sharecontact" jdbcType="INTEGER" />
+    <result column="replyShare" property="replyshare" jdbcType="INTEGER" />
+    <result column="ModifyStamp" property="modifystamp" jdbcType="VARCHAR" />
+    <result column="tel_excel_drSign" property="telExcelDrsign" jdbcType="BIGINT" />
+    <result column="tel_excel_drUser" property="telExcelDruser" jdbcType="INTEGER" />
+    <result column="sp" property="sp" jdbcType="INTEGER" />
+    <result column="cateid_sp" property="cateidSp" jdbcType="INTEGER" />
+    <result column="status_sp" property="statusSp" jdbcType="INTEGER" />
+    <result column="date_sp" property="dateSp" jdbcType="TIMESTAMP" />
+    <result column="intro_sp_cateid" property="introSpCateid" jdbcType="INTEGER" />
+    <result column="credit" property="credit" jdbcType="INTEGER" />
+    <result column="isNeedQuali" property="isneedquali" jdbcType="INTEGER" />
+    <result column="qualifications" property="qualifications" jdbcType="INTEGER" />
+    <result column="sp_qualifications" property="spQualifications" jdbcType="INTEGER" />
+    <result column="cateid_sp_qualifications" property="cateidSpQualifications" jdbcType="INTEGER" />
+    <result column="status_sp_qualifications" property="statusSpQualifications" jdbcType="INTEGER" />
+    <result column="lat" property="lat" jdbcType="DECIMAL" />
+    <result column="lng" property="lng" jdbcType="DECIMAL" />
+    <result column="hascoord" property="hascoord" jdbcType="INTEGER" />
+	</resultMap>    
+</mapper>

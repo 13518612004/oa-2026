@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdRrecordMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdRrecordCustom">
+    <id column="id" property="id" jdbcType="INTEGER" />
+    <result column="rNo" property="rno" jdbcType="NVARCHAR" />
+    <result column="area" property="area" jdbcType="INTEGER" />
+    <result column="company" property="company" jdbcType="INTEGER" />
+    <result column="rperson" property="rperson" jdbcType="INTEGER" />
+    <result column="rname" property="rname" jdbcType="NVARCHAR" />
+    <result column="mobile1" property="mobile1" jdbcType="NVARCHAR" />
+    <result column="mobile2" property="mobile2" jdbcType="NVARCHAR" />
+    <result column="sales_uid" property="salesUid" jdbcType="INTEGER" />
+    <result column="legal_person" property="legalPerson" jdbcType="NVARCHAR" />
+    <result column="version" property="version" jdbcType="INTEGER" />
+    <result column="rrecord" property="rrecord" jdbcType="NVARCHAR" />
+    <result column="remark" property="remark" jdbcType="NVARCHAR" />
+    <result column="state" property="state" jdbcType="INTEGER" />
+    <result column="current_audit" property="currentAudit" jdbcType="INTEGER" />
+    <result column="through_date" property="throughDate" jdbcType="DATE" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+
+    <!--custom-->
+    <result column="companyName" property="companyName" jdbcType="NVARCHAR" />
+    <result column="areaName" property="areaName" jdbcType="NVARCHAR" />
+    <result column="salesUser" property="salesUser" jdbcType="NVARCHAR" />
+    <result column="auditName" property="auditName" jdbcType="NVARCHAR" />
+  </resultMap>
+
+  <!--根据当前日期查询最大备案编号-->
+  <select id="selectMaxRNo" parameterType="string" resultType="string">
+     select max(rno) from sd_rrecord where rno like '%' + #{rno} +'%'
+   </select>
+
+  <select id="selectByParam" parameterType="com.zhl.oa.model.SdRrecordCustom" resultType="com.zhl.oa.model.SdRrecordCustom">
+    select t.name companyName, r.legal_person, s.sort1 areaName, g.name salesUser, g1.name auditName, * from sd_rrecord r
+    inner join tel t on t.ord = r.company
+    inner join sortonehy s on s.id = r.area
+    inner join gate g on g.ord = r.create_uid
+    left join gate g1 on g1.ord = r.current_audit
+    <where>
+      r.del = #{del}
+      <if test="id != null">and r.id = #{id}</if>
+      <if test="state != null">and r.state = #{state}</if>
+      <if test="area != null">and r.area = #{area}</if>
+      <if test="companyName != null and companyName != ''">and t.name like '%' + #{companyName} + '%' </if>
+      <if test="createUids != null and createUids != ''">and ${createUids}</if>
+      <if test="spr == 1 and currentAudit != null">and current_audit = #{currentAudit}</if>
+      <if test="spr == 1 and currentAudit == null">and current_audit is null</if>
+    </where>
+  </select>
+
+  <select id="selectMoney" resultMap="BaseResultMap" parameterType="integer">
+    select top 1 *
+    from sd_rrecord
+    where company =  #{id} and del = 1 and through_date is not null
+    order by id desc
+  </select>
+
+  <select id="selectCountByCompany" parameterType="int" resultType="int">
+    select count(*) from sd_rrecord where company = #{company} and del = 1
+  </select>
+</mapper>

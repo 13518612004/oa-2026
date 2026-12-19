@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdPostSaleMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdPostSaleCustom"
+             extends="com.zhl.oa.mapper.SdPostSaleMapper.BaseResultMap">
+    <result column="gcys_name" property="gcysName" jdbcType="VARCHAR"/>
+    <result column="cxys_name" property="cxysName" jdbcType="VARCHAR"/>
+    <result column="dlys_name" property="dlysName" jdbcType="VARCHAR"/>
+    <result column="sale_user" property="saleUser" jdbcType="VARCHAR"/>
+    <result column="sale_user" property="saleUser" jdbcType="VARCHAR"/>
+    <result column="sale_user" property="saleUser" jdbcType="VARCHAR"/>
+    <result column="sale_user" property="saleUser" jdbcType="VARCHAR"/>
+    <result column="complete_name" property="completeName" jdbcType="VARCHAR"/>
+    <result column="check_name" property="checkName" jdbcType="VARCHAR"/>
+    <result column="create_user" property="createUser" jdbcType="VARCHAR"/>
+    <result column="dqspr" property="dqspr" jdbcType="VARCHAR"/>
+    <result column="pg_user" property="pgUser" jdbcType="VARCHAR"/>
+    <result column="last_status" property="lastStatus" jdbcType="VARCHAR"/>
+  </resultMap>
+
+  <select id="selectMaxPsNo" parameterType="string" resultType="string">
+    select Max(ps_no) from sd_post_sale where ps_no like #{psHeas}+'%'
+  </select>
+
+  <select id="selectXL" parameterType="com.zhl.oa.model.SdPostSaleCustom" resultMap="BaseResultMap">
+    select  ps.last_status, ps.sfpg, ps.version, g2.name create_user, g1.name dqspr, o1.pname gcys_name, o2.pname cxys_name, o3.pname dlys_name, ps.id, ps_no, type, company +'-'+ person company, ccrq, status, update_status, g.name sale_user, ps.pg_uid, ps.pg_date, g3.name pg_user, ps.check_remark
+    from sd_post_sale ps
+      left join sd_option o1 on o1.id = ps.gcys
+      left join sd_option o2 on o2.id = ps.cxys
+      left join sd_option o3 on o3.id = ps.dlys
+      left join gate g on g.ord = ps.sale_uid
+      left join gate g1 on g1.ord = ps.sp_uid
+      left join gate g2 on g2.ord = ps.create_uid
+      left join gate g3 on g3.ord = ps.pg_uid
+    <where>
+      ps.del = 1
+      <if test="psNo != null and psNo != ''">and ps_no like '%'+#{psNo}+'%'</if>
+      <if test="psNoHead != null and psNoHead != ''">and ps_no like #{psNoHead}+'%'</if>
+      <if test="company != null and company != ''">and company like '%'+#{company}+'%'</if>
+      <if test="person != null and person != ''">and person like '%'+#{person}+'%'</if>
+      <if test="gcysName != null and gcysName != ''">and o1.pname like '%'+#{gcysName}+'%'</if>
+      <if test="cxysName != null and cxysName != ''">and o2.pname like '%'+#{cxysName}+'%'</if>
+      <if test="saleUser != null and saleUser != ''">and g.name like '%'+#{saleUser}+'%'</if>
+      <if test="xlrList != null">and ps.create_uid in
+        <foreach item="xlrList" collection="xlrList" open="(" separator="," close=")">#{xlrList}</foreach>
+      </if>
+
+    </where>
+    order by ps.id desc
+  </select>
+
+  <select id="selectXLDetail" parameterType="com.zhl.oa.model.SdPostSaleCustom" resultMap="BaseResultMap">
+  select g4.name dqspr, ps.last_kuout, ps.last_status, ps.post_type, ps.version, ps.temp_ver, ps.create_uid, ps.status, ps.update_status, ggxx, ps.total, g.name sale_user, o1.pname gcys_name,
+  o2.pname cxys_name, ps.id, ps_no, ps.tmoney, ps.contract_no, type, o3.pname dlys_name, company, person, ps_no, ps.tel, ps.address, ps.ccrq, ps.vin, g1.name create_user,
+  g2.name complete_name, g3.name check_name, create_date, complete_date, check_date, ps.pg_uid, ps.pg_date, ps.check_remark
+   from sd_post_sale ps
+    left join sd_option o1 on o1.id = ps.gcys
+    left join sd_option o2 on o2.id = ps.cxys
+    left join sd_option o3 on o3.id = ps.dlys
+    left join gate g on g.ord = ps.sale_uid
+    left join gate g1 on g1.ord = ps.create_uid
+    left join gate g2 on g2.ord = ps.complete_uid
+    left join gate g3 on g3.ord = ps.check_uid
+    left join gate g4 on g4.ord = ps.sp_uid
+    where ps.del = 1 and ps.id = #{id}
+  </select>
+  <select id="selectById" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_post_sale where id = #{id} and del = 1
+  </select>
+
+  <select id="selectByContractNo" parameterType="string" resultMap="BaseResultMap">
+    select ps_no, tmoney from sd_post_sale where contract_no = #{contractNo} and status &lt;&gt; 2 and del = 1
+  </select>
+</mapper>

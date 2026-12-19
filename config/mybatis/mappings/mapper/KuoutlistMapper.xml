@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.KuoutlistMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.Kuoutlist" >
+        <result column="id" property="id" jdbcType="INTEGER" />
+        <result column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="price1" property="price1" jdbcType="NVARCHAR" />
+        <result column="num1" property="num1" jdbcType="DECIMAL" />
+        <result column="num2" property="num2" jdbcType="DECIMAL" />
+        <result column="num3" property="num3" jdbcType="DECIMAL" />
+        <result column="num4" property="num4" jdbcType="DECIMAL" />
+        <result column="kuout" property="kuout" jdbcType="INTEGER" />
+        <result column="ku" property="ku" jdbcType="INTEGER" />
+        <result column="order1" property="order1" jdbcType="INTEGER" />
+        <result column="dateadd" property="dateadd" jdbcType="TIMESTAMP" />
+        <result column="date7" property="date7" jdbcType="TIMESTAMP" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="addcate" property="addcate" jdbcType="INTEGER" />
+        <result column="bz" property="bz" jdbcType="INTEGER" />
+        <result column="js" property="js" jdbcType="NVARCHAR" />
+        <result column="money1" property="money1" jdbcType="DECIMAL" />
+        <result column="company" property="company" jdbcType="INTEGER" />
+        <result column="unit" property="unit" jdbcType="INTEGER" />
+        <result column="contractlist" property="contractlist" jdbcType="INTEGER" />
+        <result column="intro" property="intro" jdbcType="DECIMAL" />
+        <result column="pricemonth" property="pricemonth" jdbcType="DECIMAL" />
+        <result column="zdy1" property="zdy1" jdbcType="NVARCHAR" />
+        <result column="zdy2" property="zdy2" jdbcType="NVARCHAR" />
+        <result column="zdy3" property="zdy3" jdbcType="NVARCHAR" />
+        <result column="zdy4" property="zdy4" jdbcType="NVARCHAR" />
+        <result column="zdy5" property="zdy5" jdbcType="INTEGER" />
+        <result column="zdy6" property="zdy6" jdbcType="INTEGER" />
+        <result column="date2" property="date2" jdbcType="TIMESTAMP" />
+        <result column="MOrderID" property="morderid" jdbcType="INTEGER" />
+        <result column="M2_OrderID" property="m2Orderid" jdbcType="INTEGER" />
+        <result column="ph" property="ph" jdbcType="NVARCHAR" />
+        <result column="xlh" property="xlh" jdbcType="NVARCHAR" />
+        <result column="JoinDBListID" property="joindblistid" jdbcType="INTEGER" />
+        <result column="kuoutlist" property="kuoutlist" jdbcType="INTEGER" />
+        <result column="commUnitAttr" property="communitattr" jdbcType="NVARCHAR" />
+        <result column="AssistUnit" property="assistunit" jdbcType="INTEGER" />
+        <result column="AssistNum" property="assistnum" jdbcType="DECIMAL" />
+        <result column="ProductAttr1" property="productattr1" jdbcType="INTEGER" />
+        <result column="ProductAttr2" property="productattr2" jdbcType="INTEGER" />
+        <result column="ProductAttrBatchId" property="productattrbatchid" jdbcType="INTEGER" />
+        <result column="CKAccStatus" property="ckaccstatus" jdbcType="INTEGER" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Kuoutlist" >
+        insert into kuoutlist (ord, price1,
+            num1, num2, num3, 
+            num4, kuout, ku, 
+            order1, dateadd, date7, 
+            del, addcate, bz, 
+            js, money1, company, 
+            unit, contractlist, intro, 
+            pricemonth, zdy1, zdy2, 
+            zdy3, zdy4, zdy5, 
+            zdy6, date2, MOrderID, 
+            M2_OrderID, ph, xlh, 
+            JoinDBListID, kuoutlist, commUnitAttr, 
+            AssistUnit, AssistNum, ProductAttr1, 
+            ProductAttr2, ProductAttrBatchId, CKAccStatus
+            )
+        values (#{ord,jdbcType=INTEGER}, #{price1,jdbcType=NVARCHAR},
+            #{num1,jdbcType=DECIMAL}, #{num2,jdbcType=DECIMAL}, #{num3,jdbcType=DECIMAL}, 
+            #{num4,jdbcType=DECIMAL}, #{kuout,jdbcType=INTEGER}, #{ku,jdbcType=INTEGER}, 
+            #{order1,jdbcType=INTEGER}, #{dateadd,jdbcType=TIMESTAMP}, #{date7,jdbcType=TIMESTAMP}, 
+            #{del,jdbcType=INTEGER}, #{addcate,jdbcType=INTEGER}, #{bz,jdbcType=INTEGER}, 
+            #{js,jdbcType=NVARCHAR}, #{money1,jdbcType=DECIMAL}, #{company,jdbcType=INTEGER}, 
+            #{unit,jdbcType=INTEGER}, #{contractlist,jdbcType=INTEGER}, #{intro,jdbcType=DECIMAL}, 
+            #{pricemonth,jdbcType=DECIMAL}, #{zdy1,jdbcType=NVARCHAR}, #{zdy2,jdbcType=NVARCHAR}, 
+            #{zdy3,jdbcType=NVARCHAR}, #{zdy4,jdbcType=NVARCHAR}, #{zdy5,jdbcType=INTEGER}, 
+            #{zdy6,jdbcType=INTEGER}, #{date2,jdbcType=TIMESTAMP}, #{morderid,jdbcType=INTEGER}, 
+            #{m2Orderid,jdbcType=INTEGER}, #{ph,jdbcType=NVARCHAR}, #{xlh,jdbcType=NVARCHAR}, 
+            #{joindblistid,jdbcType=INTEGER}, #{kuoutlist,jdbcType=INTEGER}, #{communitattr,jdbcType=NVARCHAR}, 
+            #{assistunit,jdbcType=INTEGER}, #{assistnum,jdbcType=DECIMAL}, #{productattr1,jdbcType=INTEGER}, 
+            #{productattr2,jdbcType=INTEGER}, #{productattrbatchid,jdbcType=INTEGER}, #{ckaccstatus,jdbcType=INTEGER}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.Kuoutlist" >
+        insert into kuoutlist
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="price1 != null" >
+                price1,
+            </if>
+            <if test="num1 != null" >
+                num1,
+            </if>
+            <if test="num2 != null" >
+                num2,
+            </if>
+            <if test="num3 != null" >
+                num3,
+            </if>
+            <if test="num4 != null" >
+                num4,
+            </if>
+            <if test="kuout != null" >
+                kuout,
+            </if>
+            <if test="ku != null" >
+                ku,
+            </if>
+            <if test="order1 != null" >
+                order1,
+            </if>
+            <if test="dateadd != null" >
+                dateadd,
+            </if>
+            <if test="date7 != null" >
+                date7,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="addcate != null" >
+                addcate,
+            </if>
+            <if test="bz != null" >
+                bz,
+            </if>
+            <if test="js != null" >
+                js,
+            </if>
+            <if test="money1 != null" >
+                money1,
+            </if>
+            <if test="company != null" >
+                company,
+            </if>
+            <if test="unit != null" >
+                unit,
+            </if>
+            <if test="contractlist != null" >
+                contractlist,
+            </if>
+            <if test="intro != null" >
+                intro,
+            </if>
+            <if test="pricemonth != null" >
+                pricemonth,
+            </if>
+            <if test="zdy1 != null" >
+                zdy1,
+            </if>
+            <if test="zdy2 != null" >
+                zdy2,
+            </if>
+            <if test="zdy3 != null" >
+                zdy3,
+            </if>
+            <if test="zdy4 != null" >
+                zdy4,
+            </if>
+            <if test="zdy5 != null" >
+                zdy5,
+            </if>
+            <if test="zdy6 != null" >
+                zdy6,
+            </if>
+            <if test="date2 != null" >
+                date2,
+            </if>
+            <if test="morderid != null" >
+                MOrderID,
+            </if>
+            <if test="m2Orderid != null" >
+                M2_OrderID,
+            </if>
+            <if test="ph != null" >
+                ph,
+            </if>
+            <if test="xlh != null" >
+                xlh,
+            </if>
+            <if test="joindblistid != null" >
+                JoinDBListID,
+            </if>
+            <if test="kuoutlist != null" >
+                kuoutlist,
+            </if>
+            <if test="communitattr != null" >
+                commUnitAttr,
+            </if>
+            <if test="assistunit != null" >
+                AssistUnit,
+            </if>
+            <if test="assistnum != null" >
+                AssistNum,
+            </if>
+            <if test="productattr1 != null" >
+                ProductAttr1,
+            </if>
+            <if test="productattr2 != null" >
+                ProductAttr2,
+            </if>
+            <if test="productattrbatchid != null" >
+                ProductAttrBatchId,
+            </if>
+            <if test="ckaccstatus != null" >
+                CKAccStatus,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="price1 != null" >
+                #{price1,jdbcType=NVARCHAR},
+            </if>
+            <if test="num1 != null" >
+                #{num1,jdbcType=DECIMAL},
+            </if>
+            <if test="num2 != null" >
+                #{num2,jdbcType=DECIMAL},
+            </if>
+            <if test="num3 != null" >
+                #{num3,jdbcType=DECIMAL},
+            </if>
+            <if test="num4 != null" >
+                #{num4,jdbcType=DECIMAL},
+            </if>
+            <if test="kuout != null" >
+                #{kuout,jdbcType=INTEGER},
+            </if>
+            <if test="ku != null" >
+                #{ku,jdbcType=INTEGER},
+            </if>
+            <if test="order1 != null" >
+                #{order1,jdbcType=INTEGER},
+            </if>
+            <if test="dateadd != null" >
+                #{dateadd,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date7 != null" >
+                #{date7,jdbcType=TIMESTAMP},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="addcate != null" >
+                #{addcate,jdbcType=INTEGER},
+            </if>
+            <if test="bz != null" >
+                #{bz,jdbcType=INTEGER},
+            </if>
+            <if test="js != null" >
+                #{js,jdbcType=NVARCHAR},
+            </if>
+            <if test="money1 != null" >
+                #{money1,jdbcType=DECIMAL},
+            </if>
+            <if test="company != null" >
+                #{company,jdbcType=INTEGER},
+            </if>
+            <if test="unit != null" >
+                #{unit,jdbcType=INTEGER},
+            </if>
+            <if test="contractlist != null" >
+                #{contractlist,jdbcType=INTEGER},
+            </if>
+            <if test="intro != null" >
+                #{intro,jdbcType=DECIMAL},
+            </if>
+            <if test="pricemonth != null" >
+                #{pricemonth,jdbcType=DECIMAL},
+            </if>
+            <if test="zdy1 != null" >
+                #{zdy1,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy2 != null" >
+                #{zdy2,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy3 != null" >
+                #{zdy3,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy4 != null" >
+                #{zdy4,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy5 != null" >
+                #{zdy5,jdbcType=INTEGER},
+            </if>
+            <if test="zdy6 != null" >
+                #{zdy6,jdbcType=INTEGER},
+            </if>
+            <if test="date2 != null" >
+                #{date2,jdbcType=TIMESTAMP},
+            </if>
+            <if test="morderid != null" >
+                #{morderid,jdbcType=INTEGER},
+            </if>
+            <if test="m2Orderid != null" >
+                #{m2Orderid,jdbcType=INTEGER},
+            </if>
+            <if test="ph != null" >
+                #{ph,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlh != null" >
+                #{xlh,jdbcType=NVARCHAR},
+            </if>
+            <if test="joindblistid != null" >
+                #{joindblistid,jdbcType=INTEGER},
+            </if>
+            <if test="kuoutlist != null" >
+                #{kuoutlist,jdbcType=INTEGER},
+            </if>
+            <if test="communitattr != null" >
+                #{communitattr,jdbcType=NVARCHAR},
+            </if>
+            <if test="assistunit != null" >
+                #{assistunit,jdbcType=INTEGER},
+            </if>
+            <if test="assistnum != null" >
+                #{assistnum,jdbcType=DECIMAL},
+            </if>
+            <if test="productattr1 != null" >
+                #{productattr1,jdbcType=INTEGER},
+            </if>
+            <if test="productattr2 != null" >
+                #{productattr2,jdbcType=INTEGER},
+            </if>
+            <if test="productattrbatchid != null" >
+                #{productattrbatchid,jdbcType=INTEGER},
+            </if>
+            <if test="ckaccstatus != null" >
+                #{ckaccstatus,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+</mapper>

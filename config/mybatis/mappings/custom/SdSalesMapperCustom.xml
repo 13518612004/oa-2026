@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdSalesMapperCustom">
+
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSalesCustom" extends="com.zhl.oa.mapper.SdSalesMapper.BaseResultMap">
+		<!--<id column="id" property="id" jdbcType="INTEGER" />
+    <result column="area" property="area" jdbcType="INTEGER" />
+    <result column="quotiety" property="quotiety" jdbcType="DOUBLE" />
+    <result column="year_month" property="yearMonth" jdbcType="NVARCHAR" />
+    <result column="task_total" property="taskTotal" jdbcType="INTEGER" />
+    <result column="cont_total1" property="contTotal1" jdbcType="INTEGER" />
+    <result column="calc_total1" property="calcTotal1" jdbcType="DOUBLE" />
+    <result column="calc_rate_count1" property="calcRateCount1" jdbcType="DOUBLE" />
+    <result column="rate1" property="rate1" jdbcType="DOUBLE" />
+    <result column="money1" property="money1" jdbcType="DECIMAL" />
+    <result column="kuout1" property="kuout1" jdbcType="INTEGER" />
+    <result column="cont_total2" property="contTotal2" jdbcType="INTEGER" />
+    <result column="calc_total2" property="calcTotal2" jdbcType="DOUBLE" />
+    <result column="calc_rate_count2" property="calcRateCount2" jdbcType="DOUBLE" />
+    <result column="rate2" property="rate2" jdbcType="DOUBLE" />
+    <result column="money2" property="money2" jdbcType="DECIMAL" />
+    <result column="kuout2" property="kuout2" jdbcType="INTEGER" />
+    <result column="degree" property="degree" jdbcType="DOUBLE" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    <result column="js1_uid" property="js1Uid" jdbcType="INTEGER" />
+    <result column="js1_date" property="js1Date" jdbcType="TIMESTAMP" />
+    <result column="js2_uid" property="js2Uid" jdbcType="INTEGER" />
+    <result column="js2_date" property="js2Date" jdbcType="TIMESTAMP" />-->
+		
+		<!-- 自定义 -->
+		<result column="sort1" property="areaName" jdbcType="VARCHAR" />
+		<result column="cont_count" property="contCount" jdbcType="DOUBLE" />
+	</resultMap>
+
+  <sql id="Base_Column_List" >
+      s.sort1, ss.id, area, quotiety, year_month, task_total, cont_total1, calc_total1, calc_rate_count1, 
+      rate1, money1, kuout1, cont_total2, calc_total2, calc_rate_count2, rate2, money2, 
+      kuout2, degree, ss.del, create_uid, create_date, js1_uid, js1_date, js2_uid, js2_date
+  </sql>
+
+	<select id="selectById" parameterType="int" resultMap="BaseResultMap">
+		select * from sd_sales where id = #{id} and del = 1
+	</select>
+  
+	<!-- 根据区域和任务日期查询是否重复 -->
+	<select id="checkExist" parameterType="com.zhl.oa.model.SdSales" resultType="int">
+		select count(*) from sd_sales where area = #{area} and year_month = #{yearMonth} and del = 1
+	</select>
+	  
+	<!-- 根据条件查询销售信息-->
+	<select id="selectSalesCustom" parameterType="com.zhl.oa.model.SdSalesCustom" resultMap="BaseResultMap" flushCache="true">
+		 SELECT
+			<include refid="Base_Column_List"/>
+			FROM
+				sd_sales ss 
+					LEFT JOIN sortonehy s 
+					ON ss.area = s.ord 		
+		<where>
+		  
+			<if test="area != null and area != 1015">and area = #{area}</if>
+			<if test="yearMonth != null and yearMonth != ''"> and year_month = #{yearMonth}</if>
+			<if test="upDegree != null and upDegree != ''">and degree &lt; #{upDegree}</if>
+			<if test="downDegree != null and downDegree != ''">and degree &gt; #{downDegree}</if>
+			<if test="endYearMonth != null and endYearMonth != ''">and ss.year_month &lt; #{endYearMonth}</if>
+			<if test="del != null and del != ''">and ss.del = #{del}</if>
+		</where>
+		  order by s.id1
+	</select>
+	<!-- 根据区域和核算日期查询合算明细 -->
+	<select id="selectCalcDetail" parameterType="com.zhl.oa.model.SdSalesCustom" resultMap="BaseResultMap" flushCache="true">
+	 SELECT
+	 <include refid="Base_Column_List"/>
+	 FROM
+	   sd_sales ss 
+     LEFT JOIN sortonehy s 
+     ON ss.area = s.ord
+   WHERE
+     ss.area = #{area} AND ${calcDate} AND ss.del = 1  
+
+	</select>
+
+	<!--<insert id="insert" parameterType="com.zhl.oa.model.SdSales" >-->
+        <!--insert into sd_sales (area, quotiety,-->
+            <!--year_month, task_total, cont_total1,-->
+            <!--calc_total1, calc_rate_count1, rate1,-->
+            <!--money1, kuout1, cont_total2,-->
+            <!--calc_total2, calc_rate_count2, rate2,-->
+            <!--money2, kuout2, degree,-->
+            <!--del, create_uid, create_date,-->
+            <!--js1_uid, js1_date, js2_uid,-->
+            <!--js2_date)-->
+        <!--values (#{area,jdbcType=INTEGER}, #{quotiety,jdbcType=DOUBLE},-->
+            <!--#{yearMonth,jdbcType=NVARCHAR}, #{taskTotal,jdbcType=INTEGER}, #{contTotal1,jdbcType=INTEGER},-->
+            <!--#{calcTotal1,jdbcType=DOUBLE}, #{calcRateCount1,jdbcType=DOUBLE}, #{rate1,jdbcType=DOUBLE},-->
+            <!--#{money1,jdbcType=DECIMAL}, #{kuout1,jdbcType=INTEGER}, #{contTotal2,jdbcType=INTEGER},-->
+            <!--#{calcTotal2,jdbcType=DOUBLE}, #{calcRateCount2,jdbcType=DOUBLE}, #{rate2,jdbcType=DOUBLE},-->
+            <!--#{money2,jdbcType=DECIMAL}, #{kuout2,jdbcType=INTEGER}, #{degree,jdbcType=DOUBLE},-->
+            <!--#{del,jdbcType=INTEGER}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP},-->
+            <!--#{js1Uid,jdbcType=INTEGER}, #{js1Date,jdbcType=TIMESTAMP}, #{js2Uid,jdbcType=INTEGER},-->
+            <!--#{js2Date,jdbcType=TIMESTAMP})-->
+    <!--</insert>-->
+    <select id="selectMonthlyTask" resultType="java.lang.Double" parameterType="string">
+      select sum(task_total) task_total  from sd_sales where year_month = #{yearMonth} and del = 1
+    </select>
+
+	<select id="selectTcUnComplete" parameterType="com.zhl.oa.model.SdSalesCustom" resultMap="BaseResultMap">
+    select * from sd_sales
+    where year_month between '2023-01' and '2023-06'  and rate = 0 and task_total > 0 and del = 1
+  </select>
+
+  <select id="selectTaskDetails" parameterType="com.zhl.oa.model.SdSalesCustom" resultMap="BaseResultMap">
+    select y.sort1,s.* from sd_sales s
+     inner join sortonehy y on s.area = y.ord
+    where s.year_month between '2023-01' and #{lastYearMonth} and s.del = 1 and s.area not in (1166,1277,1278,1279,1280) and js_money is null
+    order by s.area, s.year_month
+  </select>
+
+  <select id="selectWcAndTc" resultType="double" parameterType="com.zhl.oa.model.SdSalesCustom">
+    select sum(trans_num) cont_count from sd_contract where area = #{area} and year_month = #{yearMonth} and del = 1
+    union all
+    select sum(trans_num) from sd_contract c
+      inner join kuoutlist2 l on c.contract_no = l.xlh
+      where  c.area = #{area} and year_month = #{yearMonth} and c.del = 1 and l.sort1 = 4 and l.del = 1
+  </select>
+
+	<select id="selectMonthlyJs" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdSalesCustom">
+		select s.area, a.sort1, year_month, standard, task_total, wc_total, kuout, js_count, js_rate, js_money, rate, total, last_date, sysbz from sd_sales s
+			inner join sortonehy a on a.ord = s.area
+		where convert(nvarchar, js_date, 23) like #{yearMonth} +'%'
+		order by s.area, s.year_month
+	</select>
+
+	<select id="selectQuarterTcInfo" resultType="java.util.HashMap" parameterType="com.zhl.oa.model.SdSalesCustom">
+		select  sum(task_total) taskTotal, sum(wc_total) wcTotal, count(*) num, sum(rate) rate, sum(js_money) money from sd_sales where quarter = #{quarter} and status = 1 and area = #{area} and year_month like #{year} +'%'
+	</select>
+
+	<select id="selectUnJsInfo" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdSalesCustom">
+		select * from sd_sales where quarter = #{quarter} and area = #{area} and year_month like #{year}+'%' and js_money is null and del = 1
+	</select>
+
+	<select id="selectQuarterTask" resultType="java.util.HashMap" parameterType="com.zhl.oa.model.SdSalesCustom">
+		select sum(standard) standard, sum(task_total) taskTotal, sum(wc_total) wcTotal, count(*) months from sd_sales where quarter = 1 and area = #{area} and status = 1 and del = 1 and rate = 1
+	</select>
+</mapper>

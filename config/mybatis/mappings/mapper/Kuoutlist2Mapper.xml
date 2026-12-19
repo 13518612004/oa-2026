@@ -1,0 +1,807 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.Kuoutlist2Mapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.Kuoutlist2" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="unit" property="unit" jdbcType="INTEGER" />
+        <result column="commUnitAttr" property="communitattr" jdbcType="NVARCHAR" />
+        <result column="price1" property="price1" jdbcType="DECIMAL" />
+        <result column="price2" property="price2" jdbcType="DECIMAL" />
+        <result column="num1" property="num1" jdbcType="DECIMAL" />
+        <result column="num2" property="num2" jdbcType="DECIMAL" />
+        <result column="num3" property="num3" jdbcType="DECIMAL" />
+        <result column="money1" property="money1" jdbcType="DECIMAL" />
+        <result column="money2" property="money2" jdbcType="DECIMAL" />
+        <result column="pricemonth" property="pricemonth" jdbcType="DECIMAL" />
+        <result column="AssistUnit" property="assistunit" jdbcType="INTEGER" />
+        <result column="AssistNum" property="assistnum" jdbcType="DECIMAL" />
+        <result column="bz" property="bz" jdbcType="INTEGER" />
+        <result column="js" property="js" jdbcType="DECIMAL" />
+        <result column="intro" property="intro" jdbcType="NVARCHAR" />
+        <result column="ph" property="ph" jdbcType="NVARCHAR" />
+        <result column="xlh" property="xlh" jdbcType="NVARCHAR" />
+        <result column="datesc" property="datesc" jdbcType="TIMESTAMP" />
+        <result column="dateyx" property="dateyx" jdbcType="TIMESTAMP" />
+        <result column="date2" property="date2" jdbcType="TIMESTAMP" />
+        <result column="zdy1" property="zdy1" jdbcType="NVARCHAR" />
+        <result column="zdy2" property="zdy2" jdbcType="NVARCHAR" />
+        <result column="zdy3" property="zdy3" jdbcType="NVARCHAR" />
+        <result column="zdy4" property="zdy4" jdbcType="NVARCHAR" />
+        <result column="zdy5" property="zdy5" jdbcType="INTEGER" />
+        <result column="zdy6" property="zdy6" jdbcType="INTEGER" />
+        <result column="company" property="company" jdbcType="INTEGER" />
+        <result column="contract" property="contract" jdbcType="INTEGER" />
+        <result column="contractlist" property="contractlist" jdbcType="INTEGER" />
+        <result column="kuout" property="kuout" jdbcType="INTEGER" />
+        <result column="kuoutlist" property="kuoutlist" jdbcType="INTEGER" />
+        <result column="area" property="area" jdbcType="INTEGER" />
+        <result column="trade" property="trade" jdbcType="INTEGER" />
+        <result column="ku" property="ku" jdbcType="INTEGER" />
+        <result column="ck" property="ck" jdbcType="INTEGER" />
+        <result column="caigoulist" property="caigoulist" jdbcType="INTEGER" />
+        <result column="kuinlist" property="kuinlist" jdbcType="INTEGER" />
+        <result column="gys" property="gys" jdbcType="INTEGER" />
+        <result column="date1" property="date1" jdbcType="TIMESTAMP" />
+        <result column="date7" property="date7" jdbcType="TIMESTAMP" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="cateid" property="cateid" jdbcType="INTEGER" />
+        <result column="cateid2" property="cateid2" jdbcType="INTEGER" />
+        <result column="cateid3" property="cateid3" jdbcType="INTEGER" />
+        <result column="addcate" property="addcate" jdbcType="INTEGER" />
+        <result column="mxid" property="mxid" jdbcType="INTEGER" />
+        <result column="sort1" property="sort1" jdbcType="INTEGER" />
+        <result column="isMinus" property="isminus" jdbcType="INTEGER" />
+        <result column="HCStatus" property="hcstatus" jdbcType="INTEGER" />
+        <result column="MOrderID" property="morderid" jdbcType="INTEGER" />
+        <result column="M2_OrderID" property="m2Orderid" jdbcType="INTEGER" />
+        <result column="JoinDBListID" property="joindblistid" jdbcType="INTEGER" />
+        <result column="StoreCode" property="storecode" jdbcType="VARCHAR" />
+        <result column="zzyckData" property="zzyckdata" jdbcType="VARCHAR" />
+        <result column="numleft" property="numleft" jdbcType="DECIMAL" />
+        <result column="CostNum" property="costnum" jdbcType="DECIMAL" />
+        <result column="CostMoney" property="costmoney" jdbcType="DECIMAL" />
+        <result column="CostStatus" property="coststatus" jdbcType="INTEGER" />
+        <result column="ProductAttr1" property="productattr1" jdbcType="INTEGER" />
+        <result column="ProductAttr2" property="productattr2" jdbcType="INTEGER" />
+        <result column="ProductAttrBatchId" property="productattrbatchid" jdbcType="INTEGER" />
+        <result column="FinaMoney" property="finamoney" jdbcType="DECIMAL" />
+        <result column="sysbz" property="sysbz" jdbcType="NVARCHAR" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, ord, unit, commUnitAttr, price1, price2, num1, num2, num3, money1, money2, pricemonth, 
+        AssistUnit, AssistNum, bz, js, intro, ph, xlh, datesc, dateyx, date2, zdy1, zdy2, 
+        zdy3, zdy4, zdy5, zdy6, company, contract, contractlist, kuout, kuoutlist, area, 
+        trade, ku, ck, caigoulist, kuinlist, gys, date1, date7, del, cateid, cateid2, cateid3, 
+        addcate, mxid, sort1, isMinus, HCStatus, MOrderID, M2_OrderID, JoinDBListID, StoreCode, 
+        zzyckData, numleft, CostNum, CostMoney, CostStatus, ProductAttr1, ProductAttr2, ProductAttrBatchId, 
+        FinaMoney, sysbz
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from kuoutlist2
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from kuoutlist2
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Kuoutlist2" >
+        insert into kuoutlist2 (ord, unit,
+            commUnitAttr, price1, price2, 
+            num1, num2, num3, 
+            money1, money2, pricemonth, 
+            AssistUnit, AssistNum, bz, 
+            js, intro, ph, 
+            xlh, datesc, dateyx, 
+            date2, zdy1, zdy2, 
+            zdy3, zdy4, zdy5, 
+            zdy6, company, contract, 
+            contractlist, kuout, kuoutlist, 
+            area, trade, ku, 
+            ck, caigoulist, kuinlist, 
+            gys, date1, date7, 
+            del, cateid, cateid2, 
+            cateid3, addcate, mxid, 
+            sort1, isMinus, HCStatus, 
+            MOrderID, M2_OrderID, JoinDBListID, 
+            StoreCode, zzyckData, numleft, 
+            CostNum, CostMoney, CostStatus, 
+            ProductAttr1, ProductAttr2, ProductAttrBatchId, 
+            FinaMoney, sysbz)
+        values (#{ord,jdbcType=INTEGER}, #{unit,jdbcType=INTEGER},
+            #{communitattr,jdbcType=NVARCHAR}, #{price1,jdbcType=DECIMAL}, #{price2,jdbcType=DECIMAL}, 
+            #{num1,jdbcType=DECIMAL}, #{num2,jdbcType=DECIMAL}, #{num3,jdbcType=DECIMAL}, 
+            #{money1,jdbcType=DECIMAL}, #{money2,jdbcType=DECIMAL}, #{pricemonth,jdbcType=DECIMAL}, 
+            #{assistunit,jdbcType=INTEGER}, #{assistnum,jdbcType=DECIMAL}, #{bz,jdbcType=INTEGER}, 
+            #{js,jdbcType=DECIMAL}, #{intro,jdbcType=NVARCHAR}, #{ph,jdbcType=NVARCHAR}, 
+            #{xlh,jdbcType=NVARCHAR}, #{datesc,jdbcType=TIMESTAMP}, #{dateyx,jdbcType=TIMESTAMP}, 
+            #{date2,jdbcType=TIMESTAMP}, #{zdy1,jdbcType=NVARCHAR}, #{zdy2,jdbcType=NVARCHAR}, 
+            #{zdy3,jdbcType=NVARCHAR}, #{zdy4,jdbcType=NVARCHAR}, #{zdy5,jdbcType=INTEGER}, 
+            #{zdy6,jdbcType=INTEGER}, #{company,jdbcType=INTEGER}, #{contract,jdbcType=INTEGER}, 
+            #{contractlist,jdbcType=INTEGER}, #{kuout,jdbcType=INTEGER}, #{kuoutlist,jdbcType=INTEGER}, 
+            #{area,jdbcType=INTEGER}, #{trade,jdbcType=INTEGER}, #{ku,jdbcType=INTEGER}, 
+            #{ck,jdbcType=INTEGER}, #{caigoulist,jdbcType=INTEGER}, #{kuinlist,jdbcType=INTEGER}, 
+            #{gys,jdbcType=INTEGER}, #{date1,jdbcType=TIMESTAMP}, #{date7,jdbcType=TIMESTAMP}, 
+            #{del,jdbcType=INTEGER}, #{cateid,jdbcType=INTEGER}, #{cateid2,jdbcType=INTEGER}, 
+            #{cateid3,jdbcType=INTEGER}, #{addcate,jdbcType=INTEGER}, #{mxid,jdbcType=INTEGER}, 
+            #{sort1,jdbcType=INTEGER}, #{isminus,jdbcType=INTEGER}, #{hcstatus,jdbcType=INTEGER}, 
+            #{morderid,jdbcType=INTEGER}, #{m2Orderid,jdbcType=INTEGER}, #{joindblistid,jdbcType=INTEGER}, 
+            #{storecode,jdbcType=VARCHAR}, #{zzyckdata,jdbcType=VARCHAR}, #{numleft,jdbcType=DECIMAL}, 
+            #{costnum,jdbcType=DECIMAL}, #{costmoney,jdbcType=DECIMAL}, #{coststatus,jdbcType=INTEGER}, 
+            #{productattr1,jdbcType=INTEGER}, #{productattr2,jdbcType=INTEGER}, #{productattrbatchid,jdbcType=INTEGER}, 
+            #{finamoney,jdbcType=DECIMAL}, #{sysbz,jdbcType=NVARCHAR})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.Kuoutlist2" >
+        insert into kuoutlist2
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="unit != null" >
+                unit,
+            </if>
+            <if test="communitattr != null" >
+                commUnitAttr,
+            </if>
+            <if test="price1 != null" >
+                price1,
+            </if>
+            <if test="price2 != null" >
+                price2,
+            </if>
+            <if test="num1 != null" >
+                num1,
+            </if>
+            <if test="num2 != null" >
+                num2,
+            </if>
+            <if test="num3 != null" >
+                num3,
+            </if>
+            <if test="money1 != null" >
+                money1,
+            </if>
+            <if test="money2 != null" >
+                money2,
+            </if>
+            <if test="pricemonth != null" >
+                pricemonth,
+            </if>
+            <if test="assistunit != null" >
+                AssistUnit,
+            </if>
+            <if test="assistnum != null" >
+                AssistNum,
+            </if>
+            <if test="bz != null" >
+                bz,
+            </if>
+            <if test="js != null" >
+                js,
+            </if>
+            <if test="intro != null" >
+                intro,
+            </if>
+            <if test="ph != null" >
+                ph,
+            </if>
+            <if test="xlh != null" >
+                xlh,
+            </if>
+            <if test="datesc != null" >
+                datesc,
+            </if>
+            <if test="dateyx != null" >
+                dateyx,
+            </if>
+            <if test="date2 != null" >
+                date2,
+            </if>
+            <if test="zdy1 != null" >
+                zdy1,
+            </if>
+            <if test="zdy2 != null" >
+                zdy2,
+            </if>
+            <if test="zdy3 != null" >
+                zdy3,
+            </if>
+            <if test="zdy4 != null" >
+                zdy4,
+            </if>
+            <if test="zdy5 != null" >
+                zdy5,
+            </if>
+            <if test="zdy6 != null" >
+                zdy6,
+            </if>
+            <if test="company != null" >
+                company,
+            </if>
+            <if test="contract != null" >
+                contract,
+            </if>
+            <if test="contractlist != null" >
+                contractlist,
+            </if>
+            <if test="kuout != null" >
+                kuout,
+            </if>
+            <if test="kuoutlist != null" >
+                kuoutlist,
+            </if>
+            <if test="area != null" >
+                area,
+            </if>
+            <if test="trade != null" >
+                trade,
+            </if>
+            <if test="ku != null" >
+                ku,
+            </if>
+            <if test="ck != null" >
+                ck,
+            </if>
+            <if test="caigoulist != null" >
+                caigoulist,
+            </if>
+            <if test="kuinlist != null" >
+                kuinlist,
+            </if>
+            <if test="gys != null" >
+                gys,
+            </if>
+            <if test="date1 != null" >
+                date1,
+            </if>
+            <if test="date7 != null" >
+                date7,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="cateid != null" >
+                cateid,
+            </if>
+            <if test="cateid2 != null" >
+                cateid2,
+            </if>
+            <if test="cateid3 != null" >
+                cateid3,
+            </if>
+            <if test="addcate != null" >
+                addcate,
+            </if>
+            <if test="mxid != null" >
+                mxid,
+            </if>
+            <if test="sort1 != null" >
+                sort1,
+            </if>
+            <if test="isminus != null" >
+                isMinus,
+            </if>
+            <if test="hcstatus != null" >
+                HCStatus,
+            </if>
+            <if test="morderid != null" >
+                MOrderID,
+            </if>
+            <if test="m2Orderid != null" >
+                M2_OrderID,
+            </if>
+            <if test="joindblistid != null" >
+                JoinDBListID,
+            </if>
+            <if test="storecode != null" >
+                StoreCode,
+            </if>
+            <if test="zzyckdata != null" >
+                zzyckData,
+            </if>
+            <if test="numleft != null" >
+                numleft,
+            </if>
+            <if test="costnum != null" >
+                CostNum,
+            </if>
+            <if test="costmoney != null" >
+                CostMoney,
+            </if>
+            <if test="coststatus != null" >
+                CostStatus,
+            </if>
+            <if test="productattr1 != null" >
+                ProductAttr1,
+            </if>
+            <if test="productattr2 != null" >
+                ProductAttr2,
+            </if>
+            <if test="productattrbatchid != null" >
+                ProductAttrBatchId,
+            </if>
+            <if test="finamoney != null" >
+                FinaMoney,
+            </if>
+            <if test="sysbz != null" >
+                sysbz,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="unit != null" >
+                #{unit,jdbcType=INTEGER},
+            </if>
+            <if test="communitattr != null" >
+                #{communitattr,jdbcType=NVARCHAR},
+            </if>
+            <if test="price1 != null" >
+                #{price1,jdbcType=DECIMAL},
+            </if>
+            <if test="price2 != null" >
+                #{price2,jdbcType=DECIMAL},
+            </if>
+            <if test="num1 != null" >
+                #{num1,jdbcType=DECIMAL},
+            </if>
+            <if test="num2 != null" >
+                #{num2,jdbcType=DECIMAL},
+            </if>
+            <if test="num3 != null" >
+                #{num3,jdbcType=DECIMAL},
+            </if>
+            <if test="money1 != null" >
+                #{money1,jdbcType=DECIMAL},
+            </if>
+            <if test="money2 != null" >
+                #{money2,jdbcType=DECIMAL},
+            </if>
+            <if test="pricemonth != null" >
+                #{pricemonth,jdbcType=DECIMAL},
+            </if>
+            <if test="assistunit != null" >
+                #{assistunit,jdbcType=INTEGER},
+            </if>
+            <if test="assistnum != null" >
+                #{assistnum,jdbcType=DECIMAL},
+            </if>
+            <if test="bz != null" >
+                #{bz,jdbcType=INTEGER},
+            </if>
+            <if test="js != null" >
+                #{js,jdbcType=DECIMAL},
+            </if>
+            <if test="intro != null" >
+                #{intro,jdbcType=NVARCHAR},
+            </if>
+            <if test="ph != null" >
+                #{ph,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlh != null" >
+                #{xlh,jdbcType=NVARCHAR},
+            </if>
+            <if test="datesc != null" >
+                #{datesc,jdbcType=TIMESTAMP},
+            </if>
+            <if test="dateyx != null" >
+                #{dateyx,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date2 != null" >
+                #{date2,jdbcType=TIMESTAMP},
+            </if>
+            <if test="zdy1 != null" >
+                #{zdy1,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy2 != null" >
+                #{zdy2,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy3 != null" >
+                #{zdy3,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy4 != null" >
+                #{zdy4,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy5 != null" >
+                #{zdy5,jdbcType=INTEGER},
+            </if>
+            <if test="zdy6 != null" >
+                #{zdy6,jdbcType=INTEGER},
+            </if>
+            <if test="company != null" >
+                #{company,jdbcType=INTEGER},
+            </if>
+            <if test="contract != null" >
+                #{contract,jdbcType=INTEGER},
+            </if>
+            <if test="contractlist != null" >
+                #{contractlist,jdbcType=INTEGER},
+            </if>
+            <if test="kuout != null" >
+                #{kuout,jdbcType=INTEGER},
+            </if>
+            <if test="kuoutlist != null" >
+                #{kuoutlist,jdbcType=INTEGER},
+            </if>
+            <if test="area != null" >
+                #{area,jdbcType=INTEGER},
+            </if>
+            <if test="trade != null" >
+                #{trade,jdbcType=INTEGER},
+            </if>
+            <if test="ku != null" >
+                #{ku,jdbcType=INTEGER},
+            </if>
+            <if test="ck != null" >
+                #{ck,jdbcType=INTEGER},
+            </if>
+            <if test="caigoulist != null" >
+                #{caigoulist,jdbcType=INTEGER},
+            </if>
+            <if test="kuinlist != null" >
+                #{kuinlist,jdbcType=INTEGER},
+            </if>
+            <if test="gys != null" >
+                #{gys,jdbcType=INTEGER},
+            </if>
+            <if test="date1 != null" >
+                #{date1,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date7 != null" >
+                #{date7,jdbcType=TIMESTAMP},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="cateid != null" >
+                #{cateid,jdbcType=INTEGER},
+            </if>
+            <if test="cateid2 != null" >
+                #{cateid2,jdbcType=INTEGER},
+            </if>
+            <if test="cateid3 != null" >
+                #{cateid3,jdbcType=INTEGER},
+            </if>
+            <if test="addcate != null" >
+                #{addcate,jdbcType=INTEGER},
+            </if>
+            <if test="mxid != null" >
+                #{mxid,jdbcType=INTEGER},
+            </if>
+            <if test="sort1 != null" >
+                #{sort1,jdbcType=INTEGER},
+            </if>
+            <if test="isminus != null" >
+                #{isminus,jdbcType=INTEGER},
+            </if>
+            <if test="hcstatus != null" >
+                #{hcstatus,jdbcType=INTEGER},
+            </if>
+            <if test="morderid != null" >
+                #{morderid,jdbcType=INTEGER},
+            </if>
+            <if test="m2Orderid != null" >
+                #{m2Orderid,jdbcType=INTEGER},
+            </if>
+            <if test="joindblistid != null" >
+                #{joindblistid,jdbcType=INTEGER},
+            </if>
+            <if test="storecode != null" >
+                #{storecode,jdbcType=VARCHAR},
+            </if>
+            <if test="zzyckdata != null" >
+                #{zzyckdata,jdbcType=VARCHAR},
+            </if>
+            <if test="numleft != null" >
+                #{numleft,jdbcType=DECIMAL},
+            </if>
+            <if test="costnum != null" >
+                #{costnum,jdbcType=DECIMAL},
+            </if>
+            <if test="costmoney != null" >
+                #{costmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="coststatus != null" >
+                #{coststatus,jdbcType=INTEGER},
+            </if>
+            <if test="productattr1 != null" >
+                #{productattr1,jdbcType=INTEGER},
+            </if>
+            <if test="productattr2 != null" >
+                #{productattr2,jdbcType=INTEGER},
+            </if>
+            <if test="productattrbatchid != null" >
+                #{productattrbatchid,jdbcType=INTEGER},
+            </if>
+            <if test="finamoney != null" >
+                #{finamoney,jdbcType=DECIMAL},
+            </if>
+            <if test="sysbz != null" >
+                #{sysbz,jdbcType=NVARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.Kuoutlist2" >
+        update kuoutlist2
+        <set >
+            <if test="ord != null" >
+                ord = #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="unit != null" >
+                unit = #{unit,jdbcType=INTEGER},
+            </if>
+            <if test="communitattr != null" >
+                commUnitAttr = #{communitattr,jdbcType=NVARCHAR},
+            </if>
+            <if test="price1 != null" >
+                price1 = #{price1,jdbcType=DECIMAL},
+            </if>
+            <if test="price2 != null" >
+                price2 = #{price2,jdbcType=DECIMAL},
+            </if>
+            <if test="num1 != null" >
+                num1 = #{num1,jdbcType=DECIMAL},
+            </if>
+            <if test="num2 != null" >
+                num2 = #{num2,jdbcType=DECIMAL},
+            </if>
+            <if test="num3 != null" >
+                num3 = #{num3,jdbcType=DECIMAL},
+            </if>
+            <if test="money1 != null" >
+                money1 = #{money1,jdbcType=DECIMAL},
+            </if>
+            <if test="money2 != null" >
+                money2 = #{money2,jdbcType=DECIMAL},
+            </if>
+            <if test="pricemonth != null" >
+                pricemonth = #{pricemonth,jdbcType=DECIMAL},
+            </if>
+            <if test="assistunit != null" >
+                AssistUnit = #{assistunit,jdbcType=INTEGER},
+            </if>
+            <if test="assistnum != null" >
+                AssistNum = #{assistnum,jdbcType=DECIMAL},
+            </if>
+            <if test="bz != null" >
+                bz = #{bz,jdbcType=INTEGER},
+            </if>
+            <if test="js != null" >
+                js = #{js,jdbcType=DECIMAL},
+            </if>
+            <if test="intro != null" >
+                intro = #{intro,jdbcType=NVARCHAR},
+            </if>
+            <if test="ph != null" >
+                ph = #{ph,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlh != null" >
+                xlh = #{xlh,jdbcType=NVARCHAR},
+            </if>
+            <if test="datesc != null" >
+                datesc = #{datesc,jdbcType=TIMESTAMP},
+            </if>
+            <if test="dateyx != null" >
+                dateyx = #{dateyx,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date2 != null" >
+                date2 = #{date2,jdbcType=TIMESTAMP},
+            </if>
+            <if test="zdy1 != null" >
+                zdy1 = #{zdy1,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy2 != null" >
+                zdy2 = #{zdy2,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy3 != null" >
+                zdy3 = #{zdy3,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy4 != null" >
+                zdy4 = #{zdy4,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy5 != null" >
+                zdy5 = #{zdy5,jdbcType=INTEGER},
+            </if>
+            <if test="zdy6 != null" >
+                zdy6 = #{zdy6,jdbcType=INTEGER},
+            </if>
+            <if test="company != null" >
+                company = #{company,jdbcType=INTEGER},
+            </if>
+            <if test="contract != null" >
+                contract = #{contract,jdbcType=INTEGER},
+            </if>
+            <if test="contractlist != null" >
+                contractlist = #{contractlist,jdbcType=INTEGER},
+            </if>
+            <if test="kuout != null" >
+                kuout = #{kuout,jdbcType=INTEGER},
+            </if>
+            <if test="kuoutlist != null" >
+                kuoutlist = #{kuoutlist,jdbcType=INTEGER},
+            </if>
+            <if test="area != null" >
+                area = #{area,jdbcType=INTEGER},
+            </if>
+            <if test="trade != null" >
+                trade = #{trade,jdbcType=INTEGER},
+            </if>
+            <if test="ku != null" >
+                ku = #{ku,jdbcType=INTEGER},
+            </if>
+            <if test="ck != null" >
+                ck = #{ck,jdbcType=INTEGER},
+            </if>
+            <if test="caigoulist != null" >
+                caigoulist = #{caigoulist,jdbcType=INTEGER},
+            </if>
+            <if test="kuinlist != null" >
+                kuinlist = #{kuinlist,jdbcType=INTEGER},
+            </if>
+            <if test="gys != null" >
+                gys = #{gys,jdbcType=INTEGER},
+            </if>
+            <if test="date1 != null" >
+                date1 = #{date1,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date7 != null" >
+                date7 = #{date7,jdbcType=TIMESTAMP},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="cateid != null" >
+                cateid = #{cateid,jdbcType=INTEGER},
+            </if>
+            <if test="cateid2 != null" >
+                cateid2 = #{cateid2,jdbcType=INTEGER},
+            </if>
+            <if test="cateid3 != null" >
+                cateid3 = #{cateid3,jdbcType=INTEGER},
+            </if>
+            <if test="addcate != null" >
+                addcate = #{addcate,jdbcType=INTEGER},
+            </if>
+            <if test="mxid != null" >
+                mxid = #{mxid,jdbcType=INTEGER},
+            </if>
+            <if test="sort1 != null" >
+                sort1 = #{sort1,jdbcType=INTEGER},
+            </if>
+            <if test="isminus != null" >
+                isMinus = #{isminus,jdbcType=INTEGER},
+            </if>
+            <if test="hcstatus != null" >
+                HCStatus = #{hcstatus,jdbcType=INTEGER},
+            </if>
+            <if test="morderid != null" >
+                MOrderID = #{morderid,jdbcType=INTEGER},
+            </if>
+            <if test="m2Orderid != null" >
+                M2_OrderID = #{m2Orderid,jdbcType=INTEGER},
+            </if>
+            <if test="joindblistid != null" >
+                JoinDBListID = #{joindblistid,jdbcType=INTEGER},
+            </if>
+            <if test="storecode != null" >
+                StoreCode = #{storecode,jdbcType=VARCHAR},
+            </if>
+            <if test="zzyckdata != null" >
+                zzyckData = #{zzyckdata,jdbcType=VARCHAR},
+            </if>
+            <if test="numleft != null" >
+                numleft = #{numleft,jdbcType=DECIMAL},
+            </if>
+            <if test="costnum != null" >
+                CostNum = #{costnum,jdbcType=DECIMAL},
+            </if>
+            <if test="costmoney != null" >
+                CostMoney = #{costmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="coststatus != null" >
+                CostStatus = #{coststatus,jdbcType=INTEGER},
+            </if>
+            <if test="productattr1 != null" >
+                ProductAttr1 = #{productattr1,jdbcType=INTEGER},
+            </if>
+            <if test="productattr2 != null" >
+                ProductAttr2 = #{productattr2,jdbcType=INTEGER},
+            </if>
+            <if test="productattrbatchid != null" >
+                ProductAttrBatchId = #{productattrbatchid,jdbcType=INTEGER},
+            </if>
+            <if test="finamoney != null" >
+                FinaMoney = #{finamoney,jdbcType=DECIMAL},
+            </if>
+            <if test="sysbz != null" >
+                sysbz = #{sysbz,jdbcType=NVARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.Kuoutlist2" >
+        update kuoutlist2
+        set ord = #{ord,jdbcType=INTEGER},
+            unit = #{unit,jdbcType=INTEGER},
+            commUnitAttr = #{communitattr,jdbcType=NVARCHAR},
+            price1 = #{price1,jdbcType=DECIMAL},
+            price2 = #{price2,jdbcType=DECIMAL},
+            num1 = #{num1,jdbcType=DECIMAL},
+            num2 = #{num2,jdbcType=DECIMAL},
+            num3 = #{num3,jdbcType=DECIMAL},
+            money1 = #{money1,jdbcType=DECIMAL},
+            money2 = #{money2,jdbcType=DECIMAL},
+            pricemonth = #{pricemonth,jdbcType=DECIMAL},
+            AssistUnit = #{assistunit,jdbcType=INTEGER},
+            AssistNum = #{assistnum,jdbcType=DECIMAL},
+            bz = #{bz,jdbcType=INTEGER},
+            js = #{js,jdbcType=DECIMAL},
+            intro = #{intro,jdbcType=NVARCHAR},
+            ph = #{ph,jdbcType=NVARCHAR},
+            xlh = #{xlh,jdbcType=NVARCHAR},
+            datesc = #{datesc,jdbcType=TIMESTAMP},
+            dateyx = #{dateyx,jdbcType=TIMESTAMP},
+            date2 = #{date2,jdbcType=TIMESTAMP},
+            zdy1 = #{zdy1,jdbcType=NVARCHAR},
+            zdy2 = #{zdy2,jdbcType=NVARCHAR},
+            zdy3 = #{zdy3,jdbcType=NVARCHAR},
+            zdy4 = #{zdy4,jdbcType=NVARCHAR},
+            zdy5 = #{zdy5,jdbcType=INTEGER},
+            zdy6 = #{zdy6,jdbcType=INTEGER},
+            company = #{company,jdbcType=INTEGER},
+            contract = #{contract,jdbcType=INTEGER},
+            contractlist = #{contractlist,jdbcType=INTEGER},
+            kuout = #{kuout,jdbcType=INTEGER},
+            kuoutlist = #{kuoutlist,jdbcType=INTEGER},
+            area = #{area,jdbcType=INTEGER},
+            trade = #{trade,jdbcType=INTEGER},
+            ku = #{ku,jdbcType=INTEGER},
+            ck = #{ck,jdbcType=INTEGER},
+            caigoulist = #{caigoulist,jdbcType=INTEGER},
+            kuinlist = #{kuinlist,jdbcType=INTEGER},
+            gys = #{gys,jdbcType=INTEGER},
+            date1 = #{date1,jdbcType=TIMESTAMP},
+            date7 = #{date7,jdbcType=TIMESTAMP},
+            del = #{del,jdbcType=INTEGER},
+            cateid = #{cateid,jdbcType=INTEGER},
+            cateid2 = #{cateid2,jdbcType=INTEGER},
+            cateid3 = #{cateid3,jdbcType=INTEGER},
+            addcate = #{addcate,jdbcType=INTEGER},
+            mxid = #{mxid,jdbcType=INTEGER},
+            sort1 = #{sort1,jdbcType=INTEGER},
+            isMinus = #{isminus,jdbcType=INTEGER},
+            HCStatus = #{hcstatus,jdbcType=INTEGER},
+            MOrderID = #{morderid,jdbcType=INTEGER},
+            M2_OrderID = #{m2Orderid,jdbcType=INTEGER},
+            JoinDBListID = #{joindblistid,jdbcType=INTEGER},
+            StoreCode = #{storecode,jdbcType=VARCHAR},
+            zzyckData = #{zzyckdata,jdbcType=VARCHAR},
+            numleft = #{numleft,jdbcType=DECIMAL},
+            CostNum = #{costnum,jdbcType=DECIMAL},
+            CostMoney = #{costmoney,jdbcType=DECIMAL},
+            CostStatus = #{coststatus,jdbcType=INTEGER},
+            ProductAttr1 = #{productattr1,jdbcType=INTEGER},
+            ProductAttr2 = #{productattr2,jdbcType=INTEGER},
+            ProductAttrBatchId = #{productattrbatchid,jdbcType=INTEGER},
+            FinaMoney = #{finamoney,jdbcType=DECIMAL},
+            sysbz = #{sysbz,jdbcType=NVARCHAR}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

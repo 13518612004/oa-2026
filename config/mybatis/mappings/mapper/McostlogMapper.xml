@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.McostlogMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.Mcostlog" >
+        <id column="LogType" property="logtype" jdbcType="SMALLINT" />
+        <id column="JoinBillListId" property="joinbilllistid" jdbcType="INTEGER" />
+        <id column="kuid" property="kuid" jdbcType="INTEGER" />
+        <id column="JoinBillId" property="joinbillid" jdbcType="INTEGER" />
+        <id column="ProductId" property="productid" jdbcType="INTEGER" />
+        <id column="RootChgType" property="rootchgtype" jdbcType="SMALLINT" />
+        <id column="RootBillid" property="rootbillid" jdbcType="INTEGER" />
+        <id column="RootBillListid" property="rootbilllistid" jdbcType="INTEGER" />
+        <id column="RootChgListId" property="rootchglistid" jdbcType="INTEGER" />
+        <result column="Id" property="id" jdbcType="INTEGER" />
+        <result column="CostId" property="costid" jdbcType="INTEGER" />
+        <result column="RootKuinListId" property="rootkuinlistid" jdbcType="INTEGER" />
+        <result column="PDLogId" property="pdlogid" jdbcType="INTEGER" />
+        <result column="DeleteToId" property="deletetoid" jdbcType="INTEGER" />
+        <result column="IsHidden" property="ishidden" jdbcType="SMALLINT" />
+        <result column="BindLogId" property="bindlogid" jdbcType="INTEGER" />
+        <result column="DeductLogId" property="deductlogid" jdbcType="INTEGER" />
+        <result column="DeductDeepIndex" property="deductdeepindex" jdbcType="INTEGER" />
+        <result column="VoucherVirBillId" property="vouchervirbillid" jdbcType="INTEGER" />
+        <result column="RowIndex" property="rowindex" jdbcType="INTEGER" />
+        <result column="kuinType" property="kuintype" jdbcType="SMALLINT" />
+        <result column="kuoutType" property="kuouttype" jdbcType="SMALLINT" />
+        <result column="Date1" property="date1" jdbcType="TIMESTAMP" />
+        <result column="Date7" property="date7" jdbcType="TIMESTAMP" />
+        <result column="LogPrice" property="logprice" jdbcType="DECIMAL" />
+        <result column="LogNum" property="lognum" jdbcType="DECIMAL" />
+        <result column="LogMoney" property="logmoney" jdbcType="DECIMAL" />
+        <result column="FinaMoney" property="finamoney" jdbcType="DECIMAL" />
+        <result column="MthFinaMoney" property="mthfinamoney" jdbcType="DECIMAL" />
+        <result column="LogUnit" property="logunit" jdbcType="INTEGER" />
+        <result column="LogUnitBL" property="logunitbl" jdbcType="DECIMAL" />
+        <result column="Direction" property="direction" jdbcType="SMALLINT" />
+        <result column="CkId" property="ckid" jdbcType="INTEGER" />
+        <result column="OldPrice" property="oldprice" jdbcType="DECIMAL" />
+        <result column="OldStockNum" property="oldstocknum" jdbcType="DECIMAL" />
+        <result column="OldOnWayNum" property="oldonwaynum" jdbcType="DECIMAL" />
+        <result column="OldNum" property="oldnum" jdbcType="DECIMAL" />
+        <result column="OldMoney" property="oldmoney" jdbcType="DECIMAL" />
+        <result column="NewPrice" property="newprice" jdbcType="DECIMAL" />
+        <result column="NewStockNum" property="newstocknum" jdbcType="DECIMAL" />
+        <result column="NewOnWayNum" property="newonwaynum" jdbcType="DECIMAL" />
+        <result column="NewNum" property="newnum" jdbcType="DECIMAL" />
+        <result column="NewMoney" property="newmoney" jdbcType="DECIMAL" />
+        <result column="Remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="Islocked" property="islocked" jdbcType="BIT" />
+        <result column="LogAssistUnit" property="logassistunit" jdbcType="INTEGER" />
+        <result column="LogAssistUnitNum" property="logassistunitnum" jdbcType="DECIMAL" />
+        <result column="LogAssistUnitBl" property="logassistunitbl" jdbcType="DECIMAL" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        LogType, JoinBillListId, kuid, JoinBillId, ProductId, RootChgType, RootBillid, RootBillListid, 
+        RootChgListId, Id, CostId, RootKuinListId, PDLogId, DeleteToId, IsHidden, BindLogId, 
+        DeductLogId, DeductDeepIndex, VoucherVirBillId, RowIndex, kuinType, kuoutType, Date1, 
+        Date7, LogPrice, LogNum, LogMoney, FinaMoney, MthFinaMoney, LogUnit, LogUnitBL, Direction, 
+        CkId, OldPrice, OldStockNum, OldOnWayNum, OldNum, OldMoney, NewPrice, NewStockNum, 
+        NewOnWayNum, NewNum, NewMoney, Remark, Islocked, LogAssistUnit, LogAssistUnitNum, 
+        LogAssistUnitBl
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.McostlogKey" >
+        select 
+        <include refid="Base_Column_List" />
+        from MCostLog
+        where LogType = #{logtype,jdbcType=SMALLINT}
+          and JoinBillListId = #{joinbilllistid,jdbcType=INTEGER}
+          and kuid = #{kuid,jdbcType=INTEGER}
+          and JoinBillId = #{joinbillid,jdbcType=INTEGER}
+          and ProductId = #{productid,jdbcType=INTEGER}
+          and RootChgType = #{rootchgtype,jdbcType=SMALLINT}
+          and RootBillid = #{rootbillid,jdbcType=INTEGER}
+          and RootBillListid = #{rootbilllistid,jdbcType=INTEGER}
+          and RootChgListId = #{rootchglistid,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="com.zhl.oa.model.McostlogKey" >
+        delete from MCostLog
+        where LogType = #{logtype,jdbcType=SMALLINT}
+          and JoinBillListId = #{joinbilllistid,jdbcType=INTEGER}
+          and kuid = #{kuid,jdbcType=INTEGER}
+          and JoinBillId = #{joinbillid,jdbcType=INTEGER}
+          and ProductId = #{productid,jdbcType=INTEGER}
+          and RootChgType = #{rootchgtype,jdbcType=SMALLINT}
+          and RootBillid = #{rootbillid,jdbcType=INTEGER}
+          and RootBillListid = #{rootbilllistid,jdbcType=INTEGER}
+          and RootChgListId = #{rootchglistid,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Mcostlog" >
+        insert into MCostLog (LogType, JoinBillListId, kuid, 
+            JoinBillId, ProductId, RootChgType, 
+            RootBillid, RootBillListid, RootChgListId, 
+            CostId, RootKuinListId,
+            PDLogId, DeleteToId, IsHidden, 
+            BindLogId, DeductLogId, DeductDeepIndex, 
+            VoucherVirBillId, RowIndex, kuinType, 
+            kuoutType, Date1, Date7, 
+            LogPrice, LogNum, LogMoney, 
+            FinaMoney, MthFinaMoney, LogUnit, 
+            LogUnitBL, Direction, CkId, 
+            OldPrice, OldStockNum, OldOnWayNum, 
+            OldNum, OldMoney, NewPrice, 
+            NewStockNum, NewOnWayNum, NewNum, 
+            NewMoney, Remark, Islocked, 
+            LogAssistUnit, LogAssistUnitNum, LogAssistUnitBl
+            )
+        values (#{logtype,jdbcType=SMALLINT}, #{joinbilllistid,jdbcType=INTEGER}, #{kuid,jdbcType=INTEGER}, 
+            #{joinbillid,jdbcType=INTEGER}, #{productid,jdbcType=INTEGER}, #{rootchgtype,jdbcType=SMALLINT}, 
+            #{rootbillid,jdbcType=INTEGER}, #{rootbilllistid,jdbcType=INTEGER}, #{rootchglistid,jdbcType=INTEGER},
+            #{costid,jdbcType=INTEGER}, #{rootkuinlistid,jdbcType=INTEGER},
+            #{pdlogid,jdbcType=INTEGER}, #{deletetoid,jdbcType=INTEGER}, #{ishidden,jdbcType=SMALLINT}, 
+            #{bindlogid,jdbcType=INTEGER}, #{deductlogid,jdbcType=INTEGER}, #{deductdeepindex,jdbcType=INTEGER}, 
+            #{vouchervirbillid,jdbcType=INTEGER}, #{rowindex,jdbcType=INTEGER}, #{kuintype,jdbcType=SMALLINT}, 
+            #{kuouttype,jdbcType=SMALLINT}, #{date1,jdbcType=TIMESTAMP}, #{date7,jdbcType=TIMESTAMP}, 
+            #{logprice,jdbcType=DECIMAL}, #{lognum,jdbcType=DECIMAL}, #{logmoney,jdbcType=DECIMAL}, 
+            #{finamoney,jdbcType=DECIMAL}, #{mthfinamoney,jdbcType=DECIMAL}, #{logunit,jdbcType=INTEGER}, 
+            #{logunitbl,jdbcType=DECIMAL}, #{direction,jdbcType=SMALLINT}, #{ckid,jdbcType=INTEGER}, 
+            #{oldprice,jdbcType=DECIMAL}, #{oldstocknum,jdbcType=DECIMAL}, #{oldonwaynum,jdbcType=DECIMAL}, 
+            #{oldnum,jdbcType=DECIMAL}, #{oldmoney,jdbcType=DECIMAL}, #{newprice,jdbcType=DECIMAL}, 
+            #{newstocknum,jdbcType=DECIMAL}, #{newonwaynum,jdbcType=DECIMAL}, #{newnum,jdbcType=DECIMAL}, 
+            #{newmoney,jdbcType=DECIMAL}, #{remark,jdbcType=NVARCHAR}, #{islocked,jdbcType=BIT}, 
+            #{logassistunit,jdbcType=INTEGER}, #{logassistunitnum,jdbcType=DECIMAL}, #{logassistunitbl,jdbcType=DECIMAL}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.Mcostlog" >
+        insert into MCostLog
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="logtype != null" >
+                LogType,
+            </if>
+            <if test="joinbilllistid != null" >
+                JoinBillListId,
+            </if>
+            <if test="kuid != null" >
+                kuid,
+            </if>
+            <if test="joinbillid != null" >
+                JoinBillId,
+            </if>
+            <if test="productid != null" >
+                ProductId,
+            </if>
+            <if test="rootchgtype != null" >
+                RootChgType,
+            </if>
+            <if test="rootbillid != null" >
+                RootBillid,
+            </if>
+            <if test="rootbilllistid != null" >
+                RootBillListid,
+            </if>
+            <if test="rootchglistid != null" >
+                RootChgListId,
+            </if>
+            <if test="id != null" >
+                Id,
+            </if>
+            <if test="costid != null" >
+                CostId,
+            </if>
+            <if test="rootkuinlistid != null" >
+                RootKuinListId,
+            </if>
+            <if test="pdlogid != null" >
+                PDLogId,
+            </if>
+            <if test="deletetoid != null" >
+                DeleteToId,
+            </if>
+            <if test="ishidden != null" >
+                IsHidden,
+            </if>
+            <if test="bindlogid != null" >
+                BindLogId,
+            </if>
+            <if test="deductlogid != null" >
+                DeductLogId,
+            </if>
+            <if test="deductdeepindex != null" >
+                DeductDeepIndex,
+            </if>
+            <if test="vouchervirbillid != null" >
+                VoucherVirBillId,
+            </if>
+            <if test="rowindex != null" >
+                RowIndex,
+            </if>
+            <if test="kuintype != null" >
+                kuinType,
+            </if>
+            <if test="kuouttype != null" >
+                kuoutType,
+            </if>
+            <if test="date1 != null" >
+                Date1,
+            </if>
+            <if test="date7 != null" >
+                Date7,
+            </if>
+            <if test="logprice != null" >
+                LogPrice,
+            </if>
+            <if test="lognum != null" >
+                LogNum,
+            </if>
+            <if test="logmoney != null" >
+                LogMoney,
+            </if>
+            <if test="finamoney != null" >
+                FinaMoney,
+            </if>
+            <if test="mthfinamoney != null" >
+                MthFinaMoney,
+            </if>
+            <if test="logunit != null" >
+                LogUnit,
+            </if>
+            <if test="logunitbl != null" >
+                LogUnitBL,
+            </if>
+            <if test="direction != null" >
+                Direction,
+            </if>
+            <if test="ckid != null" >
+                CkId,
+            </if>
+            <if test="oldprice != null" >
+                OldPrice,
+            </if>
+            <if test="oldstocknum != null" >
+                OldStockNum,
+            </if>
+            <if test="oldonwaynum != null" >
+                OldOnWayNum,
+            </if>
+            <if test="oldnum != null" >
+                OldNum,
+            </if>
+            <if test="oldmoney != null" >
+                OldMoney,
+            </if>
+            <if test="newprice != null" >
+                NewPrice,
+            </if>
+            <if test="newstocknum != null" >
+                NewStockNum,
+            </if>
+            <if test="newonwaynum != null" >
+                NewOnWayNum,
+            </if>
+            <if test="newnum != null" >
+                NewNum,
+            </if>
+            <if test="newmoney != null" >
+                NewMoney,
+            </if>
+            <if test="remark != null" >
+                Remark,
+            </if>
+            <if test="islocked != null" >
+                Islocked,
+            </if>
+            <if test="logassistunit != null" >
+                LogAssistUnit,
+            </if>
+            <if test="logassistunitnum != null" >
+                LogAssistUnitNum,
+            </if>
+            <if test="logassistunitbl != null" >
+                LogAssistUnitBl,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="logtype != null" >
+                #{logtype,jdbcType=SMALLINT},
+            </if>
+            <if test="joinbilllistid != null" >
+                #{joinbilllistid,jdbcType=INTEGER},
+            </if>
+            <if test="kuid != null" >
+                #{kuid,jdbcType=INTEGER},
+            </if>
+            <if test="joinbillid != null" >
+                #{joinbillid,jdbcType=INTEGER},
+            </if>
+            <if test="productid != null" >
+                #{productid,jdbcType=INTEGER},
+            </if>
+            <if test="rootchgtype != null" >
+                #{rootchgtype,jdbcType=SMALLINT},
+            </if>
+            <if test="rootbillid != null" >
+                #{rootbillid,jdbcType=INTEGER},
+            </if>
+            <if test="rootbilllistid != null" >
+                #{rootbilllistid,jdbcType=INTEGER},
+            </if>
+            <if test="rootchglistid != null" >
+                #{rootchglistid,jdbcType=INTEGER},
+            </if>
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="costid != null" >
+                #{costid,jdbcType=INTEGER},
+            </if>
+            <if test="rootkuinlistid != null" >
+                #{rootkuinlistid,jdbcType=INTEGER},
+            </if>
+            <if test="pdlogid != null" >
+                #{pdlogid,jdbcType=INTEGER},
+            </if>
+            <if test="deletetoid != null" >
+                #{deletetoid,jdbcType=INTEGER},
+            </if>
+            <if test="ishidden != null" >
+                #{ishidden,jdbcType=SMALLINT},
+            </if>
+            <if test="bindlogid != null" >
+                #{bindlogid,jdbcType=INTEGER},
+            </if>
+            <if test="deductlogid != null" >
+                #{deductlogid,jdbcType=INTEGER},
+            </if>
+            <if test="deductdeepindex != null" >
+                #{deductdeepindex,jdbcType=INTEGER},
+            </if>
+            <if test="vouchervirbillid != null" >
+                #{vouchervirbillid,jdbcType=INTEGER},
+            </if>
+            <if test="rowindex != null" >
+                #{rowindex,jdbcType=INTEGER},
+            </if>
+            <if test="kuintype != null" >
+                #{kuintype,jdbcType=SMALLINT},
+            </if>
+            <if test="kuouttype != null" >
+                #{kuouttype,jdbcType=SMALLINT},
+            </if>
+            <if test="date1 != null" >
+                #{date1,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date7 != null" >
+                #{date7,jdbcType=TIMESTAMP},
+            </if>
+            <if test="logprice != null" >
+                #{logprice,jdbcType=DECIMAL},
+            </if>
+            <if test="lognum != null" >
+                #{lognum,jdbcType=DECIMAL},
+            </if>
+            <if test="logmoney != null" >
+                #{logmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="finamoney != null" >
+                #{finamoney,jdbcType=DECIMAL},
+            </if>
+            <if test="mthfinamoney != null" >
+                #{mthfinamoney,jdbcType=DECIMAL},
+            </if>
+            <if test="logunit != null" >
+                #{logunit,jdbcType=INTEGER},
+            </if>
+            <if test="logunitbl != null" >
+                #{logunitbl,jdbcType=DECIMAL},
+            </if>
+            <if test="direction != null" >
+                #{direction,jdbcType=SMALLINT},
+            </if>
+            <if test="ckid != null" >
+                #{ckid,jdbcType=INTEGER},
+            </if>
+            <if test="oldprice != null" >
+                #{oldprice,jdbcType=DECIMAL},
+            </if>
+            <if test="oldstocknum != null" >
+                #{oldstocknum,jdbcType=DECIMAL},
+            </if>
+            <if test="oldonwaynum != null" >
+                #{oldonwaynum,jdbcType=DECIMAL},
+            </if>
+            <if test="oldnum != null" >
+                #{oldnum,jdbcType=DECIMAL},
+            </if>
+            <if test="oldmoney != null" >
+                #{oldmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="newprice != null" >
+                #{newprice,jdbcType=DECIMAL},
+            </if>
+            <if test="newstocknum != null" >
+                #{newstocknum,jdbcType=DECIMAL},
+            </if>
+            <if test="newonwaynum != null" >
+                #{newonwaynum,jdbcType=DECIMAL},
+            </if>
+            <if test="newnum != null" >
+                #{newnum,jdbcType=DECIMAL},
+            </if>
+            <if test="newmoney != null" >
+                #{newmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="islocked != null" >
+                #{islocked,jdbcType=BIT},
+            </if>
+            <if test="logassistunit != null" >
+                #{logassistunit,jdbcType=INTEGER},
+            </if>
+            <if test="logassistunitnum != null" >
+                #{logassistunitnum,jdbcType=DECIMAL},
+            </if>
+            <if test="logassistunitbl != null" >
+                #{logassistunitbl,jdbcType=DECIMAL},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.Mcostlog" >
+        update MCostLog
+        <set >
+            <if test="id != null" >
+                Id = #{id,jdbcType=INTEGER},
+            </if>
+            <if test="costid != null" >
+                CostId = #{costid,jdbcType=INTEGER},
+            </if>
+            <if test="rootkuinlistid != null" >
+                RootKuinListId = #{rootkuinlistid,jdbcType=INTEGER},
+            </if>
+            <if test="pdlogid != null" >
+                PDLogId = #{pdlogid,jdbcType=INTEGER},
+            </if>
+            <if test="deletetoid != null" >
+                DeleteToId = #{deletetoid,jdbcType=INTEGER},
+            </if>
+            <if test="ishidden != null" >
+                IsHidden = #{ishidden,jdbcType=SMALLINT},
+            </if>
+            <if test="bindlogid != null" >
+                BindLogId = #{bindlogid,jdbcType=INTEGER},
+            </if>
+            <if test="deductlogid != null" >
+                DeductLogId = #{deductlogid,jdbcType=INTEGER},
+            </if>
+            <if test="deductdeepindex != null" >
+                DeductDeepIndex = #{deductdeepindex,jdbcType=INTEGER},
+            </if>
+            <if test="vouchervirbillid != null" >
+                VoucherVirBillId = #{vouchervirbillid,jdbcType=INTEGER},
+            </if>
+            <if test="rowindex != null" >
+                RowIndex = #{rowindex,jdbcType=INTEGER},
+            </if>
+            <if test="kuintype != null" >
+                kuinType = #{kuintype,jdbcType=SMALLINT},
+            </if>
+            <if test="kuouttype != null" >
+                kuoutType = #{kuouttype,jdbcType=SMALLINT},
+            </if>
+            <if test="date1 != null" >
+                Date1 = #{date1,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date7 != null" >
+                Date7 = #{date7,jdbcType=TIMESTAMP},
+            </if>
+            <if test="logprice != null" >
+                LogPrice = #{logprice,jdbcType=DECIMAL},
+            </if>
+            <if test="lognum != null" >
+                LogNum = #{lognum,jdbcType=DECIMAL},
+            </if>
+            <if test="logmoney != null" >
+                LogMoney = #{logmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="finamoney != null" >
+                FinaMoney = #{finamoney,jdbcType=DECIMAL},
+            </if>
+            <if test="mthfinamoney != null" >
+                MthFinaMoney = #{mthfinamoney,jdbcType=DECIMAL},
+            </if>
+            <if test="logunit != null" >
+                LogUnit = #{logunit,jdbcType=INTEGER},
+            </if>
+            <if test="logunitbl != null" >
+                LogUnitBL = #{logunitbl,jdbcType=DECIMAL},
+            </if>
+            <if test="direction != null" >
+                Direction = #{direction,jdbcType=SMALLINT},
+            </if>
+            <if test="ckid != null" >
+                CkId = #{ckid,jdbcType=INTEGER},
+            </if>
+            <if test="oldprice != null" >
+                OldPrice = #{oldprice,jdbcType=DECIMAL},
+            </if>
+            <if test="oldstocknum != null" >
+                OldStockNum = #{oldstocknum,jdbcType=DECIMAL},
+            </if>
+            <if test="oldonwaynum != null" >
+                OldOnWayNum = #{oldonwaynum,jdbcType=DECIMAL},
+            </if>
+            <if test="oldnum != null" >
+                OldNum = #{oldnum,jdbcType=DECIMAL},
+            </if>
+            <if test="oldmoney != null" >
+                OldMoney = #{oldmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="newprice != null" >
+                NewPrice = #{newprice,jdbcType=DECIMAL},
+            </if>
+            <if test="newstocknum != null" >
+                NewStockNum = #{newstocknum,jdbcType=DECIMAL},
+            </if>
+            <if test="newonwaynum != null" >
+                NewOnWayNum = #{newonwaynum,jdbcType=DECIMAL},
+            </if>
+            <if test="newnum != null" >
+                NewNum = #{newnum,jdbcType=DECIMAL},
+            </if>
+            <if test="newmoney != null" >
+                NewMoney = #{newmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="remark != null" >
+                Remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="islocked != null" >
+                Islocked = #{islocked,jdbcType=BIT},
+            </if>
+            <if test="logassistunit != null" >
+                LogAssistUnit = #{logassistunit,jdbcType=INTEGER},
+            </if>
+            <if test="logassistunitnum != null" >
+                LogAssistUnitNum = #{logassistunitnum,jdbcType=DECIMAL},
+            </if>
+            <if test="logassistunitbl != null" >
+                LogAssistUnitBl = #{logassistunitbl,jdbcType=DECIMAL},
+            </if>
+        </set>
+        where LogType = #{logtype,jdbcType=SMALLINT}
+          and JoinBillListId = #{joinbilllistid,jdbcType=INTEGER}
+          and kuid = #{kuid,jdbcType=INTEGER}
+          and JoinBillId = #{joinbillid,jdbcType=INTEGER}
+          and ProductId = #{productid,jdbcType=INTEGER}
+          and RootChgType = #{rootchgtype,jdbcType=SMALLINT}
+          and RootBillid = #{rootbillid,jdbcType=INTEGER}
+          and RootBillListid = #{rootbilllistid,jdbcType=INTEGER}
+          and RootChgListId = #{rootchglistid,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.Mcostlog" >
+        update MCostLog
+        set Id = #{id,jdbcType=INTEGER},
+            CostId = #{costid,jdbcType=INTEGER},
+            RootKuinListId = #{rootkuinlistid,jdbcType=INTEGER},
+            PDLogId = #{pdlogid,jdbcType=INTEGER},
+            DeleteToId = #{deletetoid,jdbcType=INTEGER},
+            IsHidden = #{ishidden,jdbcType=SMALLINT},
+            BindLogId = #{bindlogid,jdbcType=INTEGER},
+            DeductLogId = #{deductlogid,jdbcType=INTEGER},
+            DeductDeepIndex = #{deductdeepindex,jdbcType=INTEGER},
+            VoucherVirBillId = #{vouchervirbillid,jdbcType=INTEGER},
+            RowIndex = #{rowindex,jdbcType=INTEGER},
+            kuinType = #{kuintype,jdbcType=SMALLINT},
+            kuoutType = #{kuouttype,jdbcType=SMALLINT},
+            Date1 = #{date1,jdbcType=TIMESTAMP},
+            Date7 = #{date7,jdbcType=TIMESTAMP},
+            LogPrice = #{logprice,jdbcType=DECIMAL},
+            LogNum = #{lognum,jdbcType=DECIMAL},
+            LogMoney = #{logmoney,jdbcType=DECIMAL},
+            FinaMoney = #{finamoney,jdbcType=DECIMAL},
+            MthFinaMoney = #{mthfinamoney,jdbcType=DECIMAL},
+            LogUnit = #{logunit,jdbcType=INTEGER},
+            LogUnitBL = #{logunitbl,jdbcType=DECIMAL},
+            Direction = #{direction,jdbcType=SMALLINT},
+            CkId = #{ckid,jdbcType=INTEGER},
+            OldPrice = #{oldprice,jdbcType=DECIMAL},
+            OldStockNum = #{oldstocknum,jdbcType=DECIMAL},
+            OldOnWayNum = #{oldonwaynum,jdbcType=DECIMAL},
+            OldNum = #{oldnum,jdbcType=DECIMAL},
+            OldMoney = #{oldmoney,jdbcType=DECIMAL},
+            NewPrice = #{newprice,jdbcType=DECIMAL},
+            NewStockNum = #{newstocknum,jdbcType=DECIMAL},
+            NewOnWayNum = #{newonwaynum,jdbcType=DECIMAL},
+            NewNum = #{newnum,jdbcType=DECIMAL},
+            NewMoney = #{newmoney,jdbcType=DECIMAL},
+            Remark = #{remark,jdbcType=NVARCHAR},
+            Islocked = #{islocked,jdbcType=BIT},
+            LogAssistUnit = #{logassistunit,jdbcType=INTEGER},
+            LogAssistUnitNum = #{logassistunitnum,jdbcType=DECIMAL},
+            LogAssistUnitBl = #{logassistunitbl,jdbcType=DECIMAL}
+        where LogType = #{logtype,jdbcType=SMALLINT}
+          and JoinBillListId = #{joinbilllistid,jdbcType=INTEGER}
+          and kuid = #{kuid,jdbcType=INTEGER}
+          and JoinBillId = #{joinbillid,jdbcType=INTEGER}
+          and ProductId = #{productid,jdbcType=INTEGER}
+          and RootChgType = #{rootchgtype,jdbcType=SMALLINT}
+          and RootBillid = #{rootbillid,jdbcType=INTEGER}
+          and RootBillListid = #{rootbilllistid,jdbcType=INTEGER}
+          and RootChgListId = #{rootchglistid,jdbcType=INTEGER}
+    </update>
+</mapper>

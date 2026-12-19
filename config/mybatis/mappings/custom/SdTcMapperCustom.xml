@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdTcMapperCustom">
+
+  <!-- 查询调出数量 -->
+  <select id="selectCountTiaoOut" parameterType="com.zhl.oa.model.SdTc" resultType="int">
+		select count(*) from sd_tc where old_area = #{oldArea} and old_year_month = #{oldYearMonth}	and del = 1
+	</select>
+
+  <!-- 查询调入数量 -->
+  <select id="selectCountTiaoIn" parameterType="com.zhl.oa.model.SdTc" resultType="int">
+		select count(*) from sd_tc where new_area = #{newArea} and new_year_month = #{newYearMonth}	and del = 1
+	</select>
+
+  <!-- 根据合同年月和区域查询调出的样车数 -->
+  <select id="selectCountYcTiaoIn" parameterType="com.zhl.oa.model.SdTc" resultType="int">
+		select count(*) from sd_tc t 
+			left join sd_contract c on c.contract_no = t.contract_no 
+		where c.sales_status = 1 and t.contract_no like  #{contractNo} + '%' and old_area = #{oldArea} and t.del = 1
+	</select>
+
+  <select id="selectByContractId" resultMap="BaseResultMap" parameterType="int">
+    select * from sd_tc where contract_id = #{contractId} and del = 1
+  </select>
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdTcCustom">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="contract_id" property="contractId" jdbcType="INTEGER"/>
+    <result column="contract_no" property="contractNo" jdbcType="NVARCHAR"/>
+    <result column="old_area" property="oldArea" jdbcType="INTEGER"/>
+    <result column="old_uid" property="oldUid" jdbcType="INTEGER"/>
+    <result column="old_year_month" property="oldYearMonth" jdbcType="NVARCHAR"/>
+    <result column="new_area" property="newArea" jdbcType="INTEGER"/>
+    <result column="new_uid" property="newUid" jdbcType="INTEGER"/>
+    <result column="new_year_month" property="newYearMonth" jdbcType="NVARCHAR"/>
+    <result column="del" property="del" jdbcType="INTEGER"/>
+    <result column="remark" property="remark" jdbcType="NVARCHAR"/>
+    <result column="create_uid" property="createUid" jdbcType="INTEGER"/>
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, contract_id, contract_no, old_area, old_uid, old_year_month, new_area, new_uid, 
+        new_year_month, del, remark, create_uid, create_date
+    </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+    select
+    <include refid="Base_Column_List"/>
+    from sd_tc
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from sd_tc
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+  <insert id="insert" parameterType="com.zhl.oa.model.SdTc">
+        insert into sd_tc (id, contract_id, contract_no, 
+            old_area, old_uid, old_year_month, 
+            new_area, new_uid, new_year_month, 
+            del, remark, create_uid, 
+            create_date)
+        values (#{id,jdbcType=INTEGER}, #{contractId,jdbcType=INTEGER}, #{contractNo,jdbcType=NVARCHAR}, 
+            #{oldArea,jdbcType=INTEGER}, #{oldUid,jdbcType=INTEGER}, #{oldYearMonth,jdbcType=NVARCHAR}, 
+            #{newArea,jdbcType=INTEGER}, #{newUid,jdbcType=INTEGER}, #{newYearMonth,jdbcType=NVARCHAR}, 
+            #{del,jdbcType=INTEGER}, #{remark,jdbcType=NVARCHAR}, #{createUid,jdbcType=INTEGER}, 
+            #{createDate,jdbcType=TIMESTAMP})
+    </insert>
+
+  <insert id="insertSelective" parameterType="com.zhl.oa.model.SdTc">
+    insert into sd_tc
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="contractId != null">
+        contract_id,
+      </if>
+      <if test="contractNo != null">
+        contract_no,
+      </if>
+      <if test="oldArea != null">
+        old_area,
+      </if>
+      <if test="oldUid != null">
+        old_uid,
+      </if>
+      <if test="oldYearMonth != null">
+        old_year_month,
+      </if>
+      <if test="newArea != null">
+        new_area,
+      </if>
+      <if test="newUid != null">
+        new_uid,
+      </if>
+      <if test="newYearMonth != null">
+        new_year_month,
+      </if>
+      <if test="del != null">
+        del,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="createUid != null">
+        create_uid,
+      </if>
+      <if test="createDate != null">
+        create_date,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="contractId != null">
+        #{contractId,jdbcType=INTEGER},
+      </if>
+      <if test="contractNo != null">
+        #{contractNo,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldArea != null">
+        #{oldArea,jdbcType=INTEGER},
+      </if>
+      <if test="oldUid != null">
+        #{oldUid,jdbcType=INTEGER},
+      </if>
+      <if test="oldYearMonth != null">
+        #{oldYearMonth,jdbcType=NVARCHAR},
+      </if>
+      <if test="newArea != null">
+        #{newArea,jdbcType=INTEGER},
+      </if>
+      <if test="newUid != null">
+        #{newUid,jdbcType=INTEGER},
+      </if>
+      <if test="newYearMonth != null">
+        #{newYearMonth,jdbcType=NVARCHAR},
+      </if>
+      <if test="del != null">
+        #{del,jdbcType=INTEGER},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=NVARCHAR},
+      </if>
+      <if test="createUid != null">
+        #{createUid,jdbcType=INTEGER},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdTc">
+    update sd_tc
+    <set>
+      <if test="contractId != null">
+        contract_id = #{contractId,jdbcType=INTEGER},
+      </if>
+      <if test="contractNo != null">
+        contract_no = #{contractNo,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldArea != null">
+        old_area = #{oldArea,jdbcType=INTEGER},
+      </if>
+      <if test="oldUid != null">
+        old_uid = #{oldUid,jdbcType=INTEGER},
+      </if>
+      <if test="oldYearMonth != null">
+        old_year_month = #{oldYearMonth,jdbcType=NVARCHAR},
+      </if>
+      <if test="newArea != null">
+        new_area = #{newArea,jdbcType=INTEGER},
+      </if>
+      <if test="newUid != null">
+        new_uid = #{newUid,jdbcType=INTEGER},
+      </if>
+      <if test="newYearMonth != null">
+        new_year_month = #{newYearMonth,jdbcType=NVARCHAR},
+      </if>
+      <if test="del != null">
+        del = #{del,jdbcType=INTEGER},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=NVARCHAR},
+      </if>
+      <if test="createUid != null">
+        create_uid = #{createUid,jdbcType=INTEGER},
+      </if>
+      <if test="createDate != null">
+        create_date = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+
+  <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdTc">
+        update sd_tc
+        set contract_id = #{contractId,jdbcType=INTEGER},
+            contract_no = #{contractNo,jdbcType=NVARCHAR},
+            old_area = #{oldArea,jdbcType=INTEGER},
+            old_uid = #{oldUid,jdbcType=INTEGER},
+            old_year_month = #{oldYearMonth,jdbcType=NVARCHAR},
+            new_area = #{newArea,jdbcType=INTEGER},
+            new_uid = #{newUid,jdbcType=INTEGER},
+            new_year_month = #{newYearMonth,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=NVARCHAR},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

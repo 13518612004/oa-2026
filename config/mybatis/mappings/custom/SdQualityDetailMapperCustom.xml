@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdQualityDetailMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdQualityDetailCustom"
+             extends="com.zhl.oa.mapper.SdQualityDetailMapper.BaseResultMap">
+
+    <result column="process_name" property="processName" jdbcType="NVARCHAR" />
+    <result column="title" property="title" jdbcType="NVARCHAR" />
+    <result column="team_name" property="teamName" jdbcType="VARCHAR" />
+    <result column="team_money" property="teamMoney" jdbcType="DECIMAL" />
+
+  </resultMap>
+
+  <select id="selectByContractAndQuality" parameterType="com.zhl.oa.model.SdQualityDetail" resultMap="BaseResultMap">
+    select * from sd_quality_detail where contract_id = #{contractId} and quality_id = #{qualityId} and create_uid = #{createUid} and del = 1
+  </select>
+
+  <select id="selectZcQuality" parameterType="com.zhl.oa.model.SdQualityModelCustom" resultMap="BaseResultMap">
+    select * from sd_quality_detail where contract_id = #{contractId} and create_uid = #{createUid} and del = 1
+  </select>
+
+  <select id="selectQualityJd" parameterType="int" resultType="int">
+     select 100*a.a/b.b from
+     (select count(distinct quality_id) a from sd_quality_detail where contract_id = #{contractId} and del = 1 and status = 1 and qtype = 1) a ,
+     (select count(*) b from sd_contract c
+        inner join sd_car_type t on t.id = c.type_id
+        inner join sd_quality_type q on q.type_id = t.type_id
+        where c.id = #{contractId}
+     ) b
+  </select>
+
+  <select id="selectComplete" resultMap="BaseResultMap" parameterType="int">
+    select p.name process_name, m.title, d.*
+    from sd_quality_detail d
+      inner join sd_quality_model m on m.id = d.quality_id
+      inner join sd_process p on p.id = m.procee_id
+    where d.contract_id = #{contractId} and d.del = 1 and qtype = 1 and status = 1
+    order by m.procee_id, m.sort
+  </select>
+
+  <!--<select id="selectFinalQuality" parameterType="int" resultType="BaseResultMap">
+    select d.id, m.title, d.kh_money, d.result, d.remark, t.name team_name, k.kh_money team_money from sd_quality_detail d
+    inner join sd_quality_model m on d.quality_id = m.id
+    left join sd_quality_khmx k on d.id = k.qd_id
+    left join sd_team t on t.id= k.team_id
+    where d.contract_id = #{id}
+    order by d.id
+  </select>-->
+
+  <select id="selectFinalQuality" parameterType="int" resultMap="BaseResultMap">
+    select d.id, m.title, d.kh_money, d.result, d.remark from sd_quality_detail d
+    inner join sd_quality_model m on d.quality_id = m.id
+    where d.contract_id = #{id}
+    order by d.id
+  </select>
+
+  <select id="selectFinalKhMoney" parameterType="int" resultMap="BaseResultMap">
+    select t.name team_name, q.kh_money team_money from sd_quality_khmx q
+      inner join sd_team t on q.team_id = t.id
+    where qd_id = #{qdId} and q.del = 1
+  </select>
+
+  <select id="selectTeamZjMonthly" parameterType="com.zhl.oa.model.SdQualityDetailCustom" resultType="int">
+    select
+      (select count(*) result from sd_quality_detail q
+        inner join sd_quality_model m on m.id = q.quality_id
+        inner join sd_team t on t.process_id = m.procee_id
+      where contract_id in (
+      select distinct contract_id from sd_task t where team_id = #{id} and convert(nvarchar, record_date, 23) between #{beginDate} and #{endDate} and t.del = 1
+      ) and q.del = 1 and q.result = '不合格' and q.status = 1 and t.id = #{id})
+      union all
+      (select count(*) from sd_task t where team_id = #{id} and convert(nvarchar, record_date, 23) between #{beginDate} and #{endDate} and t.del = 1)
+  </select>
+
+  <select id="selectTeamKhMoney" parameterType="com.zhl.oa.model.SdQualityDetailCustom" resultMap="BaseResultMap">
+    select left(t.name, 4) team_name, t.sort id, sum(q.kh_money) team_money from sd_quality_detail q
+       inner join sd_contract c on c.id = q.contract_id
+       inner join sd_quality_model m on m.id = q.quality_id
+       inner join sd_team t on t.process_id = m.procee_id and t.gate2 > 0
+       where contract_id in
+        (select distinct contract_id from sd_task t where  convert(nvarchar, record_date, 23) between #{beginDate} and #{endDate} and t.del = 1)
+    and q.del = 1 and result = '不合格' and q.status = 1 and q.kh_money > 0
+    group by  t.name, t.sort, q.kh_money
+    order by t.sort desc
+  </select>
+
+  <select id="selectTeamBhgDetail" parameterType="com.zhl.oa.model.SdQualityDetailCustom" resultMap="BaseResultMap">
+    select left(t.name, 4) team_name, c.contract_no, m.title, q.remark, q.kh_money from sd_quality_detail q
+      inner join sd_contract c on c.id = q.contract_id
+      inner join sd_quality_model m on m.id = q.quality_id
+      inner join sd_process p on p.id = m.procee_id
+      inner join sd_team t on t.process_id = m.procee_id and t.gate2 > 0
+      where contract_id in (
+      select distinct contract_id from sd_task t where convert(nvarchar, record_date, 23) between #{beginDate} and #{endDate} and t.del = 1
+      ) and q.del = 1 and result = '不合格' and q.status = 1
+    order by t.sort
+  </select>
+</mapper>

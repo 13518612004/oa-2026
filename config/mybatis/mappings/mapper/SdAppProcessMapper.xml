@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdAppProcessMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdAppProcess" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="sp_id" property="spId" jdbcType="INTEGER" />
+        <result column="fun_id" property="funId" jdbcType="INTEGER" />
+        <result column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="app_uid" property="appUid" jdbcType="VARCHAR" />
+        <result column="result" property="result" jdbcType="INTEGER" />
+        <result column="remark" property="remark" jdbcType="VARCHAR" />
+        <result column="next_ord" property="nextOrd" jdbcType="INTEGER" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="sp_uid" property="spUid" jdbcType="INTEGER" />
+        <result column="sp_date" property="spDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, sp_id, fun_id, ord, app_uid, result, remark, next_ord, del, create_uid, create_date, 
+        sp_uid, sp_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_app_process
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_app_process
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdAppProcess" >
+        insert into sd_app_process (sp_id, fun_id,
+            ord, app_uid, result, 
+            remark, next_ord, del, 
+            create_uid, create_date, sp_uid, 
+            sp_date)
+        values (#{spId,jdbcType=INTEGER}, #{funId,jdbcType=INTEGER},
+            #{ord,jdbcType=INTEGER}, #{appUid,jdbcType=VARCHAR}, #{result,jdbcType=INTEGER}, 
+            #{remark,jdbcType=VARCHAR}, #{nextOrd,jdbcType=INTEGER}, #{del,jdbcType=INTEGER}, 
+            #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, #{spUid,jdbcType=INTEGER}, 
+            #{spDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdAppProcess" >
+        insert into sd_app_process
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="spId != null" >
+                sp_id,
+            </if>
+            <if test="funId != null" >
+                fun_id,
+            </if>
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="appUid != null" >
+                app_uid,
+            </if>
+            <if test="result != null" >
+                result,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="nextOrd != null" >
+                next_ord,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="spUid != null" >
+                sp_uid,
+            </if>
+            <if test="spDate != null" >
+                sp_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="spId != null" >
+                #{spId,jdbcType=INTEGER},
+            </if>
+            <if test="funId != null" >
+                #{funId,jdbcType=INTEGER},
+            </if>
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="appUid != null" >
+                #{appUid,jdbcType=VARCHAR},
+            </if>
+            <if test="result != null" >
+                #{result,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=VARCHAR},
+            </if>
+            <if test="nextOrd != null" >
+                #{nextOrd,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="spUid != null" >
+                #{spUid,jdbcType=INTEGER},
+            </if>
+            <if test="spDate != null" >
+                #{spDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdAppProcess" >
+        update sd_app_process
+        <set >
+            <if test="spId != null" >
+                sp_id = #{spId,jdbcType=INTEGER},
+            </if>
+            <if test="funId != null" >
+                fun_id = #{funId,jdbcType=INTEGER},
+            </if>
+            <if test="ord != null" >
+                ord = #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="appUid != null" >
+                app_uid = #{appUid,jdbcType=VARCHAR},
+            </if>
+            <if test="result != null" >
+                result = #{result,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=VARCHAR},
+            </if>
+            <if test="nextOrd != null" >
+                next_ord = #{nextOrd,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="spUid != null" >
+                sp_uid = #{spUid,jdbcType=INTEGER},
+            </if>
+            <if test="spDate != null" >
+                sp_date = #{spDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdAppProcess" >
+        update sd_app_process
+        set sp_id = #{spId,jdbcType=INTEGER},
+            fun_id = #{funId,jdbcType=INTEGER},
+            ord = #{ord,jdbcType=INTEGER},
+            app_uid = #{appUid,jdbcType=VARCHAR},
+            result = #{result,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=VARCHAR},
+            next_ord = #{nextOrd,jdbcType=INTEGER},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            sp_uid = #{spUid,jdbcType=INTEGER},
+            sp_date = #{spDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

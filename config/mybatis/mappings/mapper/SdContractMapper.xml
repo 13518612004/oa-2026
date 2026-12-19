@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdContractMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdContract" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="contract_no" property="contractNo" jdbcType="NVARCHAR" />
+        <result column="contract_no_old" property="contractNoOld" jdbcType="NVARCHAR" />
+        <result column="prod_no" property="prodNo" jdbcType="NVARCHAR" />
+        <result column="type_id" property="typeId" jdbcType="INTEGER" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="area" property="area" jdbcType="INTEGER" />
+        <result column="trans" property="trans" jdbcType="INTEGER" />
+        <result column="trans_num" property="transNum" jdbcType="DOUBLE" />
+        <result column="js_type" property="jsType" jdbcType="INTEGER" />
+        <result column="sales_type" property="salesType" jdbcType="INTEGER" />
+        <result column="price_num" property="priceNum" jdbcType="DOUBLE" />
+        <result column="sales_status" property="salesStatus" jdbcType="INTEGER" />
+        <result column="tc_status" property="tcStatus" jdbcType="INTEGER" />
+        <result column="giveup" property="giveup" jdbcType="INTEGER" />
+        <result column="quality_jd" property="qualityJd" jdbcType="INTEGER" />
+        <result column="final_quality" property="finalQuality" jdbcType="INTEGER" />
+        <result column="sz_money" property="szMoney" jdbcType="DECIMAL" />
+        <result column="xp_money" property="xpMoney" jdbcType="DECIMAL" />
+        <result column="total_money" property="totalMoney" jdbcType="DECIMAL" />
+        <result column="year_month" property="yearMonth" jdbcType="NVARCHAR" />
+        <result column="degree" property="degree" jdbcType="INTEGER" />
+        <result column="process_ids" property="processIds" jdbcType="NVARCHAR" />
+        <result column="process" property="process" jdbcType="INTEGER" />
+        <result column="js" property="js" jdbcType="INTEGER" />
+        <result column="wj" property="wj" jdbcType="INTEGER" />
+        <result column="wj_date" property="wjDate" jdbcType="TIMESTAMP" />
+        <result column="cmz" property="cmz" jdbcType="INTEGER" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="xxt" property="xxt" jdbcType="INTEGER" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="kuin" property="kuin" jdbcType="INTEGER" />
+        <result column="kuin_uid" property="kuinUid" jdbcType="INTEGER" />
+        <result column="kuin_date" property="kuinDate" jdbcType="TIMESTAMP" />
+        <result column="kuout" property="kuout" jdbcType="INTEGER" />
+        <result column="kuout_uid" property="kuoutUid" jdbcType="INTEGER" />
+        <result column="kuout_date" property="kuoutDate" jdbcType="TIMESTAMP" />
+        <result column="plan_uid" property="planUid" jdbcType="INTEGER" />
+        <result column="plan_date" property="planDate" jdbcType="TIMESTAMP" />
+        <result column="push_uid" property="pushUid" jdbcType="INTEGER" />
+        <result column="push_date" property="pushDate" jdbcType="TIMESTAMP" />
+        <result column="finish_date" property="finishDate" jdbcType="DATE" />
+        <result column="zpplan_uid" property="zpplanUid" jdbcType="INTEGER" />
+        <result column="zpplan_date" property="zpplanDate" jdbcType="TIMESTAMP" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+        <result column="sh" property="sh" jdbcType="INTEGER" />
+        <result column="invoice" property="invoice" jdbcType="INTEGER" />
+        <result column="sysbz" property="sysbz" jdbcType="NVARCHAR" />
+        <result column="parentHt" property="parentht" jdbcType="NVARCHAR" />
+        <result column="deji" property="deji" jdbcType="INTEGER" />
+        <result column="batch_id" property="batchId" jdbcType="INTEGER" />
+        <result column="batch_flag" property="batchFlag" jdbcType="INTEGER" />
+        <result column="batch_count" property="batchCount" jdbcType="INTEGER" />
+        <result column="upper_weight" property="upperWeight" jdbcType="INTEGER" />
+        <result column="upperw_cuid" property="upperwCuid" jdbcType="INTEGER" />
+        <result column="upperw_date" property="upperwDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, contract_no, contract_no_old, prod_no, type_id, status, area, trans, trans_num, 
+        js_type, sales_type, price_num, sales_status, tc_status, giveup, quality_jd, final_quality, 
+        sz_money, xp_money, total_money, year_month, degree, process_ids, process, js, wj, 
+        wj_date, cmz, remark, xxt, del, kuin, kuin_uid, kuin_date, kuout, kuout_uid, kuout_date, 
+        plan_uid, plan_date, push_uid, push_date, finish_date, zpplan_uid, zpplan_date, create_uid, 
+        create_date, update_uid, update_date, sh, invoice, sysbz, parentHt, deji, batch_id, 
+        batch_flag, batch_count, upper_weight, upperw_cuid, upperw_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_contract
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_contract
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdContract" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_contract ( contract_no, contract_no_old, 
+            prod_no, type_id, status, 
+            area, trans, trans_num, 
+            js_type, sales_type, price_num, 
+            sales_status, tc_status, giveup, 
+            quality_jd, final_quality, sz_money, 
+            xp_money, total_money, year_month, 
+            degree, process_ids, process, 
+            js, wj, wj_date, 
+            cmz, remark, xxt, 
+            del, kuin, kuin_uid, 
+            kuin_date, kuout, kuout_uid, 
+            kuout_date, plan_uid, plan_date, 
+            push_uid, push_date, finish_date, 
+            zpplan_uid, zpplan_date, create_uid, 
+            create_date, update_uid, update_date, 
+            sh, invoice, sysbz, 
+            parentHt, deji, batch_id, 
+            batch_flag, batch_count, upper_weight, 
+            upperw_cuid, upperw_date)
+        values ( #{contractNo,jdbcType=NVARCHAR}, #{contractNoOld,jdbcType=NVARCHAR}, 
+            #{prodNo,jdbcType=NVARCHAR}, #{typeId,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, 
+            #{area,jdbcType=INTEGER}, #{trans,jdbcType=INTEGER}, #{transNum,jdbcType=DOUBLE}, 
+            #{jsType,jdbcType=INTEGER}, #{salesType,jdbcType=INTEGER}, #{priceNum,jdbcType=DOUBLE}, 
+            #{salesStatus,jdbcType=INTEGER}, #{tcStatus,jdbcType=INTEGER}, #{giveup,jdbcType=INTEGER}, 
+            #{qualityJd,jdbcType=INTEGER}, #{finalQuality,jdbcType=INTEGER}, #{szMoney,jdbcType=DECIMAL}, 
+            #{xpMoney,jdbcType=DECIMAL}, #{totalMoney,jdbcType=DECIMAL}, #{yearMonth,jdbcType=NVARCHAR}, 
+            #{degree,jdbcType=INTEGER}, #{processIds,jdbcType=NVARCHAR}, #{process,jdbcType=INTEGER}, 
+            #{js,jdbcType=INTEGER}, #{wj,jdbcType=INTEGER}, #{wjDate,jdbcType=TIMESTAMP}, 
+            #{cmz,jdbcType=INTEGER}, #{remark,jdbcType=NVARCHAR}, #{xxt,jdbcType=INTEGER}, 
+            #{del,jdbcType=INTEGER}, #{kuin,jdbcType=INTEGER}, #{kuinUid,jdbcType=INTEGER}, 
+            #{kuinDate,jdbcType=TIMESTAMP}, #{kuout,jdbcType=INTEGER}, #{kuoutUid,jdbcType=INTEGER}, 
+            #{kuoutDate,jdbcType=TIMESTAMP}, #{planUid,jdbcType=INTEGER}, #{planDate,jdbcType=TIMESTAMP}, 
+            #{pushUid,jdbcType=INTEGER}, #{pushDate,jdbcType=TIMESTAMP}, #{finishDate,jdbcType=DATE}, 
+            #{zpplanUid,jdbcType=INTEGER}, #{zpplanDate,jdbcType=TIMESTAMP}, #{createUid,jdbcType=INTEGER}, 
+            #{createDate,jdbcType=TIMESTAMP}, #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP}, 
+            #{sh,jdbcType=INTEGER}, #{invoice,jdbcType=INTEGER}, #{sysbz,jdbcType=NVARCHAR}, 
+            #{parentht,jdbcType=NVARCHAR}, #{deji,jdbcType=INTEGER}, #{batchId,jdbcType=INTEGER}, 
+            #{batchFlag,jdbcType=INTEGER}, #{batchCount,jdbcType=INTEGER}, #{upperWeight,jdbcType=INTEGER}, 
+            #{upperwCuid,jdbcType=INTEGER}, #{upperwDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdContract" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_contract
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="contractNo != null" >
+                contract_no,
+            </if>
+            <if test="contractNoOld != null" >
+                contract_no_old,
+            </if>
+            <if test="prodNo != null" >
+                prod_no,
+            </if>
+            <if test="typeId != null" >
+                type_id,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="area != null" >
+                area,
+            </if>
+            <if test="trans != null" >
+                trans,
+            </if>
+            <if test="transNum != null" >
+                trans_num,
+            </if>
+            <if test="jsType != null" >
+                js_type,
+            </if>
+            <if test="salesType != null" >
+                sales_type,
+            </if>
+            <if test="priceNum != null" >
+                price_num,
+            </if>
+            <if test="salesStatus != null" >
+                sales_status,
+            </if>
+            <if test="tcStatus != null" >
+                tc_status,
+            </if>
+            <if test="giveup != null" >
+                giveup,
+            </if>
+            <if test="qualityJd != null" >
+                quality_jd,
+            </if>
+            <if test="finalQuality != null" >
+                final_quality,
+            </if>
+            <if test="szMoney != null" >
+                sz_money,
+            </if>
+            <if test="xpMoney != null" >
+                xp_money,
+            </if>
+            <if test="totalMoney != null" >
+                total_money,
+            </if>
+            <if test="yearMonth != null" >
+                year_month,
+            </if>
+            <if test="degree != null" >
+                degree,
+            </if>
+            <if test="processIds != null" >
+                process_ids,
+            </if>
+            <if test="process != null" >
+                process,
+            </if>
+            <if test="js != null" >
+                js,
+            </if>
+            <if test="wj != null" >
+                wj,
+            </if>
+            <if test="wjDate != null" >
+                wj_date,
+            </if>
+            <if test="cmz != null" >
+                cmz,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="xxt != null" >
+                xxt,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="kuin != null" >
+                kuin,
+            </if>
+            <if test="kuinUid != null" >
+                kuin_uid,
+            </if>
+            <if test="kuinDate != null" >
+                kuin_date,
+            </if>
+            <if test="kuout != null" >
+                kuout,
+            </if>
+            <if test="kuoutUid != null" >
+                kuout_uid,
+            </if>
+            <if test="kuoutDate != null" >
+                kuout_date,
+            </if>
+            <if test="planUid != null" >
+                plan_uid,
+            </if>
+            <if test="planDate != null" >
+                plan_date,
+            </if>
+            <if test="pushUid != null" >
+                push_uid,
+            </if>
+            <if test="pushDate != null" >
+                push_date,
+            </if>
+            <if test="finishDate != null" >
+                finish_date,
+            </if>
+            <if test="zpplanUid != null" >
+                zpplan_uid,
+            </if>
+            <if test="zpplanDate != null" >
+                zpplan_date,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+            <if test="sh != null" >
+                sh,
+            </if>
+            <if test="invoice != null" >
+                invoice,
+            </if>
+            <if test="sysbz != null" >
+                sysbz,
+            </if>
+            <if test="parentht != null" >
+                parentHt,
+            </if>
+            <if test="deji != null" >
+                deji,
+            </if>
+            <if test="batchId != null" >
+                batch_id,
+            </if>
+            <if test="batchFlag != null" >
+                batch_flag,
+            </if>
+            <if test="batchCount != null" >
+                batch_count,
+            </if>
+            <if test="upperWeight != null" >
+                upper_weight,
+            </if>
+            <if test="upperwCuid != null" >
+                upperw_cuid,
+            </if>
+            <if test="upperwDate != null" >
+                upperw_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="contractNo != null" >
+                #{contractNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="contractNoOld != null" >
+                #{contractNoOld,jdbcType=NVARCHAR},
+            </if>
+            <if test="prodNo != null" >
+                #{prodNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="typeId != null" >
+                #{typeId,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="area != null" >
+                #{area,jdbcType=INTEGER},
+            </if>
+            <if test="trans != null" >
+                #{trans,jdbcType=INTEGER},
+            </if>
+            <if test="transNum != null" >
+                #{transNum,jdbcType=DOUBLE},
+            </if>
+            <if test="jsType != null" >
+                #{jsType,jdbcType=INTEGER},
+            </if>
+            <if test="salesType != null" >
+                #{salesType,jdbcType=INTEGER},
+            </if>
+            <if test="priceNum != null" >
+                #{priceNum,jdbcType=DOUBLE},
+            </if>
+            <if test="salesStatus != null" >
+                #{salesStatus,jdbcType=INTEGER},
+            </if>
+            <if test="tcStatus != null" >
+                #{tcStatus,jdbcType=INTEGER},
+            </if>
+            <if test="giveup != null" >
+                #{giveup,jdbcType=INTEGER},
+            </if>
+            <if test="qualityJd != null" >
+                #{qualityJd,jdbcType=INTEGER},
+            </if>
+            <if test="finalQuality != null" >
+                #{finalQuality,jdbcType=INTEGER},
+            </if>
+            <if test="szMoney != null" >
+                #{szMoney,jdbcType=DECIMAL},
+            </if>
+            <if test="xpMoney != null" >
+                #{xpMoney,jdbcType=DECIMAL},
+            </if>
+            <if test="totalMoney != null" >
+                #{totalMoney,jdbcType=DECIMAL},
+            </if>
+            <if test="yearMonth != null" >
+                #{yearMonth,jdbcType=NVARCHAR},
+            </if>
+            <if test="degree != null" >
+                #{degree,jdbcType=INTEGER},
+            </if>
+            <if test="processIds != null" >
+                #{processIds,jdbcType=NVARCHAR},
+            </if>
+            <if test="process != null" >
+                #{process,jdbcType=INTEGER},
+            </if>
+            <if test="js != null" >
+                #{js,jdbcType=INTEGER},
+            </if>
+            <if test="wj != null" >
+                #{wj,jdbcType=INTEGER},
+            </if>
+            <if test="wjDate != null" >
+                #{wjDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="cmz != null" >
+                #{cmz,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="xxt != null" >
+                #{xxt,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="kuin != null" >
+                #{kuin,jdbcType=INTEGER},
+            </if>
+            <if test="kuinUid != null" >
+                #{kuinUid,jdbcType=INTEGER},
+            </if>
+            <if test="kuinDate != null" >
+                #{kuinDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="kuout != null" >
+                #{kuout,jdbcType=INTEGER},
+            </if>
+            <if test="kuoutUid != null" >
+                #{kuoutUid,jdbcType=INTEGER},
+            </if>
+            <if test="kuoutDate != null" >
+                #{kuoutDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="planUid != null" >
+                #{planUid,jdbcType=INTEGER},
+            </if>
+            <if test="planDate != null" >
+                #{planDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="pushUid != null" >
+                #{pushUid,jdbcType=INTEGER},
+            </if>
+            <if test="pushDate != null" >
+                #{pushDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="finishDate != null" >
+                #{finishDate,jdbcType=DATE},
+            </if>
+            <if test="zpplanUid != null" >
+                #{zpplanUid,jdbcType=INTEGER},
+            </if>
+            <if test="zpplanDate != null" >
+                #{zpplanDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="sh != null" >
+                #{sh,jdbcType=INTEGER},
+            </if>
+            <if test="invoice != null" >
+                #{invoice,jdbcType=INTEGER},
+            </if>
+            <if test="sysbz != null" >
+                #{sysbz,jdbcType=NVARCHAR},
+            </if>
+            <if test="parentht != null" >
+                #{parentht,jdbcType=NVARCHAR},
+            </if>
+            <if test="deji != null" >
+                #{deji,jdbcType=INTEGER},
+            </if>
+            <if test="batchId != null" >
+                #{batchId,jdbcType=INTEGER},
+            </if>
+            <if test="batchFlag != null" >
+                #{batchFlag,jdbcType=INTEGER},
+            </if>
+            <if test="batchCount != null" >
+                #{batchCount,jdbcType=INTEGER},
+            </if>
+            <if test="upperWeight != null" >
+                #{upperWeight,jdbcType=INTEGER},
+            </if>
+            <if test="upperwCuid != null" >
+                #{upperwCuid,jdbcType=INTEGER},
+            </if>
+            <if test="upperwDate != null" >
+                #{upperwDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdContract" >
+        update sd_contract
+        <set >
+            <if test="contractNo != null" >
+                contract_no = #{contractNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="contractNoOld != null" >
+                contract_no_old = #{contractNoOld,jdbcType=NVARCHAR},
+            </if>
+            <if test="prodNo != null" >
+                prod_no = #{prodNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="typeId != null" >
+                type_id = #{typeId,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="area != null" >
+                area = #{area,jdbcType=INTEGER},
+            </if>
+            <if test="trans != null" >
+                trans = #{trans,jdbcType=INTEGER},
+            </if>
+            <if test="transNum != null" >
+                trans_num = #{transNum,jdbcType=DOUBLE},
+            </if>
+            <if test="jsType != null" >
+                js_type = #{jsType,jdbcType=INTEGER},
+            </if>
+            <if test="salesType != null" >
+                sales_type = #{salesType,jdbcType=INTEGER},
+            </if>
+            <if test="priceNum != null" >
+                price_num = #{priceNum,jdbcType=DOUBLE},
+            </if>
+            <if test="salesStatus != null" >
+                sales_status = #{salesStatus,jdbcType=INTEGER},
+            </if>
+            <if test="tcStatus != null" >
+                tc_status = #{tcStatus,jdbcType=INTEGER},
+            </if>
+            <if test="giveup != null" >
+                giveup = #{giveup,jdbcType=INTEGER},
+            </if>
+            <if test="qualityJd != null" >
+                quality_jd = #{qualityJd,jdbcType=INTEGER},
+            </if>
+            <if test="finalQuality != null" >
+                final_quality = #{finalQuality,jdbcType=INTEGER},
+            </if>
+            <if test="szMoney != null" >
+                sz_money = #{szMoney,jdbcType=DECIMAL},
+            </if>
+            <if test="xpMoney != null" >
+                xp_money = #{xpMoney,jdbcType=DECIMAL},
+            </if>
+            <if test="totalMoney != null" >
+                total_money = #{totalMoney,jdbcType=DECIMAL},
+            </if>
+            <if test="yearMonth != null" >
+                year_month = #{yearMonth,jdbcType=NVARCHAR},
+            </if>
+            <if test="degree != null" >
+                degree = #{degree,jdbcType=INTEGER},
+            </if>
+            <if test="processIds != null" >
+                process_ids = #{processIds,jdbcType=NVARCHAR},
+            </if>
+            <if test="process != null" >
+                process = #{process,jdbcType=INTEGER},
+            </if>
+            <if test="js != null" >
+                js = #{js,jdbcType=INTEGER},
+            </if>
+            <if test="wj != null" >
+                wj = #{wj,jdbcType=INTEGER},
+            </if>
+            <if test="wjDate != null" >
+                wj_date = #{wjDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="cmz != null" >
+                cmz = #{cmz,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="xxt != null" >
+                xxt = #{xxt,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="kuin != null" >
+                kuin = #{kuin,jdbcType=INTEGER},
+            </if>
+            <if test="kuinUid != null" >
+                kuin_uid = #{kuinUid,jdbcType=INTEGER},
+            </if>
+            <if test="kuinDate != null" >
+                kuin_date = #{kuinDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="kuout != null" >
+                kuout = #{kuout,jdbcType=INTEGER},
+            </if>
+            <if test="kuoutUid != null" >
+                kuout_uid = #{kuoutUid,jdbcType=INTEGER},
+            </if>
+            <if test="kuoutDate != null" >
+                kuout_date = #{kuoutDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="planUid != null" >
+                plan_uid = #{planUid,jdbcType=INTEGER},
+            </if>
+            <if test="planDate != null" >
+                plan_date = #{planDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="pushUid != null" >
+                push_uid = #{pushUid,jdbcType=INTEGER},
+            </if>
+            <if test="pushDate != null" >
+                push_date = #{pushDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="finishDate != null" >
+                finish_date = #{finishDate,jdbcType=DATE},
+            </if>
+            <if test="zpplanUid != null" >
+                zpplan_uid = #{zpplanUid,jdbcType=INTEGER},
+            </if>
+            <if test="zpplanDate != null" >
+                zpplan_date = #{zpplanDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="sh != null" >
+                sh = #{sh,jdbcType=INTEGER},
+            </if>
+            <if test="invoice != null" >
+                invoice = #{invoice,jdbcType=INTEGER},
+            </if>
+            <if test="sysbz != null" >
+                sysbz = #{sysbz,jdbcType=NVARCHAR},
+            </if>
+            <if test="parentht != null" >
+                parentHt = #{parentht,jdbcType=NVARCHAR},
+            </if>
+            <if test="deji != null" >
+                deji = #{deji,jdbcType=INTEGER},
+            </if>
+            <if test="batchId != null" >
+                batch_id = #{batchId,jdbcType=INTEGER},
+            </if>
+            <if test="batchFlag != null" >
+                batch_flag = #{batchFlag,jdbcType=INTEGER},
+            </if>
+            <if test="batchCount != null" >
+                batch_count = #{batchCount,jdbcType=INTEGER},
+            </if>
+            <if test="upperWeight != null" >
+                upper_weight = #{upperWeight,jdbcType=INTEGER},
+            </if>
+            <if test="upperwCuid != null" >
+                upperw_cuid = #{upperwCuid,jdbcType=INTEGER},
+            </if>
+            <if test="upperwDate != null" >
+                upperw_date = #{upperwDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdContract" >
+        update sd_contract
+        set contract_no = #{contractNo,jdbcType=NVARCHAR},
+            contract_no_old = #{contractNoOld,jdbcType=NVARCHAR},
+            prod_no = #{prodNo,jdbcType=NVARCHAR},
+            type_id = #{typeId,jdbcType=INTEGER},
+            status = #{status,jdbcType=INTEGER},
+            area = #{area,jdbcType=INTEGER},
+            trans = #{trans,jdbcType=INTEGER},
+            trans_num = #{transNum,jdbcType=DOUBLE},
+            js_type = #{jsType,jdbcType=INTEGER},
+            sales_type = #{salesType,jdbcType=INTEGER},
+            price_num = #{priceNum,jdbcType=DOUBLE},
+            sales_status = #{salesStatus,jdbcType=INTEGER},
+            tc_status = #{tcStatus,jdbcType=INTEGER},
+            giveup = #{giveup,jdbcType=INTEGER},
+            quality_jd = #{qualityJd,jdbcType=INTEGER},
+            final_quality = #{finalQuality,jdbcType=INTEGER},
+            sz_money = #{szMoney,jdbcType=DECIMAL},
+            xp_money = #{xpMoney,jdbcType=DECIMAL},
+            total_money = #{totalMoney,jdbcType=DECIMAL},
+            year_month = #{yearMonth,jdbcType=NVARCHAR},
+            degree = #{degree,jdbcType=INTEGER},
+            process_ids = #{processIds,jdbcType=NVARCHAR},
+            process = #{process,jdbcType=INTEGER},
+            js = #{js,jdbcType=INTEGER},
+            wj = #{wj,jdbcType=INTEGER},
+            wj_date = #{wjDate,jdbcType=TIMESTAMP},
+            cmz = #{cmz,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=NVARCHAR},
+            xxt = #{xxt,jdbcType=INTEGER},
+            del = #{del,jdbcType=INTEGER},
+            kuin = #{kuin,jdbcType=INTEGER},
+            kuin_uid = #{kuinUid,jdbcType=INTEGER},
+            kuin_date = #{kuinDate,jdbcType=TIMESTAMP},
+            kuout = #{kuout,jdbcType=INTEGER},
+            kuout_uid = #{kuoutUid,jdbcType=INTEGER},
+            kuout_date = #{kuoutDate,jdbcType=TIMESTAMP},
+            plan_uid = #{planUid,jdbcType=INTEGER},
+            plan_date = #{planDate,jdbcType=TIMESTAMP},
+            push_uid = #{pushUid,jdbcType=INTEGER},
+            push_date = #{pushDate,jdbcType=TIMESTAMP},
+            finish_date = #{finishDate,jdbcType=DATE},
+            zpplan_uid = #{zpplanUid,jdbcType=INTEGER},
+            zpplan_date = #{zpplanDate,jdbcType=TIMESTAMP},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP},
+            sh = #{sh,jdbcType=INTEGER},
+            invoice = #{invoice,jdbcType=INTEGER},
+            sysbz = #{sysbz,jdbcType=NVARCHAR},
+            parentHt = #{parentht,jdbcType=NVARCHAR},
+            deji = #{deji,jdbcType=INTEGER},
+            batch_id = #{batchId,jdbcType=INTEGER},
+            batch_flag = #{batchFlag,jdbcType=INTEGER},
+            batch_count = #{batchCount,jdbcType=INTEGER},
+            upper_weight = #{upperWeight,jdbcType=INTEGER},
+            upperw_cuid = #{upperwCuid,jdbcType=INTEGER},
+            upperw_date = #{upperwDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

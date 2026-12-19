@@ -1,0 +1,1053 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdContractMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdContractCustom" extends="com.zhl.oa.mapper.SdContractMapper.BaseResultMap">
+    <!--<id column="id" property="id" jdbcType="INTEGER" />
+    <result column="contract_no" property="contractNo" jdbcType="NVARCHAR" />
+    <result column="contract_no_old" property="contractNoOld" jdbcType="NVARCHAR" />
+    <result column="prod_no" property="prodNo" jdbcType="NVARCHAR" />
+    <result column="type_id" property="typeId" jdbcType="INTEGER" />
+    <result column="status" property="status" jdbcType="INTEGER" />
+    <result column="area" property="area" jdbcType="INTEGER" />
+    <result column="trans" property="trans" jdbcType="INTEGER" />
+    <result column="trans_num" property="transNum" jdbcType="DOUBLE" />
+    <result column="sales_type" property="salesType" jdbcType="DOUBLE" />
+    <result column="sales_type_num" property="salesTypeNum" jdbcType="DOUBLE" />
+    <result column="sales_status" property="salesStatus" jdbcType="INTEGER" />
+    <result column="tc_status" property="tcStatus" jdbcType="INTEGER" />
+    <result column="year_month" property="yearMonth" jdbcType="NVARCHAR" />
+    <result column="degree" property="degree" jdbcType="INTEGER" />
+    <result column="process_ids" property="processIds" jdbcType="NVARCHAR" />
+    <result column="process" property="process" jdbcType="INTEGER" />
+    <result column="cmz" property="cmz" jdbcType="INTEGER" />
+    <result column="js" property="js" jdbcType="INTEGER" />
+    <result column="kuin" property="kuin" jdbcType="INTEGER" />
+    <result column="remark" property="remark" jdbcType="NVARCHAR" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="xxt" property="xxt" jdbcType="INTEGER" />
+    <result column="kuin_uid" property="kuinUid" jdbcType="INTEGER" />
+    <result column="kuin_date" property="kuinDate" jdbcType="TIMESTAMP" />
+    <result column="plan_uid" property="planUid" jdbcType="INTEGER" />
+    <result column="plan_date" property="planDate" jdbcType="TIMESTAMP" />
+    <result column="push_uid" property="pushUid" jdbcType="INTEGER" />
+    <result column="push_date" property="pushDate" jdbcType="TIMESTAMP" />
+    <result column="finish_date" property="finishDate" jdbcType="DATE" />
+    <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+    <result column="zpplan_uid" property="zpplanUid" jdbcType="INTEGER" />
+    <result column="zpplan_date" property="zpplanDate" jdbcType="TIMESTAMP" />
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    <result column="sysbz" property="sysbz" jdbcType="NVARCHAR" />-->
+
+    <!-- 自定义字段 -->
+    <result column="type_name" property="typeName" jdbcType="VARCHAR"/>
+    <result column="style_name" property="styleName" jdbcType="VARCHAR"/>
+    <result column="plan_name" property="planName" jdbcType="VARCHAR"/>
+    <result column="push_name" property="pushName" jdbcType="VARCHAR"/>
+    <result column="kuin_name" property="kuinName" jdbcType="VARCHAR"/>
+    <!--战区名称-->
+    <result column="zzone" property="zzone" jdbcType="VARCHAR"/>
+    <!-- 区域名称 -->
+    <result column="area_name" property="areaName" jdbcType="VARCHAR"/>
+    <!--大车型-->
+    <result column="ptype" property="ptype" jdbcType="VARCHAR"/>
+    <!--完成数-->
+    <result column="comp" property="comp" jdbcType="VARCHAR"/>
+    <result column="total" property="total" jdbcType="VARCHAR"/>
+    <!-- 产品id -->
+    <result column="ord" property="ord" jdbcType="INTEGER"/>
+    <!-- 库存数 -->
+    <result column="num2" property="num2" jdbcType="INTEGER"/>
+    <!-- 入库天数 -->
+    <result column="day_count" property="dayCount" jdbcType="INTEGER"/>
+    <!-- 距离出车天数 -->
+    <result column="to_kuout_days" property="toKuoutDays" jdbcType="INTEGER"/>
+    <!-- 合同明细id -->
+    <result column="list_id" property="listId" jdbcType="INTEGER"/>
+    <!-- 库龄 -->
+    <result column="kuling" property="kuling" jdbcType="VARCHAR"/>
+    <!-- 出车天数 -->
+    <result column="ccling" property="ccling" jdbcType="VARCHAR"/>
+    <!-- 仓库名称 -->
+    <result column="ku" property="ku" jdbcType="VARCHAR"/>
+    <!-- 客户名称 -->
+    <result column="company_name" property="companyName" jdbcType="VARCHAR"/>
+    <!-- 客户区域-->
+    <result column="khqy" property="khqy" jdbcType="VARCHAR"/>
+    <!-- 标准价-->
+    <result column="price" property="price" jdbcType="DECIMAL" />
+    <!-- 加配价-->
+    <result column="jpj" property="jpj" jdbcType="DECIMAL" />
+    <!-- 优惠价-->
+    <result column="yhj" property="yhj" jdbcType="DECIMAL" />
+    <!-- 成交价-->
+    <result column="cjj" property="cjj" jdbcType="DECIMAL" />
+    <!-- 客户返利-->
+    <result column="khfl" property="khfl" jdbcType="DECIMAL" />
+    <!-- 业务员-->
+    <result column="sale_user" property="saleUser" jdbcType="NVARCHAR" />
+    <!-- 预收使用id-->
+    <result column="yssy_id" property="yssyId" jdbcType="INTEGER" />
+    <!-- 定金-->
+    <result column="dj" property="dj" jdbcType="DECIMAL" />
+    <!-- 预收定金-->
+    <result column="ys_money" property="ysMoney" jdbcType="DECIMAL" />
+
+    <!-- 出库日期 20210722-->
+    <result column="kuout_date_str" property="kuoutDateStr" jdbcType="NVARCHAR" />
+    <!-- 入库日期 20210722-->
+    <result column="kuin_date_str" property="kuinDateStr" jdbcType="NVARCHAR" />
+    <!-- 下装配计划人 20211214-->
+    <result column="zpplanName" property="zpplanName" jdbcType="NVARCHAR" />
+    <result column="js_date" property="jsDate" jdbcType="TIMESTAMP" />
+    <result column="ckDate" property="ckDate" jdbcType="TIMESTAMP" />
+<!--    新增提车预约信息 231219-->
+    <result column="yy_date" property="yyDate" jdbcType="NVARCHAR" />
+    <result column="tc_type" property="tcType" jdbcType="NVARCHAR" />
+    <result column="yy_status" property="yyStatus" jdbcType="NVARCHAR" />
+    <!-- 签署状态和信息 -->
+    <result column="sign_status" property="signStatus" jdbcType="INTEGER" />
+    <result column="sign_text" property="signText" jdbcType="NVARCHAR" />
+    <result column="sign_remark" property="signRemark" jdbcType="NVARCHAR" />
+
+    <!--add 240515-->
+    <result column="customer_type" property="customerType" jdbcType="NVARCHAR" />
+    <result column="sign_url" property="signUrl" jdbcType="NVARCHAR" />
+    <result column="start_time" property="startTime" jdbcType="TIMESTAMP" />
+    <result column="finish_time" property="finishTime" jdbcType="TIMESTAMP" />
+
+    <!--20251005 add-->
+    <result column="ggxx" property="ggxx" jdbcType="NVARCHAR" />
+    <result column="jlgq" property="jlgq" jdbcType="INTEGER" />
+    <result column="version" property="version" jdbcType="INTEGER" />
+    <result column="dlxx" property="dlxx" jdbcType="NVARCHAR" />
+
+    <!--20260502 add-->
+    <result column="batch_flag" property="batchFlag" jdbcType="INTEGER" />
+    <result column="batch_count" property="batchCount" jdbcType="INTEGER" />
+    <result column="batch_id" property="batchId" jdbcType="INTEGER" />
+    <result column="vin" property="vin" jdbcType="NVARCHAR" />
+  </resultMap>
+
+  <!-- 验证合同号是否重复 -->
+  <select id="seletByPk" parameterType="int" resultType="com.zhl.oa.model.SdContractCustom" flushCache="true">
+    select * from sd_contract where id = #{id} and del = 1
+  </select>
+
+  <!-- 验证合同号是否重复 -->
+  <select id="checkContractNo" parameterType="String" resultType="int" flushCache="true">
+		select COUNT(id) from sd_contract where
+		contract_no =#{contractNo} and del = 1
+	</select>
+
+  <sql id="Base_Column_List">
+		c.*,l.id list_id, t.name as type_name,planGate.name as plan_name, l.version, o1.pname + ':' + l.sybbz + ' '+ o2.pname + ':' + l.xybbz + ' ' +  o3.pname + ':' + l.lbbz dlxx,
+		pushGate.name as push_name,kuinGate.name as kuin_name, zpplanGate.name as zpplanName, s.sort1 area_name, l.ggxx, datediff(day, getdate(), l.ccrq) jlgq, g.vin
+	</sql>
+
+  <!-- 查询合同 -->
+  <select id="getPlanContract" parameterType="com.zhl.oa.model.SdContractCustom"
+          resultType="com.zhl.oa.model.SdContractCustom" resultMap="BaseResultMap" flushCache="true">
+    select
+    <include refid="Base_Column_List"/>
+    from sd_contract c
+    left join sd_car_type t on c.type_id = t.id
+    left join sd_contract_list l on l.contract_id = c.id
+    left join gate planGate on c.plan_uid = planGate.ord
+    left join gate pushGate on c.push_uid = pushGate.ord
+    left join gate kuinGate on c.kuin_uid = kuinGate.ord
+    left join gate zpplanGate on zpplanGate.ord = c.zpplan_uid
+    left join sortonehy s on s.id = c.area
+
+    left join sd_option o1 on o1.id = l.syb
+    left join sd_option o2 on o2.id = l.xyb
+    left join sd_option o3 on o3.id = l.lb
+    left join sd_ggxx g on g.cont_list_id = l.id
+    <where>
+      <if test="status != null and status != ''">c.status = #{status}</if>
+      <if test="contractIdsStr != null and contractIdsStr != ''">and c.id in (${contractIdsStr})</if>
+      <if test="contractNo != null and contractNo != ''">and c.contract_no like '%${contractNo}%'</if>
+      <if test="areaName != null and areaName != ''">and s.sort1 like '%${areaName}%'</if>
+      <if test="typeName != null and typeName != ''">and t.name like '%${typeName}%'</if>
+      <if test="trans != null and trans != '-1'.toString()">and c.trans = ${trans}</if>
+      <if test="planBeginDate != null and planBeginDate != ''">and c.plan_date &gt;= #{planBeginDate}</if>
+      <if test="planEndDate != null and planEndDate != ''">and c.plan_date &lt;= #{planEndDate}</if>
+      <if test="pushBeginDate != null and pushBeginDate != ''">and c.push_date &gt;= #{pushBeginDate}</if>
+      <if test="pushEndDate != null and pushEndDate != ''">and c.push_date &lt;= #{pushEndDate}</if>
+      <if test="kuinBeginDate != null and kuinBeginDate != ''">and c.kuin_date &gt;= #{kuinBeginDate}</if>
+      <if test="kuinEndDate != null and kuinEndDate != ''">and c.kuin_date &lt;= #{kuinEndDate}</if>
+      <if test="kuin != null and kuin != '-1'">and c.kuin = #{kuin}</if>
+      and c.del = 1 and c.status > 0
+    </where>
+    order by ${orderBy} ${ad}
+  </select>
+
+  <!-- 根据合同id查询合同和车型 -->
+  <select id="selectContractById" parameterType="int" resultType="com.zhl.oa.model.SdContractCustom"
+          resultMap="BaseResultMap" flushCache="true">
+		select type.name as type_name,cont.* 
+		from sd_contract cont
+			left join sd_car_type type on cont.type_id = type.id
+		where cont.id = #{id} and cont.del = 1
+	</select>
+
+  <!-- 查询未入库的合同列表 -->
+  <select id="selectUnKuinCont" resultMap="BaseResultMap" flushCache="true">
+		 select c.*,t.name as type_name, o1.pname +' / '+o2.pname  dlxx from sd_contract c
+     left join sd_car_type t on c.type_id = t.id
+     left join sd_contract_list l on l.contract_id = c.id
+     left join sd_option o1 on o1.id = l.cxys
+     left join sd_option o2 on o2.id = l.dlys
+		where c.process_ids like '%12%' and c.kuin = 0 and c.del = 1
+		order by push_date
+	</select>
+
+  <!-- 修改合同状态 -->
+  <update id="updatePush" parameterType="com.zhl.oa.model.SdContractCustom">
+		update sd_contract set status = #{status}, push_uid = #{pushUid},
+		push_date = #{pushDate} where id = #{id}
+	</update>
+
+  <!-- 根据合同号查询合同 -->
+  <select id="selectByContractNo" parameterType="string" resultMap="BaseResultMap" flushCache="true">
+		select * from sd_contract where contract_no = #{contractNo} and del = 1
+	</select>
+
+  <!-- 根据合同id查询需要入库的车辆信息 -->
+  <select id="selectByContractIds" parameterType="java.util.List" resultMap="BaseResultMap" flushCache="true">
+    SELECT
+    c.*,t.ord
+    FROM
+    sd_contract c LEFT JOIN sd_car_type t
+    ON t.id = c.type_id
+    WHERE
+    c.del = 1 and
+    c.id IN
+    <foreach item="contractIds" index="index" collection="list" open="(" separator="," close=")">
+      #{contractIds}
+    </foreach>
+  </select>
+
+  <!-- 根据销售区域和合同年月、是否样车、是否调车查询合同完成量(不包含单车) // 含单车20210722update -->
+  <select id="selectMonthAreaConts" parameterType="com.zhl.oa.model.SdContractCustom" resultType="int"
+          flushCache="true">
+    select count(*) from sd_contract
+    <where>
+      <if test="yearMonth != null and yearMonth != ''">year_month = #{yearMonth}</if>
+      <if test="area != null and area != ''">and area = #{area}</if>
+      <if test="salesStatus != null and salesStatus != ''">and sales_status = #{salesStatus}</if>
+      <if test="tcStatus != null and tcStatus != ''">and tc_status = #{tcStatus}</if>
+      and del = 1
+    </where>
+  </select>
+
+  <!-- 根据销售区域和合同年月、是否样车、是否调车查询合同 下单量 （不包含单车）// 含单车20210722update-->
+  <select id="selectMonthAreaXdConts" parameterType="com.zhl.oa.model.SdContractCustom" resultType="int"
+          flushCache="true">
+		select count(*) 
+		from sd_contract  
+		where contract_no like '%' + #{contractNo} + '%' and year_month = #{yearMonth} and area = #{area} and sales_status = #{salesStatus}
+		  and tc_status = #{tcStatus} and del = 1
+	</select>
+
+  <!-- 查询区域、合同年月的样车量 -->
+  <select id="selectYcCountByAreaYearMonth" parameterType="com.zhl.oa.model.SdContractCustom" resultType="int" flushCache="true">
+		select count(*) from sd_contract where area = #{area} and sales_status = #{salesStatus} and contract_no like '%'+ #{yearMonth}+ '%' and tc_status = 0 and del = 1
+	</select>
+
+  <!-- 根据销售区域、合同年月、直接出库、未删除查询提车量 -->
+  <select id="selectKuoutConts" parameterType="com.zhl.oa.model.SdContractCustom" resultType="int" flushCache="true">
+    select count(*) from kuoutlist2 where sort1 = 4 and del = 1
+    <if test="calcDate != null">and convert(varchar(20), date1, 23) &lt;= #{calcDate}</if>
+    and xlh in (
+    select contract_no from sd_contract where year_month = #{yearMonth} and area = #{area} and del = 1
+    )
+  </select>
+
+  <!-- 根据合同查询要调车的信息 -->
+  <select id="selectForTC" parameterType="String" resultMap="BaseResultMap" flushCache="true">
+		select 
+			cont.id,cont.contract_no,cont.year_month,cont.area,cont.sales_status,cont.tc_status,cont.kuin,
+			t.name as type_name,s.sort1 as area_name,k.ord,k.num2
+		from sd_contract cont
+			left join sd_car_type t on cont.type_id = t.id
+			left join sortonehy s on cont.area = s.ord
+			left join ku k on cont.contract_no = k.xlh
+		where cont.contract_no = #{contractNo} and cont.del = 1
+	</select>
+
+  <!-- 查询调车数量 -->
+  <select id="selectTcCount" parameterType="com.zhl.oa.model.SdContractCustom" resultType="int" flushCache="true">
+	 select count(*) from sd_tc where new_area = #{area} and new_year_month = #{yearMonth} and del = 1
+	</select>
+
+  <!-- 根据区域和年月查询下单合同 -->
+  <select id="selectByAreaDate" parameterType="com.zhl.oa.model.SdContractCustom" resultMap="BaseResultMap"
+          flushCache="true">
+    select * from sd_contract where area = #{area} and year_month = #{yearMonth} and del = 1
+    <if test="notD != null and notD == 1">and contract_no not like 'D%'</if>
+  </select>
+
+  <!-- 根据条件查询每个车辆的入库天数 -->
+  <select id="selectStockList" parameterType="com.zhl.oa.model.SdContractCustom" resultMap="BaseResultMap"
+          flushCache="true">
+    select datediff(day,c.kuin_date, getdate()) day_count,c.contract_no
+    from ku k
+    left join sd_contract c on k.xlh = c.contract_no
+    where num2 > 0
+    and c.area = #{area}
+    and c.sales_status = #{salesStatus}
+    and c.del = 1
+
+    <!--and xlh in (-->
+    <!--select contract_no from sd_contract where area = #{area} and kuin = 1 and-->
+    <!--<if test="salesStatus == 0">(sales_status = #{salesStatus} or ( sales_status= 1 and tc_status = 1))</if>-->
+    <!--<if test="salesStatus == 1">sales_status = #{salesStatus} and tc_status = 0</if>-->
+    <!--)-->
+
+    order by day_count
+  </select>
+
+  <!-- 查询审核通过待下计划的合同 parameterType="java.util.List"-->
+  <select id="selectContractsToPlan"  resultMap="BaseResultMap">
+		select x.start_time, x.finish_time, x.sign_url, l.customer_type, t.name company_name, l.company, l.sign_status, l.sign_text, l.sign_remark, c.id,l.id list_id,c.contract_no,c.type_id ,ct.name type_name, c.area,s.sort1 area_name,c.trans,c.sales_status,l.ccrq,datediff(day, getdate(),l.ccrq) to_kuout_days,l.create_date, c.batch_count
+    from sd_contract c
+			left join sd_contract_list l on l.contract_id = c.id
+			left join sd_car_type ct on ct.id = c.type_id
+			left join sortonehy s on s.ord = c.area
+      left join tel t on t.ord = l.company
+      left join sd_contract_sign_log x on x.cont_list_id = l.id and x.del = 1
+    where c.plan_date is null and c.plan_uid is null and c.status = 1 and c.del = 1 and c.batch_flag = 1
+    <if test="list != null">
+      and sales_uid in
+      <foreach collection="list" item="list" open="(" close=")" separator=",">#{list}</foreach>
+    </if>
+		order by l.ccrq, l.create_date
+	</select>
+
+  <!-- 查询需要下派工的合同 -->
+  <select id="selectContToPush" resultMap="BaseResultMap">
+	 select '' status,c.id,l.id list_id,c.contract_no,c.type_id,ct.name type_name,c.area,s.sort1 area_name,c.trans,c.sales_status,c.plan_date, datediff(day, c.plan_date, getdate()) plan_days, c.plan_uid, g.name plan_name, l.ccrq,datediff(day, getdate(),l.ccrq) to_kuout_days,l.create_date,c.batch_count
+	  from sd_contract c
+	    left join sd_contract_list l on l.contract_id = c.id
+	    left join sd_car_type ct on ct.id = c.type_id
+	    left join sortonehy s on s.ord = c.area
+	    left join gate g on g.ord = plan_uid
+		where c.status = #{status} and c.del = 1 and c.id not in (
+    select con_id from sd_contract_dispatch where status &lt; 3
+    )
+    union all
+    select d.status, c.id,l.id list_id,c.contract_no,c.type_id,ct.name type_name,c.area,s.sort1 area_name,c.trans,c.sales_status,c.plan_date, datediff(day, c.plan_date, getdate()) plan_days, c.plan_uid, g.name plan_name, l.ccrq,datediff(day, getdate(),l.ccrq) to_kuout_days,l.create_date,c.batch_count
+    from sd_contract_dispatch d
+    inner join sd_contract c on d.con_id = c.id
+    left join sd_contract_list l on l.contract_id = c.id
+    left join sd_car_type ct on ct.id = c.type_id
+    left join sortonehy s on s.ord = c.area
+    left join gate g on g.ord = plan_uid
+    where d.status &lt; 3 and c.del = 1
+    order by d.status desc, plan_date
+
+	</select>
+
+  <!-- 查询需要下派工的合同 -->
+  <select id="selectDispatchToPush" resultMap="BaseResultMap">
+    select d.status, c.id,l.id list_id,c.contract_no,c.type_id,ct.name type_name,c.area,s.sort1 area_name,c.trans,c.sales_status,c.plan_date, datediff(day, c.plan_date, getdate()) plan_days, c.plan_uid, g.name plan_name, l.ccrq,datediff(day, getdate(),l.ccrq) to_kuout_days,l.create_date
+    from sd_contract_dispatch d
+    inner join sd_contract c on d.con_id = c.id
+    left join sd_contract_list l on l.contract_id = c.id
+    left join sd_car_type ct on ct.id = c.type_id
+    left join sortonehy s on s.ord = c.area
+    left join gate g on g.ord = plan_uid
+    where d.status &lt; 3 and c.del = 1
+		order by ${orderBy}
+	</select>
+
+  <!-- 新版下计划 -->
+  <update id="createNewPlan" parameterType="com.zhl.oa.model.SdContractCustom">
+    update sd_contract set status = #{status}, plan_date = #{planDate}, plan_uid = #{planUid} where id in
+    <foreach item="intContIds" collection="intContIds" open="(" separator="," close=")">#{intContIds}</foreach>
+  </update>
+
+  <!-- 查询最大生产号 -->
+  <select id="selectMaxProdNo" resultType="string">
+	 select MAX( prod_no) from sd_contract where del = 1 and  prod_no like right(DateName(year, GetDate()) , 2) +
+	   (select t.type_no from sd_car_type t
+			   left join sd_contract c on c.type_id = t.id
+		  where c.id = #{contId})  + '%'
+	</select>
+
+  <!-- 查询区域库存明细 -->
+  <select id="selectAreaKc" parameterType="com.zhl.oa.model.SdContractCustom" resultMap="BaseResultMap">
+    select s.sort1 area_name,c.contract_no, l.id list_id, t.name type_name, c.trans, c.sales_status,
+    datediff(dd,c.kuin_date, getdate()) kuling,
+    ck.sort1 ku, left (tel.name, 8) company_name, m.menuname khqy
+    from sd_contract c
+    left join ku k on k.xlh = c.contract_no
+    left join sortonehy s on s.ord = c.area
+    left join sd_car_type t on t.id = c.type_id
+    left join sortck ck on ck.ord = k.ck
+    left join sd_contract_list l on l.contract_id = c.id
+    left join tel on tel.ord = l.company
+    left join menuarea m on m.id = tel.area
+    <where>
+      k.num2 = 1
+      and c.del = 1
+      <!-- 大区 -->
+      <if test="area != null and area != ''">and c.area = #{area}</if>
+      <!-- 是否样车 -->
+      <if test="yc != null and yc != ''">and c.sales_status = #{yc}</if>
+      <!-- 库龄小 -->
+      <if test="klBegin != null and klBegin != ''">and datediff(day,c.kuin_date, getdate()) &gt;= #{klBegin}</if>
+      <!-- 库龄大 -->
+      <if test="klEnd != null and klEnd != ''">and datediff(day,c.kuin_date, getdate()) &lt;= #{klEnd}</if>
+    </where>
+    order by kuling, contract_no
+  </select>
+
+  <!-- 查询库存信息（手机） -->
+  <select id="selectKucun" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdContractCustom">
+    select convert(nvarchar, yy_date, 23) yy_date, tc_type, t.status yy_status, c.giveup, l.id list_id, c.id, c.contract_no, s.sort1 area_name,datediff (dd, c.kuin_date, getdate()) kuling, c.kuin_date,
+    c.sales_status, c.trans, datediff (dd, l.ccrq, getdate()) ccling,
+    ct.name type_name, g.name salesUser, left(tel.name,5) company_name, l.version
+    from sd_contract c
+    left join sd_contract_list l on l.contract_id = c.id
+    left join ku k on k.xlh = c.contract_no
+    left join sortonehy s on s.ord = c.area
+    left join gate g on g.ord = l.sales_uid
+    left join sd_car_type ct on ct.id = c.type_id
+    left join tel on tel.ord = l.company
+    left join sd_tcyy t on t.contract_id = c.id and t.del = 1
+    <where>
+      k.num2 = 1
+      and c.del = 1
+      <if test="contractNo != null and contractNo != ''">and c.contract_no like '%'+#{contractNo}+'%'</if>
+      <if test="salesStatus != null and salesStatus != ''">and c.sales_status = #{salesStatus}</if>
+      <if test="companyName != null and companyName != ''">and tel.name like '%'+#{companyName}+'%'</if>
+      <if test="!hasRole">and c.area in
+        <foreach collection="areaIds" item="areaIds" open="(" close=")" separator=",">#{areaIds}</foreach>
+        <!--or (c.area = 1147 and g.ord = #{createUid} and datediff (dd, c.kuin_date, getdate()) >= 0) -->
+      </if>
+    </where>
+    order by kuling desc
+  </select>
+
+  <select id="selectSurrenderByParams" parameterType="com.zhl.oa.model.SdContractCustom" resultType="com.zhl.oa.model.SdContractCustom">
+    select ss.id sid , ss.sp_uid spUid, c.giveup, l.id list_id, c.id, c.contract_no, s.sort1 area_name,datediff (dd, c.kuin_date, getdate()) kuling, c.kuin_date, c.sales_status, c.trans, datediff (dd, l.ccrq, getdate()) ccling, ct.name type_name, g.name salesUser, left(tel.name,5) company_name, l.version
+    from sd_contract c
+     inner join sd_surrender ss on ss.contract_id = c.id and ss.del =1
+    left join sd_contract_list l on l.contract_id = c.id
+    left join ku k on k.xlh = c.contract_no
+    left join sortonehy s on s.ord = c.area
+    left join gate g on g.ord = l.sales_uid
+    left join sd_car_type ct on ct.id = c.type_id
+    left join tel on tel.ord = l.company
+    WHERE k.num2 = 1 and c.del = 1 and ss.del = 1
+    <!--<if test="status == 0">
+      and ss.status = 0
+      <if test="roles.txR != '0'.toString()">
+        and (ss.proposer = #{roles.uid} or ss.sp_uid = #{strUid} or ss.sp_uid like '%,' + #{strUid} or ss.sp_uid like #{strUid}+',%' or ss.sp_uid like '%,'+#{strUid}+',')
+      </if>
+    </if>
+    <if test="status == 1">-->
+      and ss.status = #{status}
+      <if test="roles.txR != '0'.toString()">
+          and ss.proposer in
+          <foreach collection="roleList" item="roleList" open="(" close=")" separator=",">
+            #{roleList}
+          </foreach>
+      </if>
+  </select>
+
+  <!-- 查询共享库存（手机） -->
+  <select id="selectGxkc" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdContractCustom">
+    select l.id list_id, c.contract_no, s.sort1 area_name,datediff (dd, c.kuin_date, getdate()) kuling, c.kuin_date,
+    c.sales_status, c.trans,
+    ct.name type_name, g.name salesUser, l.version
+    from sd_contract c
+    left join sd_contract_list l on l.contract_id = c.id
+    left join ku k on k.xlh = c.contract_no
+    left join sortonehy s on s.ord = c.area
+    left join gate g on g.ord = c.create_uid
+    left join sd_car_type ct on ct.id = c.type_id
+    left join tel on tel.ord = l.company
+    <where>
+      k.num2 = 1
+      and datediff(dd, c.kuin_date, getdate()) > 60
+      and c.del = 1
+      <if test="typeName != null and typeName != ''">and ct.name like '%'+#{typeName}+'%'</if>
+      <if test="area != null and area != ''">and c.area = #{area}</if>
+    </where>
+    order by kuling desc
+  </select>
+
+  <!--查询合同配置信息-->
+  <select id="selectPzxx" parameterType="com.zhl.oa.model.SdContractCustom" resultType="com.zhl.oa.model.SdContractCustom">
+    select y.yy_date yyDate, l.id listId, c.id, s.sort1 areaName, c.contract_no contractNo, c.prod_no prodNo, car.name typeName, c.status, c.kuin, t.pid processId, p.name processName, c.degree,c.trans, o.pname pzName,l.gqsl, l.ltsl  from sd_contract c
+      left join (select contract_id,  max(process_id) pid from sd_task group by contract_id) t on  c.id = t.contract_id
+      left join sd_process p on t.pid = p.id
+      left join ku k on c.contract_no = k.xlh
+      left join sd_contract_list l on l.contract_id = c.id
+      left join sd_car_type car on car.id = c.type_id
+      left join sortonehy s on s.ord = c.area
+      left join sd_tcyy y on y.contract_id = c.id and y.del = 1
+
+      ${sqlPart}
+
+    <where>
+      c.contract_no is not null and c.status > 0 and c.del = 1
+
+      <!--合同号-->
+      <if test="contractNo != null and contractNo != ''">and c.contract_no like '%'+ #{contractNo}+'%'</if>
+
+      <!--入库状态-->
+      <if test="kuin == -1">and (k.num2  is null or (k.num2 = 1 and k.ck = 2))</if>
+      <if test="kuin == 0">and k.num2  is null</if>
+      <if test="kuin == 1">and (k.num2 = 1 and k.ck = 2 )</if>
+
+      <!--生产状态-->
+      <if test="status != null and status != ''">and c.status = #{status}</if>
+
+      <!-- 若为板簧选项， 新车或者置换车选厂配-->
+      <if test="pzName == 'bh'">and (l.trans = 0 or (l.trans = 1 and bhxz = 1))</if>
+      and (o.pname &lt;&gt; '无' or o.pname is null )
+    </where>
+
+    order  by o.pname desc
+  </select>
+
+  <!--根据合同号查询需要提车的信息-->
+  <select id="selectForTiche" parameterType="java.lang.String" resultType="java.util.Map">
+
+    select c.contract_no as contractNo, so.pname gcys, so2.pname as cxys, s.sort1 as area from sd_contract c
+     left join ku k on k.xlh = c.contract_no
+     left join sd_contract_list l on l.contract_id = c.id
+     left join sd_option so on so.id = l.gcys
+     left join sd_option so2 on so2.id = l.cxys
+     left join sortonehy s on s.ord = c.area
+
+    where c.contract_no is not null
+      and k.num2 = 1
+      and c.kuin = 1
+      and c.del = 1
+      and c.contract_no like '%'+ #{contractNo} +'%'
+  </select>
+
+  <!--查询待审批数量-->
+  <select id="selectSpCount" parameterType="java.util.Map" resultType="int">
+    select count(*) from sd_contract c
+      left join sd_contract_list l on l.contract_id = c.id
+    <where>
+        l.sp_uid = #{spUid}
+        and c.del = 1
+      <if test="status == 0"> and c.status = 0</if>
+      <if test="status == 1"> and c.status > 0</if>
+    </where>
+  </select>
+
+  <select id="selectForIncome" resultMap="BaseResultMap" parameterType="string">
+    select c.id, s.sort1 area_name, t.name company, price, jpj, yhj, cjj, khfl, c.kuin, g.name sale_user, ys.id yssy_id, l.dj, ys.money ys_money from sd_contract c
+    left join sd_contract_list l on l.contract_id = c.id
+    left join tel t on t.ord = l.company
+    left join sortonehy s on s.ord = c.area
+    left join gate g on l.sales_uid = g.ord
+    left join sd_yssy ys on ys.contract_id = c.id and ys.status = 2 and ys.stop = 1
+    where c.contract_no  = #{contractNo}
+      and c.del = 1
+      and l.status &lt;&gt; 0
+      and c.kuin = 1
+  </select>
+
+  <select id="selectStockByParams" parameterType="com.zhl.oa.model.StockParams" resultType="com.zhl.oa.model.StockParams">
+    select
+      l.id listid,
+      s.sort1 qy,
+      t.name kh,
+      c.contract_no ht,
+      l.dj,
+      a.pname cx,
+      l.ggxx gg,
+      b.pname ys,
+      d.pname lb,
+      e.pname hm,
+      f.pname db,
+      g.pname bh,
+      h.pname gjxz,
+      i.pname gjxy,
+      ck.sort1 ck,
+      datediff(day, l.ccrq, getdate()) ccling,
+      datediff(day, c.kuin_date, getdate()) kl,
+      gg.zj,
+      sh.licDate,
+      k.price1
+    from
+      sd_contract c
+        left join sd_contract_list l on c.id = l.contract_id
+        left join tel t on t.ord = l.company
+        inner join ku k on k.xlh = c.contract_no
+        left join sortck ck on ck.ord = k.ck
+        left join sd_option a on a.id = l.gcys
+        left join sd_option b on b.id = l.cxys
+        left join sd_option d on d.id = l.clbys
+        left join sd_option e on e.id = l.hmys
+        left join sd_option f on f.id = l.cxdb
+        left join sd_option g on g.id = l.bh
+        left join sd_option h on h.id = l.gjxz
+        left join sd_option i on i.id = l.gjxy
+        left join sd_ggxx gg on gg.cont_list_id = l.id
+        left join sortonehy s on s.ord = c.area
+        left join sd_sh sh on sh.conNo = c.contract_no
+    <where>
+      k.num2 = 1
+      and c.kuin = 1
+      and c.del = 1
+      <if test="qy != '' and qy != null">and s.sort1 like '%' + #{qy} + '%' </if>
+      <if test="ht != ''">and c.contract_no like '%'+ #{ht} +'%'</if>
+      <if test="gg != ''">and l.ggxx like '%'+ #{gg} +'%'</if>
+      <if test="cx != ''">and a.pname like '%'+ #{cx} +'%'</if>
+      <if test="ys != ''">and b.pname like '%'+ #{ys} +'%'</if>
+      <if test="lb != ''">and d.pname like '%'+ #{lb} +'%'</if>
+      <if test="hm != ''">and e.pname like '%'+ #{hm} +'%'</if>
+      <if test="db != ''">and f.pname like '%'+ #{db} +'%'</if>
+      <if test="bh != ''">and g.pname like '%'+ #{bh} +'%'</if>
+      <if test="ck != ''">and ck.sort1 like '%'+ #{ck} +'%'</if>
+      <if test="kh != ''">and t.name like '%'+ #{kh} +'%'</if>
+      <if test="zj != ''">and gg.zj like '%'+ #{zj} +'%'</if>
+    </where>
+  </select>
+  <!--
+
+      <if test="gjxz != ''">and h.pname like '%'+ #{gjxz} +'%'</if>
+      <if test="gjxy != ''">and i.pname like '%'+ #{gjxy} +'%'</if>
+  -->
+  <select id="selectTicheList" resultType="java.util.Map" parameterType="java.util.Map">
+    select s.sort1 area, c.trans, t.name company, xlh contractNo, price1, cast(price1 as numeric(9,2)) price, convert(nvarchar, k.date1, 23) outdate,l.cjj, l.khfl
+    from kuoutlist2 k
+    left join sd_contract c on c.contract_no = k.xlh
+    left join sortonehy s on s.ord = c.area
+    left join sd_contract_list l on l.contract_id = c.id
+    left join tel t on t.ord = l.company
+    where k.ord in (select ord from product where sort1 in (select id from menu where RootId = 640 and del = 1)) and k.sort1 = 4 and k.del = 1
+    and convert(nvarchar, k.date1, 23) &gt;= '2020-12-01' and convert(nvarchar, k.date1, 23) &lt;= '2020-12-31'
+  </select>
+
+  <select id="selectXPJ" parameterType="string" resultType="java.util.Map">
+   select
+     ot.title, p.title pname, p.type1 type, k.price1, cast(k.price1 * k.num1 as numeric(9,2)) price, k.num1, p.ord
+   from kuout ot
+   inner join kuoutlist2 k on k.kuout = ot.ord and k.sort1 = 4
+   left join product p on p.ord = k.ord
+   where ot.title like '%' + #{contractNo} + '%' and ot.del = 1
+  </select>
+
+  <select id="selectXiaDan" parameterType="com.zhl.oa.model.SdContractCustom" resultMap="BaseResultMap">
+    select contract_no, g.name sale_user, left(t.name, 8) company_name, convert(nvarchar,c.kuin_date, 23) kuin_date_str , l.ccrq, convert(nvarchar, kl.date1, 23) kuout_date_str
+    from sd_contract c
+      left join sd_contract_list l on c.id = l.contract_id
+      left join gate g on g.ord = l.sales_uid
+      left join tel t on t.ord = l.company
+      left join kuoutlist2 kl on kl.xlh = c.contract_no and kl.sort1 = 4 and kl.del = 1
+    where c.contract_no like '%' + #{contractNo} + '%' and year_month = #{yearMonth} and c.area = #{area} and c.sales_status = 0 and c.tc_status = 0  and c.del = 1
+    order by c.contract_no
+  </select>
+
+  <select id="selectTiaoRu" parameterType="com.zhl.oa.model.SdContractCustom" resultMap="BaseResultMap">
+    select c.contract_no, g.name sale_user, left(tel.name, 8) company_name, convert(nvarchar,c.kuin_date, 23) kuin_date_str , l.ccrq, convert(nvarchar, kl.date1, 23) kuout_date_str
+    from sd_tc t
+      inner join sd_contract c on t.contract_id = c.id
+      left join sd_contract_list l on c.id = l.contract_id
+      left join gate g on g.ord = l.sales_uid
+      left join tel tel on tel.ord = l.company
+      left join kuoutlist2 kl on kl.xlh = c.contract_no and kl.sort1 = 4 and kl.del = 1
+      where new_area = #{area} and new_year_month = #{yearMonth} and t.del = 1 and c.del = 1
+    order by c.contract_no
+  </select>
+
+  <select id="selectTiaoChu" parameterType="com.zhl.oa.model.SdContractCustom" resultMap="BaseResultMap">
+    select c.contract_no, g.name sale_user, left(tel.name, 8) company_name, convert(nvarchar,c.kuin_date, 23) kuin_date_str , l.ccrq
+    from sd_tc t
+      inner join sd_contract c on t.contract_id = c.id
+      left join sd_contract_list l on c.id = l.contract_id
+      left join tel tel on tel.ord = l.company
+      left join gate g on g.ord = l.sales_uid
+    where t.old_area = #{area} and t.old_year_month = #{yearMonth} and t.del = 1 and c.del = 1
+    order by c.contract_no
+  </select>
+
+  <select id="selectYangChe" parameterType="com.zhl.oa.model.SdContractCustom" resultMap="BaseResultMap">
+    select contract_no, g.name sale_user, left(t.name, 8) company_name, convert(nvarchar,c.kuin_date, 23) kuin_date_str , l.ccrq
+    from sd_contract c
+      left join sd_contract_list l on c.id = l.contract_id
+      left join gate g on g.ord = l.sales_uid
+      left join tel t on t.ord = l.company
+    where c.contract_no like '%' + #{contractNo} + '%' and c.area = #{area} and c.sales_status = 1 and c.tc_status = 0 and c.del = 1
+    order by c.contract_no
+  </select>
+
+  <select id="selectClxx" parameterType="com.zhl.oa.model.SdContractCustom" resultType="com.zhl.oa.model.SdContractCustom">
+    select c.id, c.xxt, c.contract_no, t.name typeName, o1.pname cxys, o2.pname dlys, c.prod_no, o3.pname qm, l.ggxx , c.trans from sd_contract c
+      left join sd_car_type t on t.id = c.type_id
+      left join sd_contract_list l on l.contract_id = c.id
+      left join sd_option o1 on o1.id = l.cxys
+      left join sd_option o2 on o2.id = l.dlys
+      left join sd_option o3 on o3.id = l.qm
+    where c.id in
+    <foreach collection="list" item="list" open="(" close=")" separator=",">#{list}</foreach>
+  </select>
+
+  <update id="batchUpdateXxt" parameterType="com.zhl.oa.model.SdContractCustom">
+    update sd_xxt set del = #{del} , update_uid = #{updateUid}, update_date = #{updateDate} where id in (
+      select id from sd_xxt where del = 1)
+  </update>
+
+  <select id="selectVP" resultType="java.util.Map" parameterType="string">
+    select c.contract_no, c.prod_no,g.vin, l.ggxx, l.gcys, l.dlys, l.cxys
+    from sd_contract c
+      left join sd_contract_list l on c.id = l.contract_id
+      left join sd_ggxx g on g.cont_list_id = l.id
+    where c.contract_no like '%'+#{vp}+'%' or g.vin like '%'+#{vp}+'%' or c.prod_no like '%'+#{vp}+'%'
+  </select>
+
+  <select id="selectForCMZ" resultType="com.zhl.oa.model.SdContractCustom">
+    select c.js, c.contract_no, s.sort1 area_name, t.name company_name, d.js_date, d.del
+    from  sd_contract c
+      left join sd_jsdetail d on c.id = d.contract_id
+      left join sd_contract_list l on l.contract_id = c.id
+      left join sortonehy s on s.ord = c.area
+      left join tel t on t.ord = l.company
+    where (c.js = 2 or c.js = -1) and c.del = 1 and cmz = 1 and (d.del = 1 or d.del is null)
+    order by d.js_date
+  </select>
+
+  <select id="selectByConNos" resultType="com.zhl.oa.model.SdContract" parameterType="java.util.List">
+    select * from sd_contract
+    <where>
+      del = 1
+      and contract_no in
+      <foreach collection="list" item="contractNos" separator="," open="(" close=")">
+        #{contractNos}
+      </foreach>
+    </where>
+  </select>
+
+  <select id="selectXpjWc" parameterType="java.util.Map" resultType="java.util.Map">
+    select s.sort1 销售区域, cp.name 经销商, c.contract_no 合同号, l.cjj 成交价, l.khfl 客户返利, cast (round(k.price1, 2) as numeric(20,2)) 上装成本, cast(round(sum(kl.money1), 2) as numeric(20,2)) 下盘件成本
+    from sd_contract c
+      left join sd_contract_list l on c.id = l.contract_id
+      left join ku k on k.xlh = c.contract_no and ck = 2
+      left join tel cp on l.company = cp.ord
+      left join kuout t on right(t.title, 11)  = c.contract_no and t.del= 1 and t.sort1 = 4
+      left join kuoutlist2 kl on t.ord = kl.kuout and kl.del = 1
+      left join sortonehy s on s.ord = c.area
+    <where>
+      c.contract_no in
+      <foreach collection="contractNos" item="contractNos" separator="," open="(" close=")">
+        #{contractNos}
+      </foreach>
+      <if test="dateBegin != null and dateBegin != ''">
+        and convert(nvarchar, date5, 23) &gt;= #{dateBegin} and convert(nvarchar, date5, 23) &lt;= #{dateEnd}
+      </if>
+    </where>
+    group by s.sort1,cp.name, c.contract_no, l.cjj, l.khfl, k.price1
+  </select>
+
+  <select id="selectTcWc" parameterType="java.util.List" resultType="java.util.Map">
+--     select s.sort1 销售区域, t.name 经销商, k.sort1 仓库, kl.xlh 合同号, o.pname 车型, ct.name 样式, c.trans 新旧, l.ycjj 成交价, l.yf 运杂费, (convert(int,khfl) + convert(int,grfl)) 合计返利, cast (round(kc.money1, 2) as numeric(20,2)) 上装成本, cast (round(kl.price1, 2) as numeric(20,2)) 用于核对
+    select s.sort1 销售区域, t.name 经销商, k.sort1 仓库, kl.xlh 合同号, o.pname 车型, ct.name 样式, c.trans 新旧, l.ycjj 成交价, l.yf 运杂费, (convert(int,khfl) + convert(int,grfl)) 合计返利, c.sz_money 上装成本, cast (round(kl.price1, 2) as numeric(20,2)) 用于核对
+    from kuoutlist2 kl
+        left join sortck k on kl.ck = k.ord
+        left join sd_contract c on c.contract_no = kl.xlh
+        left join sd_contract_list l on l.contract_id = c.id
+        left join sd_car_type ct on ct.id = c.type_id
+        left join sortonehy s on s.ord = c.area
+        left join tel t on t.ord = l.company
+        left join ku kc on kc.id = kl.ku
+        left join sd_option o on o.id = l.gcys
+    where
+        kl.sort1 = 4 and kl.del = 1
+        and kl.xlh in
+        <foreach collection="list" item="contractNos" open="(" separator="," close=")">
+          #{contractNos}
+        </foreach>
+  </select>
+
+  <!--查询区域完成排名（销售风云榜）-->
+  <select id="selectXsfyb" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdContractCustom" >
+    select
+      row_number() over(order by sum(trans_num) desc) id,
+      y.sort1 area_name, sum(trans_num) comp 
+    from sd_contract c
+      inner join sortonehy y on c.area = y.ord
+    where year_month = #{yearMonth} and c.del = 1 and contract_no is not null
+    group by y.sort1
+    order by comp asc
+  </select>
+
+  <!--查询销售完成率-->
+  <select id="selectCompRate" resultType="java.math.BigDecimal" parameterType="com.zhl.oa.model.SdContractCustom">
+    select
+     round( (
+        (select sum(a.wc) from (
+        select y.sort1 area, sum(trans_num) wc from sd_contract c
+         inner join sortonehy y on c.area = y.ord
+         where year_month = #{yearMonth} and c.del = 1 and contract_no is not null
+         group by y.sort1
+        ) a)/
+        (select sum(task_total) from sd_sales where year_month = #{yearMonth} and del = 1)
+     )*100 ,2)
+  </select>
+
+  <select id="selectYearlyComp" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdContractCustom">
+    select right(year_month, 2) year_month, count(*) total from sd_contract
+    where year_month like #{yearMonth} +'%' and del = 1 and contract_no is not null
+    group by year_month
+    order by year_month
+  </select>
+
+  <select id="selectMonthlyTtype" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdContractCustom">
+    select o.ptype type_name, count(*) total from sd_contract c
+      inner join sd_car_type t on c.type_id = t.id
+      inner join sd_contract_list l on l.contract_id = c.id
+      inner join sd_option o on o.id = l.gcys
+    where c.year_month = #{yearMonth} and c.del = 1 and contract_no is not null
+    group by o.ptype
+  </select>
+
+<!--  <select id="selectZqpm" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdContractCustom">
+    select s.sort1 area_name, sum(trans_num) comp
+    from sd_contract c
+      inner join sortonehy y on c.area = y.ord
+      inner join sortonehy s on s.ord = y.deepth
+    where year_month = #{yearMonth} and c.del = 1 and contract_no is not null
+    group by s.sort1
+    order by comp
+  </select>-->
+  <select id="selectZqpm" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdContractCustom">
+    select s1.sort1 area_name, sum(trans_num) comp
+    from sd_contract c
+    inner join sd_zone_area a on a.area = c.area and a.start &lt;= #{yearMonth} and a.stop &gt;= #{yearMonth}
+    inner join sortonehy s1 on a.zone = s1.id
+    where year_month = #{yearMonth} and c.del = 1 and contract_no is not null
+    group by s1.sort1
+    order by comp
+  </select>
+
+  <select id="selectLastXgb" resultType="double" parameterType="com.zhl.oa.model.SdContractCustom">
+    select count(*) total from sd_contract c
+        inner join sd_car_type t on c.type_id = t.id
+        inner join sd_contract_list l on l.contract_id = c.id
+        inner join sd_option o on o.id = l.gcys
+    where c.year_month = #{yearMonth} and c.del = 1 and o.ptype = '新国标'
+    group by o.ptype
+  </select>
+
+  <select id="selectXxTcCount" resultType="double" parameterType="com.zhl.oa.model.SdContractCustom">
+    select sum(trans_num) from sd_contract where year_month = #{yearMonth} and tc_status = 0 and del = 1
+    union all
+    select sum(trans_num) from sd_contract where year_month = #{yearMonth} and tc_status = 1 and del = 1
+  </select>
+
+  <!--select s2.sort1 zzone, s1.sort1 area_name, o.ptype, o.pname type_name, l.trans from sd_contract c
+  inner join sd_contract_list l on l.contract_id = c.id
+  inner join sd_option o on o.id = l.gcys
+  inner join sortonehy s1 on s1.ord = c.area
+  inner join sortonehy s2 on s2.ord = s1.deepth
+  where contract_no like '%'+ #{days} +'%' and year_month is not null
+  order by s1.deepth, s1.sort1-->
+<!--  <select id="selectContDays" parameterType="string" resultType="com.zhl.oa.model.SdContractCustom">
+    select s2.sort1 zzone, s1.sort1 area_name, o.ptype, o.pname type_name, l.trans, c.sh, c.tc_status, c.sales_status, c.contract_no from sd_contract c
+      inner join sd_contract_list l on l.contract_id = c.id
+      inner join sd_option o on o.id = l.gcys
+      inner join sortonehy s1 on s1.ord = c.area
+      inner join sortonehy s2 on s2.ord = s1.deepth
+    where c.del = 1 and contract_no like '%'+ #{days} +'%'
+    union
+    select s2.sort1 zzone, s1.sort1 area_name, o.ptype, o.pname type_name, l.trans, c.sh, c.tc_status, c.sales_status, c.contract_no from sd_contract c
+      inner join sd_contract_list l on l.contract_id = c.id
+      inner join sd_option o on o.id = l.gcys
+      inner join sortonehy s1 on s1.ord = c.area
+      inner join sortonehy s2 on s2.ord = s1.deepth
+      /*inner join sd_tc t on t.contract_id = c.id*/
+      inner join sd_switch t on t.contract_id = c.id
+    where c.del = 1 and t.del = 1 and convert(nvarchar, t.sp_date, 23) = #{today}
+    order by zzone, area_name, ptype
+  </select>-->
+
+  <!--union
+  select s2.sort1 zzone, s1.sort1 area_name, o.ptype, o.pname type_name, l.trans, c.sh, c.tc_status, c.sales_status, c.contract_no,  l.count  batch_count
+  from sd_contract c
+  inner join sd_contract_list l on l.contract_id = c.id
+  inner join sd_option o on o.id = l.gcys
+  inner join sd_zone_area a on a.area = c.area and a.start &lt;= #{today} and a.stop >= #{today}
+  inner join sortonehy s1 on s1.ord = a.area
+  inner join sortonehy s2 on s2.ord = a.zone
+  inner join sd_switch t on t.contract_id = c.id
+  where c.del = 1 and t.del = 1 and convert(nvarchar, t.sp_date, 23) = #{today} and c.area &lt;&gt; 1280-->
+
+  <select id="selectContDays" parameterType="string" resultType="com.zhl.oa.model.SdContractCustom">
+    select s2.sort1 zzone, s1.sort1 area_name, o.ptype, o.pname type_name, l.trans, c.sh, c.tc_status, c.sales_status, c.contract_no, c.batch_count
+      from sd_contract c
+      inner join sd_contract_list l on l.contract_id = c.id
+      inner join sd_option o on o.id = l.gcys
+      inner join sd_zone_area a on a.area = c.area and a.start &lt;= #{today} and a.stop &gt;= #{today}
+      inner join sortonehy s1 on s1.ord = a.area
+      inner join sortonehy s2 on s2.ord = a.zone
+      where c.del = 1 and contract_no like '%'+ #{days} +'%' and c.area &lt;&gt; 1280
+
+      order by zzone, area_name, ptype
+  </select>
+
+  <select id="selectTaskAndComplete" resultType="integer" parameterType="string">
+    select sum(batch_count) from sd_contract where year_month = #{yearMonth} and del = 1 and contract_no is not null and sales_status = 0 and batch_flag = 1 and area &lt;&gt; 1280
+    union all
+    select sum(task_total) from sd_sales where year_month = #{yearMonth} and del = 1 and area &lt;&gt; 1280
+  </select>
+
+  <select id="selectMonthCons" parameterType="string" resultType="com.zhl.oa.model.SdContractCustom">
+    select s2.sort1 zzone, s1.sort1 area_name, o.ptype, o.pname type_name, c.trans, c.trans_num, c.sh, c.tc_status, c.sales_status, c.contract_no ,year_month from sd_contract c
+      inner join sd_contract_list l on l.contract_id = c.id
+      inner join sd_option o on o.id = l.gcys
+      inner join sd_zone_area a on a.area = c.area and a.start &lt;= #{yearMonth} and a.stop &gt;= #{yearMonth}
+      inner join sortonehy s1 on s1.ord = a.area
+      inner join sortonehy s2 on s2.ord = a.zone
+    where c.del = 1 and year_month = #{yearMonth}
+    order by ptype
+  </select>
+
+  <!--查询月度和年度销售额-->
+ <select id="selectSalesTotal" parameterType="com.zhl.oa.model.SdContractCustom" resultType="com.zhl.oa.model.SdContractCustom">
+    select sum(l.cjj) cjj, sum(cast(l.khfl as money)) khflm, sum(cast(l.grfl as money)) grflm from sd_contract c
+        inner join sd_contract_list l on c.id = l.contract_id
+      where c.year_month = #{yearMonth}
+    union all
+    select sum(l.cjj) cjj, sum(cast(l.khfl as money)) khflm, sum(cast(l.grfl as money)) grflm from sd_contract c
+      inner join sd_contract_list l on c.id = l.contract_id
+    where c.year_month like ''+#{year}+'%'
+  </select>
+
+  <select id="selectAllKucun" resultType="com.zhl.oa.model.SdContractCustom">
+    select contract_no, area, year_month, giveup, datediff(day, c.kuin_date, getdate()) kl, c.kuin_date from sd_contract c
+      left join ku k  on c.contract_no = k.xlh
+    where k.num2 = 1 and c.del = 1
+    order by kl asc
+  </select>
+
+  <select id="selectForJsTiche" parameterType="com.zhl.oa.model.SdSalesCustom" resultType="com.zhl.oa.model.SdContractCustom">
+  select c.area, c.year_month, c.contract_no, c.trans, c.trans_num, price_num, l.date1 ckDate from sd_contract c
+    inner join kuoutlist2 l on c.contract_no = l.xlh
+  where c.area = #{area} and c.year_month = #{yearMonth} and c.del = 1
+    and l.sort1 = 4 and l.num1 = 1 and l.del = 1 and date1 &lt; #{jztcDate}
+  order by l.date1
+  </select>
+
+  <select id="selectForJsQuarter" parameterType="com.zhl.oa.model.SdSalesCustom" resultType="com.zhl.oa.model.SdContractCustom">
+    select c.area, c.year_month, c.contract_no, c.trans, c.trans_num, price_num, l.date1 ckDate from sd_contract c
+      inner join kuoutlist2 l on c.contract_no = l.xlh
+    where c.area = #{area} and c.del = 1 and l.sort1 = 4 and l.num1 = 1 and l.del = 1 and c.year_month in
+    <foreach collection="yearMonths" item="yearMonths" open="(" separator="," close=")" >#{yearMonths}</foreach>
+    order by l.date1
+  </select>
+
+  <select id="selectContDayCount" resultType="int" parameterType="string">
+    select sum(t.rate) from sd_contract c
+     inner join sd_contract_list l on c.id = l.contract_id
+     inner join sd_car_type t on t.id = c.type_id
+    where ccrq = #{ccrq} and c.del = 1
+  </select>
+
+  <select id="selectContRate" resultType="int" parameterType="int">
+    select rate from sd_contract c
+      inner join sd_car_type t on c.type_id = t.id
+    where c.id = #{contractId}
+  </select>
+
+  <select id="selectKuinByDate" parameterType="map" resultType="com.zhl.oa.model.SdContractCustom">
+    select * from sd_contract where convert(nvarchar, kuin_date, 23) between #{kuinBeginDate} and #{kuinEndDate} and del = 1 and contract_no is not null
+  </select>
+
+  <select id="selectChildrenByBatchId" resultMap="BaseResultMap" parameterType="int">
+    select * from sd_contract where batch_id = #{batchId} and del = 1 and batch_flag = 2
+  </select>
+
+  <select id="selectContractNoByBatchId" resultType="string" parameterType="int">
+    select right(contract_no, 7)+'-'+ prod_no  from sd_contract where batch_id = #{batchId} and del = 1
+  </select>
+
+  <select id="selectBatchContract" parameterType="int" resultType="com.zhl.oa.model.SdContractCustom">
+     select contract_no from sd_contract where batch_id = #{batchId} and del = 1
+  </select>
+
+  <select id="selectContractBgList" resultType="map">
+    select l.id lid, c.contract_no, c.trans, s.sort1, l.update_date, b.* from sd_contract_list l
+    inner join sd_contract c on c.id = l.contract_id
+    inner join sortonehy s on s.id = c.area
+    left join sd_contract_bg b on c.id = b.contract_id
+    where l.version > 1 and l.update_date  between '2026-05-12' and  '2026-08-12' and b.sqdate  between '2026-05-12' and  '2026-08-12' and b.tgdate &lt;=  '2026-08-12'
+    and c.del = 1 and c.area &lt;> 1280
+    order by c.contract_no
+  </select>
+  <select id="selectSpList" resultType="map" parameterType="map">
+    select * from sd_sp_detail where ord = #{ord} and LEFT(CONVERT(NVARCHAR, date, 120), 19) between #{begin} and  #{end} order by date
+  </select>
+
+  <select id="selectContractJsKp" parameterType="com.zhl.oa.model.SdContractCustom" resultType="map">
+    select c.id cid, c.wj, c.wj_date,c.js, c.js_type jsType, a.id iaId, t.name company, c.contract_no contractNo, c.trans, c.sales_status salesStatus, ct.name carType, l.cjj, l.khfl, l.grfl, l.dj, j.ysje,
+    j.ssje, a.title, a.tax_amount taxAmount, a.nature, a.type1, a.invoice_date invoiceDate, j.js_date jsDate, j.dsje
+    from sd_contract c
+    left join invoice_apply a on c.id = a.contract_id and a.status = 1
+    left join sd_contract_list l on l.contract_id = c.id
+    left join tel t on t.ord = l.company
+    left join sd_jsdetail j on j.contract_id = c.id
+    left join sd_car_type ct on ct.id = c.type_id
+    <where>
+      c.del = 1 and c.status >= 3 and c.contract_no is not null and ((c.area &lt;&gt; 1280 or t.ord = 35025) or (c.area = 1280 and l.dj is not null and l.dj > 0)) and c.sales_status = 0
+      <if test="contractNo != '' and contractNo != null">and c.contract_no like '%'+ #{contractNo} +'%'</if>
+      <if test="companyName != '' and companyName != null">and t.name like '%'+ #{companyName} +'%'</if>
+      <if test="title != '' and title != null">and a.title like '%'+ #{title} +'%'</if>
+      <if test="wj != 0 and wj != null">and c.wj = #{wj}</if>
+      <if test="wjBegin != '' and wjBegin != null">and convert(nvarchar, c.wj_date, 23) &gt;= #{wjBegin}</if>
+      <if test="wjEnd != '' and wjEnd != null">and convert(nvarchar, c.wj_date, 23) &lt;= #{wjEnd}</if>
+
+      <if test="jsBegin != '' and jsBegin != null">and convert(nvarchar, j.js_date, 23) &gt;= #{jsBegin}</if>
+      <if test="jsEnd != '' and jsEnd != null">and convert(nvarchar, j.js_date, 23) &lt;= #{jsEnd}</if>
+
+      <if test="kpBegin != '' and kpBegin != null">and convert(nvarchar, a.invoice_date, 23) &gt;= #{kpBegin}</if>
+      <if test="kpEnd != '' and kpEnd != null">and convert(nvarchar, a.invoice_date, 23) &lt;= #{kpEnd}</if>
+      <if test="zzr != '' and zzr != null">
+        and c.id in (
+          select distinct l.contract_id from sd_jsdetail j
+          inner join sd_yssy_list l on j.contract_id = l.contract_id and l.del = 1 and l.money > 0
+          inner join sd_ys y on y.id = l.ys_id
+          where j.del = 1 and y.del = 1 and zzr like '%'+ #{zzr} +'%'
+        )
+      </if>
+    </where>
+    order by contract_no
+  </select>
+
+  <select id="selectByIdForUpdate" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_contract WITH (UPDLOCK, HOLDLOCK) where id  = #{id} and del = 1
+  </select>
+  
+  <!--<select id="selectGhMoney" parameterType="int" resultType="map">
+    select sum(yl.money) money, y.zzr
+    from sd_contract c
+    inner join sd_yssy sy on sy.contract_id = c.id
+    inner join sd_yssy_list yl on yl.yssy_id = sy.id
+    inner join sd_ys y on y.id = yl.ys_id
+    left join sd_bank b on b.account = y.account
+    where c.id = #{contractId} and c.del = 1 and b.type1 = 1 and yl.del = 1 and sy.del = 1
+    group by y.zzr
+  </select>-->
+
+  <select id="selectGhMoney" parameterType="int" resultType="java.math.BigDecimal">
+    select sum(yl.money) money
+    from sd_contract c
+    inner join sd_yssy sy on sy.contract_id = c.id
+    inner join sd_yssy_list yl on yl.yssy_id = sy.id
+    inner join sd_ys y on y.id = yl.ys_id
+    left join sd_bank b on b.account = y.account
+    where c.id = #{contractId} and c.del = 1 and b.type1 = 1 and yl.del = 1 and sy.del = 1
+  </select>
+</mapper>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdZppgdMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdZppgdCustom" extends="com.zhl.oa.mapper.SdZppgdMapper.BaseResultMap">
+    <result column="create_user" property="createUser" jdbcType="NVARCHAR" />
+    <result column="bhaz" property="bhaz" jdbcType="NVARCHAR" />
+    <result column="yy_date" property="yyDate" jdbcType="TIMESTAMP" />
+  </resultMap>
+
+  <select id="selectMaxDpNo" parameterType="string" resultType="string">
+    select max(dp_no) from sd_zppgd where dp_no like #{dbNoHeader} +'%'
+  </select>
+
+  <select id="selectCountByConId" parameterType="int" resultType="int">
+    select count(*) from sd_zppgd where contract_id = #{contractId} and del = 1
+  </select>
+
+  <select id="selectByYyId" parameterType="int" resultMap="BaseResultMap">
+    select g.name create_user, t.yy_date, * from sd_zppgd z
+      left join gate g on g.ord = z.create_uid
+      left join sd_tcyy t on t.contract_id = z.contract_id and t.del = 1
+    where yy_id = #{yyId} and z.del = 1
+  </select>
+</mapper>

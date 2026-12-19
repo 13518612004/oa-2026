@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdJsdetailMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdJsdetailCustom"
+             extends="com.zhl.oa.mapper.SdJsdetailMapper.BaseResultMap">
+    <result column="contract_no" property="contractNo" jdbcType="VARCHAR"/>
+    <result column="title" property="title" jdbcType="VARCHAR"/>
+    <result column="status" property="status" jdbcType="INTEGER"/>
+    <result column="wj" property="wj" jdbcType="INTEGER"/>
+    <result column="js_type" property="jsType" jdbcType="INTEGER"/>
+    <result column="tax_amount" property="taxAmount" jdbcType="DECIMAL"/>
+
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, contract_id, yssy_id, cjje, dj, khfl, grfl, ysje, ssje, kpje, js_bz, js_uid, 
+        js_date
+    </sql>
+
+  <select id="selectByContractId" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdJsdetailCustom">
+        select * from sd_jsdetail where contract_id = #{contractId} and del = 1
+    </select>
+
+  <select id="selectJsDetail" parameterType="string" resultMap="BaseResultMap">
+    select c.contract_no, i.title, i.tax_amount, i.status, d.*, wj,js_type from sd_contract c
+      inner join sd_jsdetail d on c.id = d.contract_id
+      left join invoice_apply i on i.contract_id = c.id and i.status = 1
+    where c.contract_no = #{contractNo} and c.del = 1
+  </select>
+
+  <select id="selectJsMoneyDetail" parameterType="int" resultType="map">
+    select t.name, b.name bankName, y.zzr,  y.type , y.indate, l.money, l.id listId, l.use_type useType
+    from sd_yssy ys
+    inner JOIN sd_yssy_list l ON ys.id = l.yssy_id and l.del = 1
+	  inner JOIN sd_ys y ON y.id = l.ys_id
+    left join tel t on t.ord = y.company
+    left join sd_bank b on b.account = y.account
+    where ys.contract_id = #{contractId} and ys.del = 1
+    order by y.type, y.indate
+  </select>
+  
+  <select id="selectKpSsMoney" parameterType="int" resultType="map">
+    select j.ssje, j.dsje, a.title, a.tax_amount taxAmount, j.dfr from sd_jsdetail j
+    left join invoice_apply a on a.contract_id = j.contract_id and a.status = 1 and a.del = 1
+    where j.contract_id = #{contractId} and j.del = 1
+  </select>
+  
+  <!--<select id="selectByContractId" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_jsdetail WITH (UPDLOCK, HOLDLOCK) where contract_id = #{contractId} and del = 1
+  </select>-->
+
+  <select id="selectByContractId4Update" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_jsdetail WITH (UPDLOCK, HOLDLOCK) where contract_id = #{contractId} and del = 1
+  </select>
+
+  <select id="selectById4Update" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_jsdetail WITH (UPDLOCK, HOLDLOCK) where id = #{Id} and del = 1
+  </select>
+</mapper>

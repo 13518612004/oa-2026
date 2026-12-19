@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdCarTypeMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdCarType" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="name" property="name" jdbcType="NVARCHAR" />
+        <result column="type_no" property="typeNo" jdbcType="NVARCHAR" />
+        <result column="sort" property="sort" jdbcType="INTEGER" />
+        <result column="rate" property="rate" jdbcType="DOUBLE" />
+        <result column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="type_id" property="typeId" jdbcType="INTEGER" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, name, type_no, sort, rate, ord, type_id, del, create_uid, create_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_car_type
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_car_type
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdCarType" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_car_type ( name, type_no,             sort, rate, ord, type_id, 
+            del, create_uid, create_date
+            )
+        values ( #{name,jdbcType=NVARCHAR}, #{typeNo,jdbcType=NVARCHAR},             #{sort,jdbcType=INTEGER}, #{rate,jdbcType=DOUBLE}, #{ord,jdbcType=INTEGER}, #{typeId,jdbcType=INTEGER}, 
+            #{del,jdbcType=INTEGER}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdCarType" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_car_type
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="name != null" >
+                name,
+            </if>
+            <if test="typeNo != null" >
+                type_no,
+            </if>
+            <if test="sort != null" >
+                sort,
+            </if>
+            <if test="rate != null" >
+                rate,
+            </if>
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="typeId != null" >
+                type_id,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="name != null" >
+                #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="typeNo != null" >
+                #{typeNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="sort != null" >
+                #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="rate != null" >
+                #{rate,jdbcType=DOUBLE},
+            </if>
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="typeId != null" >
+                #{typeId,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdCarType" >
+        update sd_car_type
+        <set >
+            <if test="name != null" >
+                name = #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="typeNo != null" >
+                type_no = #{typeNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="sort != null" >
+                sort = #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="rate != null" >
+                rate = #{rate,jdbcType=DOUBLE},
+            </if>
+            <if test="ord != null" >
+                ord = #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="typeId != null" >
+                type_id = #{typeId,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdCarType" >
+        update sd_car_type
+        set name = #{name,jdbcType=NVARCHAR},
+            type_no = #{typeNo,jdbcType=NVARCHAR},
+            sort = #{sort,jdbcType=INTEGER},
+            rate = #{rate,jdbcType=DOUBLE},
+            ord = #{ord,jdbcType=INTEGER},
+            type_id = #{typeId,jdbcType=INTEGER},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

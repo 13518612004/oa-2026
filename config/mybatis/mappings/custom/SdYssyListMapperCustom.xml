@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdYssyListMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdYssyList" extends="com.zhl.oa.mapper.SdYssyListMapper.BaseResultMap">
+  </resultMap>
+
+  <select id="selectByYssyId" resultMap="BaseResultMap" parameterType="int">
+    select * from sd_yssy_list where yssy_id = #{yssyId} and del = 1
+  </select>
+
+  <select id="selectByIdForUpdate" parameterType="int" resultMap="BaseResultMap">
+    SELECT *
+      FROM sd_yssy_list WITH (UPDLOCK, HOLDLOCK)
+    WHERE id  = #{id} AND del = 1
+  </select>
+</mapper>

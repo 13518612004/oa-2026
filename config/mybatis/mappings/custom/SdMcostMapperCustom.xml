@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdMcostMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdMcostCustom">
+    <id column="ord" property="ord" jdbcType="INTEGER"/>
+    <result column="year_month" property="yearMonth" jdbcType="NVARCHAR"/>
+    <result column="pid" property="pid" jdbcType="INTEGER"/>
+    <result column="num" property="num" jdbcType="DECIMAL"/>
+    <result column="price" property="price" jdbcType="DECIMAL"/>
+    <result column="mcost" property="mcost" jdbcType="DECIMAL"/>
+    <result column="del" property="del" jdbcType="INTEGER"/>
+    <result column="create_uid" property="createUid" jdbcType="INTEGER"/>
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP"/>
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER"/>
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        ord, year_month, pid, num, price, mcost, del, create_uid, create_date, update_uid,
+        update_date
+    </sql>
+
+  <select id="selectCountByYM" resultType="int" parameterType="string">
+      select count(*) from sd_mcost where year_month = #{yearMonth} and del = 1
+  </select>
+  <select id="selectEmptyYb" parameterType="string" resultType="com.zhl.oa.model.SdMcostCustom">
+    select * from sd_mcost where year_month = #{yearMonth} and mcost is null and del = 1
+  </select>
+
+  <select id="selectProcessLL" parameterType="com.zhl.oa.model.SdMcostCustom" resultType="decimal">
+    select cast (round(sum(l.money1), 2) as numeric(20,2)) sum_money from kuout k
+      inner join kuoutlist2 l on k.ord = l.kuout and l.del = 1 and k.del = 1
+      where
+       convert(nvarchar, l.date1, 23) between #{beginDate} and #{endDate}
+       and k.zdy5 in (
+          select  gate from sd_team where process_id = #{pid} and del = 1
+       )
+  </select>
+
+  <select id="selectProcessMcost" parameterType="com.zhl.oa.model.SdMcostCustom" resultType="com.zhl.oa.model.SdMcostCustom">
+    select * from sd_mcost where left(year_month, 4) = #{year} and del = 1 and pid = #{pid} order by year_month
+  </select>
+
+  <select id="selectMcostByYear" parameterType="string" resultType="com.zhl.oa.model.SdMcostCustom">
+    select p.name pname, year_month, m.pid, num, mcost from sd_mcost m
+      inner join sd_process p on m.pid = p.id and p.del = 1
+    where left(year_month, 4) = #{year} and m.del = 1 order by m.pid, year_month
+  </select>
+
+  <select id="selectCountByYear" parameterType="string" resultType="int">
+    select count(*) from sd_mcost where left(year_month, 4) = #{year} and del = 1
+  </select>
+</mapper>

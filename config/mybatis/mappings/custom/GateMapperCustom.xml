@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.GateMapperCustom">
+  <select id="selectByUserName" resultType="com.zhl.oa.model.Gate"
+          parameterType="string">
+		select * from gate where username = #{username}
+	</select>
+
+  <select id="selectByIds" resultType="com.zhl.oa.model.Gate" parameterType="string">
+	   select * from gate where ord in (${ids}) 
+	</select>
+
+  <select id="selectSortByIds" resultType="com.zhl.oa.model.Gate" parameterType="string">
+	   select ord, name from gate where ord in (${ids})
+	</select>
+
+  <select id="selectSaleUsers" resultType="com.zhl.oa.model.Gate">
+    select ord, name from gate where ord in (
+      select distinct uid from sd_ywqy where del = 1 and uid not in (63,105,419,476))
+    order by ord
+  </select>
+
+  <update id="updateLoginfo" parameterType="com.zhl.oa.model.Gate">
+    update gate set loginfo = #{loginfo} where ord = #{ord}
+  </update>
+</mapper>

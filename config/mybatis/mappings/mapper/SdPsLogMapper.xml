@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdPsLogMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdPsLog" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="ps_id" property="psId" jdbcType="INTEGER" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="spjg" property="spjg" jdbcType="INTEGER" />
+        <result column="spyj" property="spyj" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="sp_uid" property="spUid" jdbcType="INTEGER" />
+        <result column="sp_date" property="spDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, ps_id, version, spjg, spyj, del, sp_uid, sp_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select
+        <include refid="Base_Column_List" />
+        from sd_ps_log
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_ps_log
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdPsLog" >
+        insert into sd_ps_log (ps_id, version,
+            spjg, spyj, del,
+            sp_uid, sp_date)
+        values (#{psId,jdbcType=INTEGER}, #{version,jdbcType=INTEGER},
+            #{spjg,jdbcType=INTEGER}, #{spyj,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER},
+            #{spUid,jdbcType=INTEGER}, #{spDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdPsLog" >
+        insert into sd_ps_log
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="psId != null" >
+                ps_id,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="spjg != null" >
+                spjg,
+            </if>
+            <if test="spyj != null" >
+                spyj,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="spUid != null" >
+                sp_uid,
+            </if>
+            <if test="spDate != null" >
+                sp_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="psId != null" >
+                #{psId,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="spjg != null" >
+                #{spjg,jdbcType=INTEGER},
+            </if>
+            <if test="spyj != null" >
+                #{spyj,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="spUid != null" >
+                #{spUid,jdbcType=INTEGER},
+            </if>
+            <if test="spDate != null" >
+                #{spDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdPsLog" >
+        update sd_ps_log
+        <set >
+            <if test="psId != null" >
+                ps_id = #{psId,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="spjg != null" >
+                spjg = #{spjg,jdbcType=INTEGER},
+            </if>
+            <if test="spyj != null" >
+                spyj = #{spyj,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="spUid != null" >
+                sp_uid = #{spUid,jdbcType=INTEGER},
+            </if>
+            <if test="spDate != null" >
+                sp_date = #{spDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdPsLog" >
+        update sd_ps_log
+        set ps_id = #{psId,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            spjg = #{spjg,jdbcType=INTEGER},
+            spyj = #{spyj,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            sp_uid = #{spUid,jdbcType=INTEGER},
+            sp_date = #{spDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,760 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdRolesMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdRoles" >
+        <id column="uid" property="uid" jdbcType="INTEGER" />
+        <result column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="uname" property="uname" jdbcType="NVARCHAR" />
+        <result column="ys_c" property="ysC" jdbcType="NVARCHAR" />
+        <result column="ys_u" property="ysU" jdbcType="NVARCHAR" />
+        <result column="ys_r" property="ysR" jdbcType="NVARCHAR" />
+        <result column="ys_s" property="ysS" jdbcType="NVARCHAR" />
+        <result column="ys_tk" property="ysTk" jdbcType="NVARCHAR" />
+        <result column="tc_c" property="tcC" jdbcType="NVARCHAR" />
+        <result column="tc_u" property="tcU" jdbcType="NVARCHAR" />
+        <result column="tc_r" property="tcR" jdbcType="NVARCHAR" />
+        <result column="tc_s" property="tcS" jdbcType="NVARCHAR" />
+        <result column="ba_c" property="baC" jdbcType="NVARCHAR" />
+        <result column="ba_u" property="baU" jdbcType="NVARCHAR" />
+        <result column="ba_r" property="baR" jdbcType="NVARCHAR" />
+        <result column="ba_s" property="baS" jdbcType="NVARCHAR" />
+        <result column="gg_s" property="ggS" jdbcType="NVARCHAR" />
+        <result column="xl_c" property="xlC" jdbcType="NVARCHAR" />
+        <result column="xl_u" property="xlU" jdbcType="NVARCHAR" />
+        <result column="xl_r" property="xlR" jdbcType="NVARCHAR" />
+        <result column="xl_dj" property="xlDj" jdbcType="NVARCHAR" />
+        <result column="xl_s" property="xlS" jdbcType="NVARCHAR" />
+        <result column="xl_m" property="xlM" jdbcType="NVARCHAR" />
+        <result column="xl_js" property="xlJs" jdbcType="NVARCHAR" />
+        <result column="cj_th" property="cjTh" jdbcType="NVARCHAR" />
+        <result column="ck_c" property="ckC" jdbcType="NVARCHAR" />
+        <result column="ck_u" property="ckU" jdbcType="NVARCHAR" />
+        <result column="ck_r" property="ckR" jdbcType="NVARCHAR" />
+        <result column="ck_s" property="ckS" jdbcType="NVARCHAR" />
+        <result column="tx_r" property="txR" jdbcType="NVARCHAR" />
+        <result column="tx_s" property="txS" jdbcType="NVARCHAR" />
+        <result column="cmz" property="cmz" jdbcType="NVARCHAR" />
+        <result column="xsrb" property="xsrb" jdbcType="NVARCHAR" />
+        <result column="xsyb" property="xsyb" jdbcType="NVARCHAR" />
+        <result column="dzwlkl" property="dzwlkl" jdbcType="NVARCHAR" />
+        <result column="dzwlcb" property="dzwlcb" jdbcType="NVARCHAR" />
+        <result column="kccb" property="kccb" jdbcType="NVARCHAR" />
+        <result column="ckcb" property="ckcb" jdbcType="NVARCHAR" />
+        <result column="yytc_r" property="yytcR" jdbcType="NVARCHAR" />
+        <result column="yytc_c" property="yytcC" jdbcType="NVARCHAR" />
+        <result column="zp_c" property="zpC" jdbcType="NVARCHAR" />
+        <result column="zp_u" property="zpU" jdbcType="NVARCHAR" />
+        <result column="zp_r" property="zpR" jdbcType="NVARCHAR" />
+        <result column="zp_s" property="zpS" jdbcType="NVARCHAR" />
+        <result column="wxpg_c" property="wxpgC" jdbcType="NVARCHAR" />
+        <result column="wxpg_r" property="wxpgR" jdbcType="NVARCHAR" />
+        <result column="quality_c" property="qualityC" jdbcType="NVARCHAR" />
+        <result column="quality_r" property="qualityR" jdbcType="NVARCHAR" />
+        <result column="dispatch_sp" property="dispatchSp" jdbcType="NVARCHAR" />
+        <result column="invoice_c" property="invoiceC" jdbcType="NVARCHAR" />
+        <result column="invoice_u" property="invoiceU" jdbcType="NVARCHAR" />
+        <result column="invoice_r" property="invoiceR" jdbcType="NVARCHAR" />
+        <result column="invoice_s" property="invoiceS" jdbcType="NVARCHAR" />
+        <result column="invoice_zf" property="invoiceZf" jdbcType="NVARCHAR" />
+        <result column="kfxzwk" property="kfxzwk" jdbcType="NVARCHAR" />
+        <result column="jsqzwj" property="jsqzwj" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        uid, ord, uname, ys_c, ys_u, ys_r, ys_s, ys_tk, tc_c, tc_u, tc_r, tc_s, ba_c, ba_u, 
+        ba_r, ba_s, gg_s, xl_c, xl_u, xl_r, xl_dj, xl_s, xl_m, xl_js, cj_th, ck_c, ck_u, 
+        ck_r, ck_s, tx_r, tx_s, cmz, xsrb, xsyb, dzwlkl, dzwlcb, kccb, ckcb, yytc_r, yytc_c, 
+        zp_c, zp_u, zp_r, zp_s, wxpg_c, wxpg_r, quality_c, quality_r, dispatch_sp, invoice_c, 
+        invoice_u, invoice_r, invoice_s, invoice_zf, kfxzwk, jsqzwj, del, create_uid, create_date, 
+        update_uid, update_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_roles
+        where uid = #{uid,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_roles
+        where uid = #{uid,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdRoles" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_roles (uid, ord, uname, 
+            ys_c, ys_u, ys_r, 
+            ys_s, ys_tk, tc_c, 
+            tc_u, tc_r, tc_s, 
+            ba_c, ba_u, ba_r, 
+            ba_s, gg_s, xl_c, 
+            xl_u, xl_r, xl_dj, 
+            xl_s, xl_m, xl_js, 
+            cj_th, ck_c, ck_u, 
+            ck_r, ck_s, tx_r, 
+            tx_s, cmz, xsrb, 
+            xsyb, dzwlkl, dzwlcb, 
+            kccb, ckcb, yytc_r, 
+            yytc_c, zp_c, zp_u, 
+            zp_r, zp_s, wxpg_c, 
+            wxpg_r, quality_c, quality_r, 
+            dispatch_sp, invoice_c, invoice_u, 
+            invoice_r, invoice_s, invoice_zf, 
+            kfxzwk, jsqzwj, del, 
+            create_uid, create_date, update_uid, 
+            update_date)
+        values (#{uid,jdbcType=INTEGER}, #{ord,jdbcType=INTEGER}, #{uname,jdbcType=NVARCHAR}, 
+            #{ysC,jdbcType=NVARCHAR}, #{ysU,jdbcType=NVARCHAR}, #{ysR,jdbcType=NVARCHAR}, 
+            #{ysS,jdbcType=NVARCHAR}, #{ysTk,jdbcType=NVARCHAR}, #{tcC,jdbcType=NVARCHAR}, 
+            #{tcU,jdbcType=NVARCHAR}, #{tcR,jdbcType=NVARCHAR}, #{tcS,jdbcType=NVARCHAR}, 
+            #{baC,jdbcType=NVARCHAR}, #{baU,jdbcType=NVARCHAR}, #{baR,jdbcType=NVARCHAR}, 
+            #{baS,jdbcType=NVARCHAR}, #{ggS,jdbcType=NVARCHAR}, #{xlC,jdbcType=NVARCHAR}, 
+            #{xlU,jdbcType=NVARCHAR}, #{xlR,jdbcType=NVARCHAR}, #{xlDj,jdbcType=NVARCHAR}, 
+            #{xlS,jdbcType=NVARCHAR}, #{xlM,jdbcType=NVARCHAR}, #{xlJs,jdbcType=NVARCHAR}, 
+            #{cjTh,jdbcType=NVARCHAR}, #{ckC,jdbcType=NVARCHAR}, #{ckU,jdbcType=NVARCHAR}, 
+            #{ckR,jdbcType=NVARCHAR}, #{ckS,jdbcType=NVARCHAR}, #{txR,jdbcType=NVARCHAR}, 
+            #{txS,jdbcType=NVARCHAR}, #{cmz,jdbcType=NVARCHAR}, #{xsrb,jdbcType=NVARCHAR}, 
+            #{xsyb,jdbcType=NVARCHAR}, #{dzwlkl,jdbcType=NVARCHAR}, #{dzwlcb,jdbcType=NVARCHAR}, 
+            #{kccb,jdbcType=NVARCHAR}, #{ckcb,jdbcType=NVARCHAR}, #{yytcR,jdbcType=NVARCHAR}, 
+            #{yytcC,jdbcType=NVARCHAR}, #{zpC,jdbcType=NVARCHAR}, #{zpU,jdbcType=NVARCHAR}, 
+            #{zpR,jdbcType=NVARCHAR}, #{zpS,jdbcType=NVARCHAR}, #{wxpgC,jdbcType=NVARCHAR}, 
+            #{wxpgR,jdbcType=NVARCHAR}, #{qualityC,jdbcType=NVARCHAR}, #{qualityR,jdbcType=NVARCHAR}, 
+            #{dispatchSp,jdbcType=NVARCHAR}, #{invoiceC,jdbcType=NVARCHAR}, #{invoiceU,jdbcType=NVARCHAR}, 
+            #{invoiceR,jdbcType=NVARCHAR}, #{invoiceS,jdbcType=NVARCHAR}, #{invoiceZf,jdbcType=NVARCHAR}, 
+            #{kfxzwk,jdbcType=NVARCHAR}, #{jsqzwj,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER}, 
+            #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, #{updateUid,jdbcType=INTEGER}, 
+            #{updateDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdRoles" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_roles
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="uid != null" >
+                uid,
+            </if>
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="uname != null" >
+                uname,
+            </if>
+            <if test="ysC != null" >
+                ys_c,
+            </if>
+            <if test="ysU != null" >
+                ys_u,
+            </if>
+            <if test="ysR != null" >
+                ys_r,
+            </if>
+            <if test="ysS != null" >
+                ys_s,
+            </if>
+            <if test="ysTk != null" >
+                ys_tk,
+            </if>
+            <if test="tcC != null" >
+                tc_c,
+            </if>
+            <if test="tcU != null" >
+                tc_u,
+            </if>
+            <if test="tcR != null" >
+                tc_r,
+            </if>
+            <if test="tcS != null" >
+                tc_s,
+            </if>
+            <if test="baC != null" >
+                ba_c,
+            </if>
+            <if test="baU != null" >
+                ba_u,
+            </if>
+            <if test="baR != null" >
+                ba_r,
+            </if>
+            <if test="baS != null" >
+                ba_s,
+            </if>
+            <if test="ggS != null" >
+                gg_s,
+            </if>
+            <if test="xlC != null" >
+                xl_c,
+            </if>
+            <if test="xlU != null" >
+                xl_u,
+            </if>
+            <if test="xlR != null" >
+                xl_r,
+            </if>
+            <if test="xlDj != null" >
+                xl_dj,
+            </if>
+            <if test="xlS != null" >
+                xl_s,
+            </if>
+            <if test="xlM != null" >
+                xl_m,
+            </if>
+            <if test="xlJs != null" >
+                xl_js,
+            </if>
+            <if test="cjTh != null" >
+                cj_th,
+            </if>
+            <if test="ckC != null" >
+                ck_c,
+            </if>
+            <if test="ckU != null" >
+                ck_u,
+            </if>
+            <if test="ckR != null" >
+                ck_r,
+            </if>
+            <if test="ckS != null" >
+                ck_s,
+            </if>
+            <if test="txR != null" >
+                tx_r,
+            </if>
+            <if test="txS != null" >
+                tx_s,
+            </if>
+            <if test="cmz != null" >
+                cmz,
+            </if>
+            <if test="xsrb != null" >
+                xsrb,
+            </if>
+            <if test="xsyb != null" >
+                xsyb,
+            </if>
+            <if test="dzwlkl != null" >
+                dzwlkl,
+            </if>
+            <if test="dzwlcb != null" >
+                dzwlcb,
+            </if>
+            <if test="kccb != null" >
+                kccb,
+            </if>
+            <if test="ckcb != null" >
+                ckcb,
+            </if>
+            <if test="yytcR != null" >
+                yytc_r,
+            </if>
+            <if test="yytcC != null" >
+                yytc_c,
+            </if>
+            <if test="zpC != null" >
+                zp_c,
+            </if>
+            <if test="zpU != null" >
+                zp_u,
+            </if>
+            <if test="zpR != null" >
+                zp_r,
+            </if>
+            <if test="zpS != null" >
+                zp_s,
+            </if>
+            <if test="wxpgC != null" >
+                wxpg_c,
+            </if>
+            <if test="wxpgR != null" >
+                wxpg_r,
+            </if>
+            <if test="qualityC != null" >
+                quality_c,
+            </if>
+            <if test="qualityR != null" >
+                quality_r,
+            </if>
+            <if test="dispatchSp != null" >
+                dispatch_sp,
+            </if>
+            <if test="invoiceC != null" >
+                invoice_c,
+            </if>
+            <if test="invoiceU != null" >
+                invoice_u,
+            </if>
+            <if test="invoiceR != null" >
+                invoice_r,
+            </if>
+            <if test="invoiceS != null" >
+                invoice_s,
+            </if>
+            <if test="invoiceZf != null" >
+                invoice_zf,
+            </if>
+            <if test="kfxzwk != null" >
+                kfxzwk,
+            </if>
+            <if test="jsqzwj != null" >
+                jsqzwj,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="uid != null" >
+                #{uid,jdbcType=INTEGER},
+            </if>
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="uname != null" >
+                #{uname,jdbcType=NVARCHAR},
+            </if>
+            <if test="ysC != null" >
+                #{ysC,jdbcType=NVARCHAR},
+            </if>
+            <if test="ysU != null" >
+                #{ysU,jdbcType=NVARCHAR},
+            </if>
+            <if test="ysR != null" >
+                #{ysR,jdbcType=NVARCHAR},
+            </if>
+            <if test="ysS != null" >
+                #{ysS,jdbcType=NVARCHAR},
+            </if>
+            <if test="ysTk != null" >
+                #{ysTk,jdbcType=NVARCHAR},
+            </if>
+            <if test="tcC != null" >
+                #{tcC,jdbcType=NVARCHAR},
+            </if>
+            <if test="tcU != null" >
+                #{tcU,jdbcType=NVARCHAR},
+            </if>
+            <if test="tcR != null" >
+                #{tcR,jdbcType=NVARCHAR},
+            </if>
+            <if test="tcS != null" >
+                #{tcS,jdbcType=NVARCHAR},
+            </if>
+            <if test="baC != null" >
+                #{baC,jdbcType=NVARCHAR},
+            </if>
+            <if test="baU != null" >
+                #{baU,jdbcType=NVARCHAR},
+            </if>
+            <if test="baR != null" >
+                #{baR,jdbcType=NVARCHAR},
+            </if>
+            <if test="baS != null" >
+                #{baS,jdbcType=NVARCHAR},
+            </if>
+            <if test="ggS != null" >
+                #{ggS,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlC != null" >
+                #{xlC,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlU != null" >
+                #{xlU,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlR != null" >
+                #{xlR,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlDj != null" >
+                #{xlDj,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlS != null" >
+                #{xlS,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlM != null" >
+                #{xlM,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlJs != null" >
+                #{xlJs,jdbcType=NVARCHAR},
+            </if>
+            <if test="cjTh != null" >
+                #{cjTh,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckC != null" >
+                #{ckC,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckU != null" >
+                #{ckU,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckR != null" >
+                #{ckR,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckS != null" >
+                #{ckS,jdbcType=NVARCHAR},
+            </if>
+            <if test="txR != null" >
+                #{txR,jdbcType=NVARCHAR},
+            </if>
+            <if test="txS != null" >
+                #{txS,jdbcType=NVARCHAR},
+            </if>
+            <if test="cmz != null" >
+                #{cmz,jdbcType=NVARCHAR},
+            </if>
+            <if test="xsrb != null" >
+                #{xsrb,jdbcType=NVARCHAR},
+            </if>
+            <if test="xsyb != null" >
+                #{xsyb,jdbcType=NVARCHAR},
+            </if>
+            <if test="dzwlkl != null" >
+                #{dzwlkl,jdbcType=NVARCHAR},
+            </if>
+            <if test="dzwlcb != null" >
+                #{dzwlcb,jdbcType=NVARCHAR},
+            </if>
+            <if test="kccb != null" >
+                #{kccb,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckcb != null" >
+                #{ckcb,jdbcType=NVARCHAR},
+            </if>
+            <if test="yytcR != null" >
+                #{yytcR,jdbcType=NVARCHAR},
+            </if>
+            <if test="yytcC != null" >
+                #{yytcC,jdbcType=NVARCHAR},
+            </if>
+            <if test="zpC != null" >
+                #{zpC,jdbcType=NVARCHAR},
+            </if>
+            <if test="zpU != null" >
+                #{zpU,jdbcType=NVARCHAR},
+            </if>
+            <if test="zpR != null" >
+                #{zpR,jdbcType=NVARCHAR},
+            </if>
+            <if test="zpS != null" >
+                #{zpS,jdbcType=NVARCHAR},
+            </if>
+            <if test="wxpgC != null" >
+                #{wxpgC,jdbcType=NVARCHAR},
+            </if>
+            <if test="wxpgR != null" >
+                #{wxpgR,jdbcType=NVARCHAR},
+            </if>
+            <if test="qualityC != null" >
+                #{qualityC,jdbcType=NVARCHAR},
+            </if>
+            <if test="qualityR != null" >
+                #{qualityR,jdbcType=NVARCHAR},
+            </if>
+            <if test="dispatchSp != null" >
+                #{dispatchSp,jdbcType=NVARCHAR},
+            </if>
+            <if test="invoiceC != null" >
+                #{invoiceC,jdbcType=NVARCHAR},
+            </if>
+            <if test="invoiceU != null" >
+                #{invoiceU,jdbcType=NVARCHAR},
+            </if>
+            <if test="invoiceR != null" >
+                #{invoiceR,jdbcType=NVARCHAR},
+            </if>
+            <if test="invoiceS != null" >
+                #{invoiceS,jdbcType=NVARCHAR},
+            </if>
+            <if test="invoiceZf != null" >
+                #{invoiceZf,jdbcType=NVARCHAR},
+            </if>
+            <if test="kfxzwk != null" >
+                #{kfxzwk,jdbcType=NVARCHAR},
+            </if>
+            <if test="jsqzwj != null" >
+                #{jsqzwj,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdRoles" >
+        update sd_roles
+        <set >
+            <if test="ord != null" >
+                ord = #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="uname != null" >
+                uname = #{uname,jdbcType=NVARCHAR},
+            </if>
+            <if test="ysC != null" >
+                ys_c = #{ysC,jdbcType=NVARCHAR},
+            </if>
+            <if test="ysU != null" >
+                ys_u = #{ysU,jdbcType=NVARCHAR},
+            </if>
+            <if test="ysR != null" >
+                ys_r = #{ysR,jdbcType=NVARCHAR},
+            </if>
+            <if test="ysS != null" >
+                ys_s = #{ysS,jdbcType=NVARCHAR},
+            </if>
+            <if test="ysTk != null" >
+                ys_tk = #{ysTk,jdbcType=NVARCHAR},
+            </if>
+            <if test="tcC != null" >
+                tc_c = #{tcC,jdbcType=NVARCHAR},
+            </if>
+            <if test="tcU != null" >
+                tc_u = #{tcU,jdbcType=NVARCHAR},
+            </if>
+            <if test="tcR != null" >
+                tc_r = #{tcR,jdbcType=NVARCHAR},
+            </if>
+            <if test="tcS != null" >
+                tc_s = #{tcS,jdbcType=NVARCHAR},
+            </if>
+            <if test="baC != null" >
+                ba_c = #{baC,jdbcType=NVARCHAR},
+            </if>
+            <if test="baU != null" >
+                ba_u = #{baU,jdbcType=NVARCHAR},
+            </if>
+            <if test="baR != null" >
+                ba_r = #{baR,jdbcType=NVARCHAR},
+            </if>
+            <if test="baS != null" >
+                ba_s = #{baS,jdbcType=NVARCHAR},
+            </if>
+            <if test="ggS != null" >
+                gg_s = #{ggS,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlC != null" >
+                xl_c = #{xlC,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlU != null" >
+                xl_u = #{xlU,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlR != null" >
+                xl_r = #{xlR,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlDj != null" >
+                xl_dj = #{xlDj,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlS != null" >
+                xl_s = #{xlS,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlM != null" >
+                xl_m = #{xlM,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlJs != null" >
+                xl_js = #{xlJs,jdbcType=NVARCHAR},
+            </if>
+            <if test="cjTh != null" >
+                cj_th = #{cjTh,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckC != null" >
+                ck_c = #{ckC,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckU != null" >
+                ck_u = #{ckU,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckR != null" >
+                ck_r = #{ckR,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckS != null" >
+                ck_s = #{ckS,jdbcType=NVARCHAR},
+            </if>
+            <if test="txR != null" >
+                tx_r = #{txR,jdbcType=NVARCHAR},
+            </if>
+            <if test="txS != null" >
+                tx_s = #{txS,jdbcType=NVARCHAR},
+            </if>
+            <if test="cmz != null" >
+                cmz = #{cmz,jdbcType=NVARCHAR},
+            </if>
+            <if test="xsrb != null" >
+                xsrb = #{xsrb,jdbcType=NVARCHAR},
+            </if>
+            <if test="xsyb != null" >
+                xsyb = #{xsyb,jdbcType=NVARCHAR},
+            </if>
+            <if test="dzwlkl != null" >
+                dzwlkl = #{dzwlkl,jdbcType=NVARCHAR},
+            </if>
+            <if test="dzwlcb != null" >
+                dzwlcb = #{dzwlcb,jdbcType=NVARCHAR},
+            </if>
+            <if test="kccb != null" >
+                kccb = #{kccb,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckcb != null" >
+                ckcb = #{ckcb,jdbcType=NVARCHAR},
+            </if>
+            <if test="yytcR != null" >
+                yytc_r = #{yytcR,jdbcType=NVARCHAR},
+            </if>
+            <if test="yytcC != null" >
+                yytc_c = #{yytcC,jdbcType=NVARCHAR},
+            </if>
+            <if test="zpC != null" >
+                zp_c = #{zpC,jdbcType=NVARCHAR},
+            </if>
+            <if test="zpU != null" >
+                zp_u = #{zpU,jdbcType=NVARCHAR},
+            </if>
+            <if test="zpR != null" >
+                zp_r = #{zpR,jdbcType=NVARCHAR},
+            </if>
+            <if test="zpS != null" >
+                zp_s = #{zpS,jdbcType=NVARCHAR},
+            </if>
+            <if test="wxpgC != null" >
+                wxpg_c = #{wxpgC,jdbcType=NVARCHAR},
+            </if>
+            <if test="wxpgR != null" >
+                wxpg_r = #{wxpgR,jdbcType=NVARCHAR},
+            </if>
+            <if test="qualityC != null" >
+                quality_c = #{qualityC,jdbcType=NVARCHAR},
+            </if>
+            <if test="qualityR != null" >
+                quality_r = #{qualityR,jdbcType=NVARCHAR},
+            </if>
+            <if test="dispatchSp != null" >
+                dispatch_sp = #{dispatchSp,jdbcType=NVARCHAR},
+            </if>
+            <if test="invoiceC != null" >
+                invoice_c = #{invoiceC,jdbcType=NVARCHAR},
+            </if>
+            <if test="invoiceU != null" >
+                invoice_u = #{invoiceU,jdbcType=NVARCHAR},
+            </if>
+            <if test="invoiceR != null" >
+                invoice_r = #{invoiceR,jdbcType=NVARCHAR},
+            </if>
+            <if test="invoiceS != null" >
+                invoice_s = #{invoiceS,jdbcType=NVARCHAR},
+            </if>
+            <if test="invoiceZf != null" >
+                invoice_zf = #{invoiceZf,jdbcType=NVARCHAR},
+            </if>
+            <if test="kfxzwk != null" >
+                kfxzwk = #{kfxzwk,jdbcType=NVARCHAR},
+            </if>
+            <if test="jsqzwj != null" >
+                jsqzwj = #{jsqzwj,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where uid = #{uid,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdRoles" >
+        update sd_roles
+        set ord = #{ord,jdbcType=INTEGER},
+            uname = #{uname,jdbcType=NVARCHAR},
+            ys_c = #{ysC,jdbcType=NVARCHAR},
+            ys_u = #{ysU,jdbcType=NVARCHAR},
+            ys_r = #{ysR,jdbcType=NVARCHAR},
+            ys_s = #{ysS,jdbcType=NVARCHAR},
+            ys_tk = #{ysTk,jdbcType=NVARCHAR},
+            tc_c = #{tcC,jdbcType=NVARCHAR},
+            tc_u = #{tcU,jdbcType=NVARCHAR},
+            tc_r = #{tcR,jdbcType=NVARCHAR},
+            tc_s = #{tcS,jdbcType=NVARCHAR},
+            ba_c = #{baC,jdbcType=NVARCHAR},
+            ba_u = #{baU,jdbcType=NVARCHAR},
+            ba_r = #{baR,jdbcType=NVARCHAR},
+            ba_s = #{baS,jdbcType=NVARCHAR},
+            gg_s = #{ggS,jdbcType=NVARCHAR},
+            xl_c = #{xlC,jdbcType=NVARCHAR},
+            xl_u = #{xlU,jdbcType=NVARCHAR},
+            xl_r = #{xlR,jdbcType=NVARCHAR},
+            xl_dj = #{xlDj,jdbcType=NVARCHAR},
+            xl_s = #{xlS,jdbcType=NVARCHAR},
+            xl_m = #{xlM,jdbcType=NVARCHAR},
+            xl_js = #{xlJs,jdbcType=NVARCHAR},
+            cj_th = #{cjTh,jdbcType=NVARCHAR},
+            ck_c = #{ckC,jdbcType=NVARCHAR},
+            ck_u = #{ckU,jdbcType=NVARCHAR},
+            ck_r = #{ckR,jdbcType=NVARCHAR},
+            ck_s = #{ckS,jdbcType=NVARCHAR},
+            tx_r = #{txR,jdbcType=NVARCHAR},
+            tx_s = #{txS,jdbcType=NVARCHAR},
+            cmz = #{cmz,jdbcType=NVARCHAR},
+            xsrb = #{xsrb,jdbcType=NVARCHAR},
+            xsyb = #{xsyb,jdbcType=NVARCHAR},
+            dzwlkl = #{dzwlkl,jdbcType=NVARCHAR},
+            dzwlcb = #{dzwlcb,jdbcType=NVARCHAR},
+            kccb = #{kccb,jdbcType=NVARCHAR},
+            ckcb = #{ckcb,jdbcType=NVARCHAR},
+            yytc_r = #{yytcR,jdbcType=NVARCHAR},
+            yytc_c = #{yytcC,jdbcType=NVARCHAR},
+            zp_c = #{zpC,jdbcType=NVARCHAR},
+            zp_u = #{zpU,jdbcType=NVARCHAR},
+            zp_r = #{zpR,jdbcType=NVARCHAR},
+            zp_s = #{zpS,jdbcType=NVARCHAR},
+            wxpg_c = #{wxpgC,jdbcType=NVARCHAR},
+            wxpg_r = #{wxpgR,jdbcType=NVARCHAR},
+            quality_c = #{qualityC,jdbcType=NVARCHAR},
+            quality_r = #{qualityR,jdbcType=NVARCHAR},
+            dispatch_sp = #{dispatchSp,jdbcType=NVARCHAR},
+            invoice_c = #{invoiceC,jdbcType=NVARCHAR},
+            invoice_u = #{invoiceU,jdbcType=NVARCHAR},
+            invoice_r = #{invoiceR,jdbcType=NVARCHAR},
+            invoice_s = #{invoiceS,jdbcType=NVARCHAR},
+            invoice_zf = #{invoiceZf,jdbcType=NVARCHAR},
+            kfxzwk = #{kfxzwk,jdbcType=NVARCHAR},
+            jsqzwj = #{jsqzwj,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where uid = #{uid,jdbcType=INTEGER}
+    </update>
+</mapper>

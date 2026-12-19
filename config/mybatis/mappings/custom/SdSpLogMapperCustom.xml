@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdSpLogMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSpLogCustom">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="sp_id" property="spId" jdbcType="INTEGER"/>
+    <result column="fun_id" property="funId" jdbcType="INTEGER"/>
+    <result column="sp_ord" property="spOrd" jdbcType="INTEGER"/>
+    <result column="spjg" property="spjg" jdbcType="INTEGER"/>
+    <result column="remark" property="remark" jdbcType="NVARCHAR"/>
+    <result column="sp_user" property="spUser" jdbcType="NVARCHAR"/>
+    <result column="sp_date" property="spDate" jdbcType="TIMESTAMP"/>
+
+    <!--新增字段-->
+    <result column="sp_name" property="spName" jdbcType="TIMESTAMP"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, sp_id, fun_id, sp_ord, spjg, remark, sp_user, sp_date
+    </sql>
+
+  <select id="selectSpLogByFunId" parameterType="integer" resultMap="BaseResultMap">
+    select sl.name sp_name, spjg, remark, sp_user, sp_date from sd_sp_log pl
+      inner join sd_sp_list sl on pl.sp_id = sl.sp_id and pl.sp_ord = sl.ord
+    where fun_id = #{funId}
+    order by sp_date desc
+    </select>
+
+</mapper>

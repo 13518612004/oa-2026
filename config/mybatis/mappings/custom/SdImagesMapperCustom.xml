@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdImagesMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdImagesCustom">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="file_name" property="fileName" jdbcType="NVARCHAR"/>
+    <result column="fun_id" property="funId" jdbcType="INTEGER"/>
+    <result column="model_id" property="modelId" jdbcType="INTEGER"/>
+    <result column="path" property="path" jdbcType="NVARCHAR"/>
+    <result column="del" property="del" jdbcType="INTEGER"/>
+    <result column="upload_uid" property="uploadUid" jdbcType="INTEGER"/>
+    <result column="upload_date" property="uploadDate" jdbcType="TIMESTAMP"/>
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER"/>
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, file_name, model_id, fun_id, path, del, upload_uid, upload_date, update_uid, update_date
+    </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+    select
+    <include refid="Base_Column_List"/>
+    from sd_images
+    where id = #{id,jdbcType=INTEGER} and del = 1
+  </select>
+
+  <update id="batchUpdate" parameterType="com.zhl.oa.model.SdImagesCustom">
+    update sd_images set fun_id = #{funId}, model_id = #{modelId}, update_uid = #{updateUid}, update_date = #{updateDate} where fun_id is null and id in
+    <foreach collection="images" item="id" index="index" open="(" close=")" separator=",">
+      #{id}
+    </foreach>
+  </update>
+
+  <!--根据功能id查询图片-->
+  <select id="selectIdByFunId" resultType="int" parameterType="int">
+    select id from sd_images where fun_id = #{funId} and model_id = #{modelId} and del = 1
+  </select>
+
+  <select id="selectByFunId" resultMap="BaseResultMap" parameterType="int">
+    select * from sd_images where fun_id = #{funId} and del = 1
+  </select>
+
+  <!--根据ids和修改时间查询图片信息-->
+  <select id="selectByIds" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdImagesCustom">
+    select * from (select * from sd_images where del = 1 and id in
+    <foreach collection="images" item="id" open="(" close=")" separator=",">#{id}</foreach>) as img
+    where convert(nvarchar, update_date, 20) = #{updateStr}
+  </select>
+</mapper>

@@ -1,0 +1,1195 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.GateMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.Gate" >
+        <id column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="username" property="username" jdbcType="NVARCHAR" />
+        <result column="pw" property="pw" jdbcType="NVARCHAR" />
+        <result column="name" property="name" jdbcType="NVARCHAR" />
+        <result column="title" property="title" jdbcType="NVARCHAR" />
+        <result column="cateid" property="cateid" jdbcType="INTEGER" />
+        <result column="sorce" property="sorce" jdbcType="INTEGER" />
+        <result column="sorce2" property="sorce2" jdbcType="INTEGER" />
+        <result column="see1" property="see1" jdbcType="NVARCHAR" />
+        <result column="cor" property="cor" jdbcType="NVARCHAR" />
+        <result column="del1" property="del1" jdbcType="NVARCHAR" />
+        <result column="share" property="share" jdbcType="NVARCHAR" />
+        <result column="order1" property="order1" jdbcType="NVARCHAR" />
+        <result column="agree1" property="agree1" jdbcType="NVARCHAR" />
+        <result column="top1" property="top1" jdbcType="NVARCHAR" />
+        <result column="con1" property="con1" jdbcType="NVARCHAR" />
+        <result column="hk1" property="hk1" jdbcType="NVARCHAR" />
+        <result column="pro1" property="pro1" jdbcType="NVARCHAR" />
+        <result column="sh1" property="sh1" jdbcType="NVARCHAR" />
+        <result column="cg1" property="cg1" jdbcType="NVARCHAR" />
+        <result column="rk1" property="rk1" jdbcType="NVARCHAR" />
+        <result column="ck1" property="ck1" jdbcType="NVARCHAR" />
+        <result column="fh1" property="fh1" jdbcType="NVARCHAR" />
+        <result column="dy1" property="dy1" jdbcType="NVARCHAR" />
+        <result column="dc1" property="dc1" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="numy" property="numy" jdbcType="DOUBLE" />
+        <result column="numm" property="numm" jdbcType="DOUBLE" />
+        <result column="ygid" property="ygid" jdbcType="NVARCHAR" />
+        <result column="cardid" property="cardid" jdbcType="NVARCHAR" />
+        <result column="sex" property="sex" jdbcType="NVARCHAR" />
+        <result column="jg" property="jg" jdbcType="NVARCHAR" />
+        <result column="mz" property="mz" jdbcType="NVARCHAR" />
+        <result column="date1" property="date1" jdbcType="TIMESTAMP" />
+        <result column="date2" property="date2" jdbcType="TIMESTAMP" />
+        <result column="date3" property="date3" jdbcType="TIMESTAMP" />
+        <result column="xl" property="xl" jdbcType="NVARCHAR" />
+        <result column="zy" property="zy" jdbcType="NVARCHAR" />
+        <result column="xx" property="xx" jdbcType="NVARCHAR" />
+        <result column="phone1" property="phone1" jdbcType="NVARCHAR" />
+        <result column="phone2" property="phone2" jdbcType="NVARCHAR" />
+        <result column="mobile" property="mobile" jdbcType="NVARCHAR" />
+        <result column="tc" property="tc" jdbcType="NVARCHAR" />
+        <result column="ah" property="ah" jdbcType="NVARCHAR" />
+        <result column="intro" property="intro" jdbcType="LONGNVARCHAR" />
+        <result column="alt" property="alt" jdbcType="INTEGER" />
+        <result column="datealt" property="datealt" jdbcType="TIMESTAMP" />
+        <result column="date7" property="date7" jdbcType="TIMESTAMP" />
+        <result column="fax" property="fax" jdbcType="NVARCHAR" />
+        <result column="email" property="email" jdbcType="NVARCHAR" />
+        <result column="address" property="address" jdbcType="NVARCHAR" />
+        <result column="num1" property="num1" jdbcType="INTEGER" />
+        <result column="mac" property="mac" jdbcType="NVARCHAR" />
+        <result column="jjgz" property="jjgz" jdbcType="INTEGER" />
+        <result column="time_login" property="timeLogin" jdbcType="TIMESTAMP" />
+        <result column="on_line" property="onLine" jdbcType="INTEGER" />
+        <result column="num_1" property="num1" jdbcType="INTEGER" />
+        <result column="num_2" property="num2" jdbcType="INTEGER" />
+        <result column="num_3" property="num3" jdbcType="INTEGER" />
+        <result column="num_4" property="num4" jdbcType="INTEGER" />
+        <result column="num_5" property="num5" jdbcType="INTEGER" />
+        <result column="num_6" property="num6" jdbcType="INTEGER" />
+        <result column="num_7" property="num7" jdbcType="INTEGER" />
+        <result column="addcate" property="addcate" jdbcType="INTEGER" />
+        <result column="tj1" property="tj1" jdbcType="INTEGER" />
+        <result column="tj2" property="tj2" jdbcType="INTEGER" />
+        <result column="tj3" property="tj3" jdbcType="INTEGER" />
+        <result column="tj4" property="tj4" jdbcType="INTEGER" />
+        <result column="num_ly" property="numLy" jdbcType="INTEGER" />
+        <result column="Serial" property="serial" jdbcType="NVARCHAR" />
+        <result column="qbtc" property="qbtc" jdbcType="INTEGER" />
+        <result column="Channel" property="channel" jdbcType="INTEGER" />
+        <result column="num_code" property="numCode" jdbcType="NVARCHAR" />
+        <result column="num2" property="num2" jdbcType="INTEGER" />
+        <result column="num3" property="num3" jdbcType="INTEGER" />
+        <result column="callModel" property="callmodel" jdbcType="INTEGER" />
+        <result column="callPreNum" property="callprenum" jdbcType="NVARCHAR" />
+        <result column="job" property="job" jdbcType="INTEGER" />
+        <result column="num_week" property="numWeek" jdbcType="INTEGER" />
+        <result column="num_month" property="numMonth" jdbcType="INTEGER" />
+        <result column="num_year" property="numYear" jdbcType="INTEGER" />
+        <result column="num1_xm" property="num1Xm" jdbcType="INTEGER" />
+        <result column="num2_xm" property="num2Xm" jdbcType="INTEGER" />
+        <result column="num3_xm" property="num3Xm" jdbcType="INTEGER" />
+        <result column="mobile_kq" property="mobileKq" jdbcType="INTEGER" />
+        <result column="jmgou" property="jmgou" jdbcType="INTEGER" />
+        <result column="salaryClass" property="salaryclass" jdbcType="INTEGER" />
+        <result column="num_gj_1" property="numGj1" jdbcType="DOUBLE" />
+        <result column="num_gj_2" property="numGj2" jdbcType="DOUBLE" />
+        <result column="GPS_Open" property="gpsOpen" jdbcType="INTEGER" />
+        <result column="workPosition" property="workposition" jdbcType="INTEGER" />
+        <result column="isMobileLoginOn" property="ismobileloginon" jdbcType="INTEGER" />
+        <result column="orgsid" property="orgsid" jdbcType="INTEGER" />
+        <result column="partadmin" property="partadmin" jdbcType="INTEGER" />
+        <result column="pricesorce" property="pricesorce" jdbcType="INTEGER" />
+        <!--<result column="import" property="import" jdbcType="INTEGER" />-->
+        <result column="MobVisitToken" property="mobvisittoken" jdbcType="VARCHAR" />
+        <result column="loginfo" property="loginfo" jdbcType="VARCHAR" />
+        <result column="sessionData" property="sessiondata" jdbcType="LONGNVARCHAR" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        ord, username, pw, name, title, cateid, sorce, sorce2, see1, cor, del1, share, order1, 
+        agree1, top1, con1, hk1, pro1, sh1, cg1, rk1, ck1, fh1, dy1, dc1, del, numy, numm, 
+        ygid, cardid, sex, jg, mz, date1, date2, date3, xl, zy, xx, phone1, phone2, mobile, 
+        tc, ah, intro, alt, datealt, date7, fax, email, address, num1, mac, jjgz, time_login, 
+        on_line, num_1, num_2, num_3, num_4, num_5, num_6, num_7, addcate, tj1, tj2, tj3, 
+        tj4, num_ly, Serial, qbtc, Channel, num_code, num2, num3, callModel, callPreNum, 
+        job, num_week, num_month, num_year, num1_xm, num2_xm, num3_xm, mobile_kq, jmgou, 
+        salaryClass, num_gj_1, num_gj_2, GPS_Open, workPosition, isMobileLoginOn, orgsid, 
+        partadmin, pricesorce, import, MobVisitToken, sessionData, loginfo
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from gate
+        where ord = #{ord,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from gate
+        where ord = #{ord,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Gate" >
+        insert into gate (ord, username, pw, 
+            name, title, cateid, 
+            sorce, sorce2, see1, 
+            cor, del1, share, 
+            order1, agree1, top1, 
+            con1, hk1, pro1, 
+            sh1, cg1, rk1, 
+            ck1, fh1, dy1, 
+            dc1, del, numy, numm, 
+            ygid, cardid, sex, 
+            jg, mz, date1, 
+            date2, date3, xl, 
+            zy, xx, phone1, 
+            phone2, mobile, tc, 
+            ah, intro, alt, 
+            datealt, date7, fax, 
+            email, address, num1, 
+            mac, jjgz, time_login, 
+            on_line, num_1, num_2, 
+            num_3, num_4, num_5, 
+            num_6, num_7, addcate, 
+            tj1, tj2, tj3, tj4, 
+            num_ly, Serial, qbtc, 
+            Channel, num_code, num2, 
+            num3, callModel, callPreNum, 
+            job, num_week, num_month, 
+            num_year, num1_xm, num2_xm, 
+            num3_xm, mobile_kq, jmgou, 
+            salaryClass, num_gj_1, num_gj_2, 
+            GPS_Open, workPosition, isMobileLoginOn, 
+            orgsid, partadmin, pricesorce, 
+            import, MobVisitToken, sessionData
+            )
+        values (#{ord,jdbcType=INTEGER}, #{username,jdbcType=NVARCHAR}, #{pw,jdbcType=NVARCHAR}, 
+            #{name,jdbcType=NVARCHAR}, #{title,jdbcType=NVARCHAR}, #{cateid,jdbcType=INTEGER}, 
+            #{sorce,jdbcType=INTEGER}, #{sorce2,jdbcType=INTEGER}, #{see1,jdbcType=NVARCHAR}, 
+            #{cor,jdbcType=NVARCHAR}, #{del1,jdbcType=NVARCHAR}, #{share,jdbcType=NVARCHAR}, 
+            #{order1,jdbcType=NVARCHAR}, #{agree1,jdbcType=NVARCHAR}, #{top1,jdbcType=NVARCHAR}, 
+            #{con1,jdbcType=NVARCHAR}, #{hk1,jdbcType=NVARCHAR}, #{pro1,jdbcType=NVARCHAR}, 
+            #{sh1,jdbcType=NVARCHAR}, #{cg1,jdbcType=NVARCHAR}, #{rk1,jdbcType=NVARCHAR}, 
+            #{ck1,jdbcType=NVARCHAR}, #{fh1,jdbcType=NVARCHAR}, #{dy1,jdbcType=NVARCHAR}, 
+            #{dc1,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER}, #{numy,jdbcType=DOUBLE}, #{numm,jdbcType=DOUBLE}, 
+            #{ygid,jdbcType=NVARCHAR}, #{cardid,jdbcType=NVARCHAR}, #{sex,jdbcType=NVARCHAR}, 
+            #{jg,jdbcType=NVARCHAR}, #{mz,jdbcType=NVARCHAR}, #{date1,jdbcType=TIMESTAMP}, 
+            #{date2,jdbcType=TIMESTAMP}, #{date3,jdbcType=TIMESTAMP}, #{xl,jdbcType=NVARCHAR}, 
+            #{zy,jdbcType=NVARCHAR}, #{xx,jdbcType=NVARCHAR}, #{phone1,jdbcType=NVARCHAR}, 
+            #{phone2,jdbcType=NVARCHAR}, #{mobile,jdbcType=NVARCHAR}, #{tc,jdbcType=NVARCHAR}, 
+            #{ah,jdbcType=NVARCHAR}, #{intro,jdbcType=LONGNVARCHAR}, #{alt,jdbcType=INTEGER}, 
+            #{datealt,jdbcType=TIMESTAMP}, #{date7,jdbcType=TIMESTAMP}, #{fax,jdbcType=NVARCHAR}, 
+            #{email,jdbcType=NVARCHAR}, #{address,jdbcType=NVARCHAR}, #{num1,jdbcType=INTEGER}, 
+            #{mac,jdbcType=NVARCHAR}, #{jjgz,jdbcType=INTEGER}, #{timeLogin,jdbcType=TIMESTAMP}, 
+            #{onLine,jdbcType=INTEGER}, #{num1,jdbcType=INTEGER}, #{num2,jdbcType=INTEGER}, 
+            #{num3,jdbcType=INTEGER}, #{num4,jdbcType=INTEGER}, #{num5,jdbcType=INTEGER}, 
+            #{num6,jdbcType=INTEGER}, #{num7,jdbcType=INTEGER}, #{addcate,jdbcType=INTEGER}, 
+            #{tj1,jdbcType=INTEGER}, #{tj2,jdbcType=INTEGER}, #{tj3,jdbcType=INTEGER}, #{tj4,jdbcType=INTEGER}, 
+            #{numLy,jdbcType=INTEGER}, #{serial,jdbcType=NVARCHAR}, #{qbtc,jdbcType=INTEGER}, 
+            #{channel,jdbcType=INTEGER}, #{numCode,jdbcType=NVARCHAR}, #{num2,jdbcType=INTEGER}, 
+            #{num3,jdbcType=INTEGER}, #{callmodel,jdbcType=INTEGER}, #{callprenum,jdbcType=NVARCHAR}, 
+            #{job,jdbcType=INTEGER}, #{numWeek,jdbcType=INTEGER}, #{numMonth,jdbcType=INTEGER}, 
+            #{numYear,jdbcType=INTEGER}, #{num1Xm,jdbcType=INTEGER}, #{num2Xm,jdbcType=INTEGER}, 
+            #{num3Xm,jdbcType=INTEGER}, #{mobileKq,jdbcType=INTEGER}, #{jmgou,jdbcType=INTEGER}, 
+            #{salaryclass,jdbcType=INTEGER}, #{numGj1,jdbcType=DOUBLE}, #{numGj2,jdbcType=DOUBLE}, 
+            #{gpsOpen,jdbcType=INTEGER}, #{workposition,jdbcType=INTEGER}, #{ismobileloginon,jdbcType=INTEGER}, 
+            #{orgsid,jdbcType=INTEGER}, #{partadmin,jdbcType=INTEGER}, #{pricesorce,jdbcType=INTEGER}, 
+            #{import,jdbcType=INTEGER}, #{mobvisittoken,jdbcType=VARCHAR}, #{sessiondata,jdbcType=LONGNVARCHAR}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.Gate" >
+        insert into gate
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="username != null" >
+                username,
+            </if>
+            <if test="pw != null" >
+                pw,
+            </if>
+            <if test="name != null" >
+                name,
+            </if>
+            <if test="title != null" >
+                title,
+            </if>
+            <if test="cateid != null" >
+                cateid,
+            </if>
+            <if test="sorce != null" >
+                sorce,
+            </if>
+            <if test="sorce2 != null" >
+                sorce2,
+            </if>
+            <if test="see1 != null" >
+                see1,
+            </if>
+            <if test="cor != null" >
+                cor,
+            </if>
+            <if test="del1 != null" >
+                del1,
+            </if>
+            <if test="share != null" >
+                share,
+            </if>
+            <if test="order1 != null" >
+                order1,
+            </if>
+            <if test="agree1 != null" >
+                agree1,
+            </if>
+            <if test="top1 != null" >
+                top1,
+            </if>
+            <if test="con1 != null" >
+                con1,
+            </if>
+            <if test="hk1 != null" >
+                hk1,
+            </if>
+            <if test="pro1 != null" >
+                pro1,
+            </if>
+            <if test="sh1 != null" >
+                sh1,
+            </if>
+            <if test="cg1 != null" >
+                cg1,
+            </if>
+            <if test="rk1 != null" >
+                rk1,
+            </if>
+            <if test="ck1 != null" >
+                ck1,
+            </if>
+            <if test="fh1 != null" >
+                fh1,
+            </if>
+            <if test="dy1 != null" >
+                dy1,
+            </if>
+            <if test="dc1 != null" >
+                dc1,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="numy != null" >
+                numy,
+            </if>
+            <if test="numm != null" >
+                numm,
+            </if>
+            <if test="ygid != null" >
+                ygid,
+            </if>
+            <if test="cardid != null" >
+                cardid,
+            </if>
+            <if test="sex != null" >
+                sex,
+            </if>
+            <if test="jg != null" >
+                jg,
+            </if>
+            <if test="mz != null" >
+                mz,
+            </if>
+            <if test="date1 != null" >
+                date1,
+            </if>
+            <if test="date2 != null" >
+                date2,
+            </if>
+            <if test="date3 != null" >
+                date3,
+            </if>
+            <if test="xl != null" >
+                xl,
+            </if>
+            <if test="zy != null" >
+                zy,
+            </if>
+            <if test="xx != null" >
+                xx,
+            </if>
+            <if test="phone1 != null" >
+                phone1,
+            </if>
+            <if test="phone2 != null" >
+                phone2,
+            </if>
+            <if test="mobile != null" >
+                mobile,
+            </if>
+            <if test="tc != null" >
+                tc,
+            </if>
+            <if test="ah != null" >
+                ah,
+            </if>
+            <if test="intro != null" >
+                intro,
+            </if>
+            <if test="alt != null" >
+                alt,
+            </if>
+            <if test="datealt != null" >
+                datealt,
+            </if>
+            <if test="date7 != null" >
+                date7,
+            </if>
+            <if test="fax != null" >
+                fax,
+            </if>
+            <if test="email != null" >
+                email,
+            </if>
+            <if test="address != null" >
+                address,
+            </if>
+            <if test="num1 != null" >
+                num1,
+            </if>
+            <if test="mac != null" >
+                mac,
+            </if>
+            <if test="jjgz != null" >
+                jjgz,
+            </if>
+            <if test="timeLogin != null" >
+                time_login,
+            </if>
+            <if test="onLine != null" >
+                on_line,
+            </if>
+            <if test="num1 != null" >
+                num_1,
+            </if>
+            <if test="num2 != null" >
+                num_2,
+            </if>
+            <if test="num3 != null" >
+                num_3,
+            </if>
+            <if test="num4 != null" >
+                num_4,
+            </if>
+            <if test="num5 != null" >
+                num_5,
+            </if>
+            <if test="num6 != null" >
+                num_6,
+            </if>
+            <if test="num7 != null" >
+                num_7,
+            </if>
+            <if test="addcate != null" >
+                addcate,
+            </if>
+            <if test="tj1 != null" >
+                tj1,
+            </if>
+            <if test="tj2 != null" >
+                tj2,
+            </if>
+            <if test="tj3 != null" >
+                tj3,
+            </if>
+            <if test="tj4 != null" >
+                tj4,
+            </if>
+            <if test="numLy != null" >
+                num_ly,
+            </if>
+            <if test="serial != null" >
+                Serial,
+            </if>
+            <if test="qbtc != null" >
+                qbtc,
+            </if>
+            <if test="channel != null" >
+                Channel,
+            </if>
+            <if test="numCode != null" >
+                num_code,
+            </if>
+            <if test="num2 != null" >
+                num2,
+            </if>
+            <if test="num3 != null" >
+                num3,
+            </if>
+            <if test="callmodel != null" >
+                callModel,
+            </if>
+            <if test="callprenum != null" >
+                callPreNum,
+            </if>
+            <if test="job != null" >
+                job,
+            </if>
+            <if test="numWeek != null" >
+                num_week,
+            </if>
+            <if test="numMonth != null" >
+                num_month,
+            </if>
+            <if test="numYear != null" >
+                num_year,
+            </if>
+            <if test="num1Xm != null" >
+                num1_xm,
+            </if>
+            <if test="num2Xm != null" >
+                num2_xm,
+            </if>
+            <if test="num3Xm != null" >
+                num3_xm,
+            </if>
+            <if test="mobileKq != null" >
+                mobile_kq,
+            </if>
+            <if test="jmgou != null" >
+                jmgou,
+            </if>
+            <if test="salaryclass != null" >
+                salaryClass,
+            </if>
+            <if test="numGj1 != null" >
+                num_gj_1,
+            </if>
+            <if test="numGj2 != null" >
+                num_gj_2,
+            </if>
+            <if test="gpsOpen != null" >
+                GPS_Open,
+            </if>
+            <if test="workposition != null" >
+                workPosition,
+            </if>
+            <if test="ismobileloginon != null" >
+                isMobileLoginOn,
+            </if>
+            <if test="orgsid != null" >
+                orgsid,
+            </if>
+            <if test="partadmin != null" >
+                partadmin,
+            </if>
+            <if test="pricesorce != null" >
+                pricesorce,
+            </if>
+            <if test="import != null" >
+                import,
+            </if>
+            <if test="mobvisittoken != null" >
+                MobVisitToken,
+            </if>
+            <if test="sessiondata != null" >
+                sessionData,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="username != null" >
+                #{username,jdbcType=NVARCHAR},
+            </if>
+            <if test="pw != null" >
+                #{pw,jdbcType=NVARCHAR},
+            </if>
+            <if test="name != null" >
+                #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="title != null" >
+                #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="cateid != null" >
+                #{cateid,jdbcType=INTEGER},
+            </if>
+            <if test="sorce != null" >
+                #{sorce,jdbcType=INTEGER},
+            </if>
+            <if test="sorce2 != null" >
+                #{sorce2,jdbcType=INTEGER},
+            </if>
+            <if test="see1 != null" >
+                #{see1,jdbcType=NVARCHAR},
+            </if>
+            <if test="cor != null" >
+                #{cor,jdbcType=NVARCHAR},
+            </if>
+            <if test="del1 != null" >
+                #{del1,jdbcType=NVARCHAR},
+            </if>
+            <if test="share != null" >
+                #{share,jdbcType=NVARCHAR},
+            </if>
+            <if test="order1 != null" >
+                #{order1,jdbcType=NVARCHAR},
+            </if>
+            <if test="agree1 != null" >
+                #{agree1,jdbcType=NVARCHAR},
+            </if>
+            <if test="top1 != null" >
+                #{top1,jdbcType=NVARCHAR},
+            </if>
+            <if test="con1 != null" >
+                #{con1,jdbcType=NVARCHAR},
+            </if>
+            <if test="hk1 != null" >
+                #{hk1,jdbcType=NVARCHAR},
+            </if>
+            <if test="pro1 != null" >
+                #{pro1,jdbcType=NVARCHAR},
+            </if>
+            <if test="sh1 != null" >
+                #{sh1,jdbcType=NVARCHAR},
+            </if>
+            <if test="cg1 != null" >
+                #{cg1,jdbcType=NVARCHAR},
+            </if>
+            <if test="rk1 != null" >
+                #{rk1,jdbcType=NVARCHAR},
+            </if>
+            <if test="ck1 != null" >
+                #{ck1,jdbcType=NVARCHAR},
+            </if>
+            <if test="fh1 != null" >
+                #{fh1,jdbcType=NVARCHAR},
+            </if>
+            <if test="dy1 != null" >
+                #{dy1,jdbcType=NVARCHAR},
+            </if>
+            <if test="dc1 != null" >
+                #{dc1,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="numy != null" >
+                #{numy,jdbcType=DOUBLE},
+            </if>
+            <if test="numm != null" >
+                #{numm,jdbcType=DOUBLE},
+            </if>
+            <if test="ygid != null" >
+                #{ygid,jdbcType=NVARCHAR},
+            </if>
+            <if test="cardid != null" >
+                #{cardid,jdbcType=NVARCHAR},
+            </if>
+            <if test="sex != null" >
+                #{sex,jdbcType=NVARCHAR},
+            </if>
+            <if test="jg != null" >
+                #{jg,jdbcType=NVARCHAR},
+            </if>
+            <if test="mz != null" >
+                #{mz,jdbcType=NVARCHAR},
+            </if>
+            <if test="date1 != null" >
+                #{date1,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date2 != null" >
+                #{date2,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date3 != null" >
+                #{date3,jdbcType=TIMESTAMP},
+            </if>
+            <if test="xl != null" >
+                #{xl,jdbcType=NVARCHAR},
+            </if>
+            <if test="zy != null" >
+                #{zy,jdbcType=NVARCHAR},
+            </if>
+            <if test="xx != null" >
+                #{xx,jdbcType=NVARCHAR},
+            </if>
+            <if test="phone1 != null" >
+                #{phone1,jdbcType=NVARCHAR},
+            </if>
+            <if test="phone2 != null" >
+                #{phone2,jdbcType=NVARCHAR},
+            </if>
+            <if test="mobile != null" >
+                #{mobile,jdbcType=NVARCHAR},
+            </if>
+            <if test="tc != null" >
+                #{tc,jdbcType=NVARCHAR},
+            </if>
+            <if test="ah != null" >
+                #{ah,jdbcType=NVARCHAR},
+            </if>
+            <if test="intro != null" >
+                #{intro,jdbcType=LONGNVARCHAR},
+            </if>
+            <if test="alt != null" >
+                #{alt,jdbcType=INTEGER},
+            </if>
+            <if test="datealt != null" >
+                #{datealt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date7 != null" >
+                #{date7,jdbcType=TIMESTAMP},
+            </if>
+            <if test="fax != null" >
+                #{fax,jdbcType=NVARCHAR},
+            </if>
+            <if test="email != null" >
+                #{email,jdbcType=NVARCHAR},
+            </if>
+            <if test="address != null" >
+                #{address,jdbcType=NVARCHAR},
+            </if>
+            <if test="num1 != null" >
+                #{num1,jdbcType=INTEGER},
+            </if>
+            <if test="mac != null" >
+                #{mac,jdbcType=NVARCHAR},
+            </if>
+            <if test="jjgz != null" >
+                #{jjgz,jdbcType=INTEGER},
+            </if>
+            <if test="timeLogin != null" >
+                #{timeLogin,jdbcType=TIMESTAMP},
+            </if>
+            <if test="onLine != null" >
+                #{onLine,jdbcType=INTEGER},
+            </if>
+            <if test="num1 != null" >
+                #{num1,jdbcType=INTEGER},
+            </if>
+            <if test="num2 != null" >
+                #{num2,jdbcType=INTEGER},
+            </if>
+            <if test="num3 != null" >
+                #{num3,jdbcType=INTEGER},
+            </if>
+            <if test="num4 != null" >
+                #{num4,jdbcType=INTEGER},
+            </if>
+            <if test="num5 != null" >
+                #{num5,jdbcType=INTEGER},
+            </if>
+            <if test="num6 != null" >
+                #{num6,jdbcType=INTEGER},
+            </if>
+            <if test="num7 != null" >
+                #{num7,jdbcType=INTEGER},
+            </if>
+            <if test="addcate != null" >
+                #{addcate,jdbcType=INTEGER},
+            </if>
+            <if test="tj1 != null" >
+                #{tj1,jdbcType=INTEGER},
+            </if>
+            <if test="tj2 != null" >
+                #{tj2,jdbcType=INTEGER},
+            </if>
+            <if test="tj3 != null" >
+                #{tj3,jdbcType=INTEGER},
+            </if>
+            <if test="tj4 != null" >
+                #{tj4,jdbcType=INTEGER},
+            </if>
+            <if test="numLy != null" >
+                #{numLy,jdbcType=INTEGER},
+            </if>
+            <if test="serial != null" >
+                #{serial,jdbcType=NVARCHAR},
+            </if>
+            <if test="qbtc != null" >
+                #{qbtc,jdbcType=INTEGER},
+            </if>
+            <if test="channel != null" >
+                #{channel,jdbcType=INTEGER},
+            </if>
+            <if test="numCode != null" >
+                #{numCode,jdbcType=NVARCHAR},
+            </if>
+            <if test="num2 != null" >
+                #{num2,jdbcType=INTEGER},
+            </if>
+            <if test="num3 != null" >
+                #{num3,jdbcType=INTEGER},
+            </if>
+            <if test="callmodel != null" >
+                #{callmodel,jdbcType=INTEGER},
+            </if>
+            <if test="callprenum != null" >
+                #{callprenum,jdbcType=NVARCHAR},
+            </if>
+            <if test="job != null" >
+                #{job,jdbcType=INTEGER},
+            </if>
+            <if test="numWeek != null" >
+                #{numWeek,jdbcType=INTEGER},
+            </if>
+            <if test="numMonth != null" >
+                #{numMonth,jdbcType=INTEGER},
+            </if>
+            <if test="numYear != null" >
+                #{numYear,jdbcType=INTEGER},
+            </if>
+            <if test="num1Xm != null" >
+                #{num1Xm,jdbcType=INTEGER},
+            </if>
+            <if test="num2Xm != null" >
+                #{num2Xm,jdbcType=INTEGER},
+            </if>
+            <if test="num3Xm != null" >
+                #{num3Xm,jdbcType=INTEGER},
+            </if>
+            <if test="mobileKq != null" >
+                #{mobileKq,jdbcType=INTEGER},
+            </if>
+            <if test="jmgou != null" >
+                #{jmgou,jdbcType=INTEGER},
+            </if>
+            <if test="salaryclass != null" >
+                #{salaryclass,jdbcType=INTEGER},
+            </if>
+            <if test="numGj1 != null" >
+                #{numGj1,jdbcType=DOUBLE},
+            </if>
+            <if test="numGj2 != null" >
+                #{numGj2,jdbcType=DOUBLE},
+            </if>
+            <if test="gpsOpen != null" >
+                #{gpsOpen,jdbcType=INTEGER},
+            </if>
+            <if test="workposition != null" >
+                #{workposition,jdbcType=INTEGER},
+            </if>
+            <if test="ismobileloginon != null" >
+                #{ismobileloginon,jdbcType=INTEGER},
+            </if>
+            <if test="orgsid != null" >
+                #{orgsid,jdbcType=INTEGER},
+            </if>
+            <if test="partadmin != null" >
+                #{partadmin,jdbcType=INTEGER},
+            </if>
+            <if test="pricesorce != null" >
+                #{pricesorce,jdbcType=INTEGER},
+            </if>
+            <if test="import != null" >
+                #{import,jdbcType=INTEGER},
+            </if>
+            <if test="mobvisittoken != null" >
+                #{mobvisittoken,jdbcType=VARCHAR},
+            </if>
+            <if test="sessiondata != null" >
+                #{sessiondata,jdbcType=LONGNVARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.Gate" >
+        update gate
+        <set >
+            <if test="username != null" >
+                username = #{username,jdbcType=NVARCHAR},
+            </if>
+            <if test="pw != null" >
+                pw = #{pw,jdbcType=NVARCHAR},
+            </if>
+            <if test="name != null" >
+                name = #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="title != null" >
+                title = #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="cateid != null" >
+                cateid = #{cateid,jdbcType=INTEGER},
+            </if>
+            <if test="sorce != null" >
+                sorce = #{sorce,jdbcType=INTEGER},
+            </if>
+            <if test="sorce2 != null" >
+                sorce2 = #{sorce2,jdbcType=INTEGER},
+            </if>
+            <if test="see1 != null" >
+                see1 = #{see1,jdbcType=NVARCHAR},
+            </if>
+            <if test="cor != null" >
+                cor = #{cor,jdbcType=NVARCHAR},
+            </if>
+            <if test="del1 != null" >
+                del1 = #{del1,jdbcType=NVARCHAR},
+            </if>
+            <if test="share != null" >
+                share = #{share,jdbcType=NVARCHAR},
+            </if>
+            <if test="order1 != null" >
+                order1 = #{order1,jdbcType=NVARCHAR},
+            </if>
+            <if test="agree1 != null" >
+                agree1 = #{agree1,jdbcType=NVARCHAR},
+            </if>
+            <if test="top1 != null" >
+                top1 = #{top1,jdbcType=NVARCHAR},
+            </if>
+            <if test="con1 != null" >
+                con1 = #{con1,jdbcType=NVARCHAR},
+            </if>
+            <if test="hk1 != null" >
+                hk1 = #{hk1,jdbcType=NVARCHAR},
+            </if>
+            <if test="pro1 != null" >
+                pro1 = #{pro1,jdbcType=NVARCHAR},
+            </if>
+            <if test="sh1 != null" >
+                sh1 = #{sh1,jdbcType=NVARCHAR},
+            </if>
+            <if test="cg1 != null" >
+                cg1 = #{cg1,jdbcType=NVARCHAR},
+            </if>
+            <if test="rk1 != null" >
+                rk1 = #{rk1,jdbcType=NVARCHAR},
+            </if>
+            <if test="ck1 != null" >
+                ck1 = #{ck1,jdbcType=NVARCHAR},
+            </if>
+            <if test="fh1 != null" >
+                fh1 = #{fh1,jdbcType=NVARCHAR},
+            </if>
+            <if test="dy1 != null" >
+                dy1 = #{dy1,jdbcType=NVARCHAR},
+            </if>
+            <if test="dc1 != null" >
+                dc1 = #{dc1,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="numy != null" >
+                numy = #{numy,jdbcType=DOUBLE},
+            </if>
+            <if test="numm != null" >
+                numm = #{numm,jdbcType=DOUBLE},
+            </if>
+            <if test="ygid != null" >
+                ygid = #{ygid,jdbcType=NVARCHAR},
+            </if>
+            <if test="cardid != null" >
+                cardid = #{cardid,jdbcType=NVARCHAR},
+            </if>
+            <if test="sex != null" >
+                sex = #{sex,jdbcType=NVARCHAR},
+            </if>
+            <if test="jg != null" >
+                jg = #{jg,jdbcType=NVARCHAR},
+            </if>
+            <if test="mz != null" >
+                mz = #{mz,jdbcType=NVARCHAR},
+            </if>
+            <if test="date1 != null" >
+                date1 = #{date1,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date2 != null" >
+                date2 = #{date2,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date3 != null" >
+                date3 = #{date3,jdbcType=TIMESTAMP},
+            </if>
+            <if test="xl != null" >
+                xl = #{xl,jdbcType=NVARCHAR},
+            </if>
+            <if test="zy != null" >
+                zy = #{zy,jdbcType=NVARCHAR},
+            </if>
+            <if test="xx != null" >
+                xx = #{xx,jdbcType=NVARCHAR},
+            </if>
+            <if test="phone1 != null" >
+                phone1 = #{phone1,jdbcType=NVARCHAR},
+            </if>
+            <if test="phone2 != null" >
+                phone2 = #{phone2,jdbcType=NVARCHAR},
+            </if>
+            <if test="mobile != null" >
+                mobile = #{mobile,jdbcType=NVARCHAR},
+            </if>
+            <if test="tc != null" >
+                tc = #{tc,jdbcType=NVARCHAR},
+            </if>
+            <if test="ah != null" >
+                ah = #{ah,jdbcType=NVARCHAR},
+            </if>
+            <if test="intro != null" >
+                intro = #{intro,jdbcType=LONGNVARCHAR},
+            </if>
+            <if test="alt != null" >
+                alt = #{alt,jdbcType=INTEGER},
+            </if>
+            <if test="datealt != null" >
+                datealt = #{datealt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date7 != null" >
+                date7 = #{date7,jdbcType=TIMESTAMP},
+            </if>
+            <if test="fax != null" >
+                fax = #{fax,jdbcType=NVARCHAR},
+            </if>
+            <if test="email != null" >
+                email = #{email,jdbcType=NVARCHAR},
+            </if>
+            <if test="address != null" >
+                address = #{address,jdbcType=NVARCHAR},
+            </if>
+            <if test="num1 != null" >
+                num1 = #{num1,jdbcType=INTEGER},
+            </if>
+            <if test="mac != null" >
+                mac = #{mac,jdbcType=NVARCHAR},
+            </if>
+            <if test="jjgz != null" >
+                jjgz = #{jjgz,jdbcType=INTEGER},
+            </if>
+            <if test="timeLogin != null" >
+                time_login = #{timeLogin,jdbcType=TIMESTAMP},
+            </if>
+            <if test="onLine != null" >
+                on_line = #{onLine,jdbcType=INTEGER},
+            </if>
+            <if test="num1 != null" >
+                num_1 = #{num1,jdbcType=INTEGER},
+            </if>
+            <if test="num2 != null" >
+                num_2 = #{num2,jdbcType=INTEGER},
+            </if>
+            <if test="num3 != null" >
+                num_3 = #{num3,jdbcType=INTEGER},
+            </if>
+            <if test="num4 != null" >
+                num_4 = #{num4,jdbcType=INTEGER},
+            </if>
+            <if test="num5 != null" >
+                num_5 = #{num5,jdbcType=INTEGER},
+            </if>
+            <if test="num6 != null" >
+                num_6 = #{num6,jdbcType=INTEGER},
+            </if>
+            <if test="num7 != null" >
+                num_7 = #{num7,jdbcType=INTEGER},
+            </if>
+            <if test="addcate != null" >
+                addcate = #{addcate,jdbcType=INTEGER},
+            </if>
+            <if test="tj1 != null" >
+                tj1 = #{tj1,jdbcType=INTEGER},
+            </if>
+            <if test="tj2 != null" >
+                tj2 = #{tj2,jdbcType=INTEGER},
+            </if>
+            <if test="tj3 != null" >
+                tj3 = #{tj3,jdbcType=INTEGER},
+            </if>
+            <if test="tj4 != null" >
+                tj4 = #{tj4,jdbcType=INTEGER},
+            </if>
+            <if test="numLy != null" >
+                num_ly = #{numLy,jdbcType=INTEGER},
+            </if>
+            <if test="serial != null" >
+                Serial = #{serial,jdbcType=NVARCHAR},
+            </if>
+            <if test="qbtc != null" >
+                qbtc = #{qbtc,jdbcType=INTEGER},
+            </if>
+            <if test="channel != null" >
+                Channel = #{channel,jdbcType=INTEGER},
+            </if>
+            <if test="numCode != null" >
+                num_code = #{numCode,jdbcType=NVARCHAR},
+            </if>
+            <if test="num2 != null" >
+                num2 = #{num2,jdbcType=INTEGER},
+            </if>
+            <if test="num3 != null" >
+                num3 = #{num3,jdbcType=INTEGER},
+            </if>
+            <if test="callmodel != null" >
+                callModel = #{callmodel,jdbcType=INTEGER},
+            </if>
+            <if test="callprenum != null" >
+                callPreNum = #{callprenum,jdbcType=NVARCHAR},
+            </if>
+            <if test="job != null" >
+                job = #{job,jdbcType=INTEGER},
+            </if>
+            <if test="numWeek != null" >
+                num_week = #{numWeek,jdbcType=INTEGER},
+            </if>
+            <if test="numMonth != null" >
+                num_month = #{numMonth,jdbcType=INTEGER},
+            </if>
+            <if test="numYear != null" >
+                num_year = #{numYear,jdbcType=INTEGER},
+            </if>
+            <if test="num1Xm != null" >
+                num1_xm = #{num1Xm,jdbcType=INTEGER},
+            </if>
+            <if test="num2Xm != null" >
+                num2_xm = #{num2Xm,jdbcType=INTEGER},
+            </if>
+            <if test="num3Xm != null" >
+                num3_xm = #{num3Xm,jdbcType=INTEGER},
+            </if>
+            <if test="mobileKq != null" >
+                mobile_kq = #{mobileKq,jdbcType=INTEGER},
+            </if>
+            <if test="jmgou != null" >
+                jmgou = #{jmgou,jdbcType=INTEGER},
+            </if>
+            <if test="salaryclass != null" >
+                salaryClass = #{salaryclass,jdbcType=INTEGER},
+            </if>
+            <if test="numGj1 != null" >
+                num_gj_1 = #{numGj1,jdbcType=DOUBLE},
+            </if>
+            <if test="numGj2 != null" >
+                num_gj_2 = #{numGj2,jdbcType=DOUBLE},
+            </if>
+            <if test="gpsOpen != null" >
+                GPS_Open = #{gpsOpen,jdbcType=INTEGER},
+            </if>
+            <if test="workposition != null" >
+                workPosition = #{workposition,jdbcType=INTEGER},
+            </if>
+            <if test="ismobileloginon != null" >
+                isMobileLoginOn = #{ismobileloginon,jdbcType=INTEGER},
+            </if>
+            <if test="orgsid != null" >
+                orgsid = #{orgsid,jdbcType=INTEGER},
+            </if>
+            <if test="partadmin != null" >
+                partadmin = #{partadmin,jdbcType=INTEGER},
+            </if>
+            <if test="pricesorce != null" >
+                pricesorce = #{pricesorce,jdbcType=INTEGER},
+            </if>
+            <if test="import != null" >
+                import = #{import,jdbcType=INTEGER},
+            </if>
+            <if test="mobvisittoken != null" >
+                MobVisitToken = #{mobvisittoken,jdbcType=VARCHAR},
+            </if>
+            <if test="sessiondata != null" >
+                sessionData = #{sessiondata,jdbcType=LONGNVARCHAR},
+            </if>
+        </set>
+        where ord = #{ord,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.Gate" >
+        update gate
+        set username = #{username,jdbcType=NVARCHAR},
+            pw = #{pw,jdbcType=NVARCHAR},
+            name = #{name,jdbcType=NVARCHAR},
+            title = #{title,jdbcType=NVARCHAR},
+            cateid = #{cateid,jdbcType=INTEGER},
+            sorce = #{sorce,jdbcType=INTEGER},
+            sorce2 = #{sorce2,jdbcType=INTEGER},
+            see1 = #{see1,jdbcType=NVARCHAR},
+            cor = #{cor,jdbcType=NVARCHAR},
+            del1 = #{del1,jdbcType=NVARCHAR},
+            share = #{share,jdbcType=NVARCHAR},
+            order1 = #{order1,jdbcType=NVARCHAR},
+            agree1 = #{agree1,jdbcType=NVARCHAR},
+            top1 = #{top1,jdbcType=NVARCHAR},
+            con1 = #{con1,jdbcType=NVARCHAR},
+            hk1 = #{hk1,jdbcType=NVARCHAR},
+            pro1 = #{pro1,jdbcType=NVARCHAR},
+            sh1 = #{sh1,jdbcType=NVARCHAR},
+            cg1 = #{cg1,jdbcType=NVARCHAR},
+            rk1 = #{rk1,jdbcType=NVARCHAR},
+            ck1 = #{ck1,jdbcType=NVARCHAR},
+            fh1 = #{fh1,jdbcType=NVARCHAR},
+            dy1 = #{dy1,jdbcType=NVARCHAR},
+            dc1 = #{dc1,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            numy = #{numy,jdbcType=DOUBLE},
+            numm = #{numm,jdbcType=DOUBLE},
+            ygid = #{ygid,jdbcType=NVARCHAR},
+            cardid = #{cardid,jdbcType=NVARCHAR},
+            sex = #{sex,jdbcType=NVARCHAR},
+            jg = #{jg,jdbcType=NVARCHAR},
+            mz = #{mz,jdbcType=NVARCHAR},
+            date1 = #{date1,jdbcType=TIMESTAMP},
+            date2 = #{date2,jdbcType=TIMESTAMP},
+            date3 = #{date3,jdbcType=TIMESTAMP},
+            xl = #{xl,jdbcType=NVARCHAR},
+            zy = #{zy,jdbcType=NVARCHAR},
+            xx = #{xx,jdbcType=NVARCHAR},
+            phone1 = #{phone1,jdbcType=NVARCHAR},
+            phone2 = #{phone2,jdbcType=NVARCHAR},
+            mobile = #{mobile,jdbcType=NVARCHAR},
+            tc = #{tc,jdbcType=NVARCHAR},
+            ah = #{ah,jdbcType=NVARCHAR},
+            intro = #{intro,jdbcType=LONGNVARCHAR},
+            alt = #{alt,jdbcType=INTEGER},
+            datealt = #{datealt,jdbcType=TIMESTAMP},
+            date7 = #{date7,jdbcType=TIMESTAMP},
+            fax = #{fax,jdbcType=NVARCHAR},
+            email = #{email,jdbcType=NVARCHAR},
+            address = #{address,jdbcType=NVARCHAR},
+            num1 = #{num1,jdbcType=INTEGER},
+            mac = #{mac,jdbcType=NVARCHAR},
+            jjgz = #{jjgz,jdbcType=INTEGER},
+            time_login = #{timeLogin,jdbcType=TIMESTAMP},
+            on_line = #{onLine,jdbcType=INTEGER},
+            num_1 = #{num1,jdbcType=INTEGER},
+            num_2 = #{num2,jdbcType=INTEGER},
+            num_3 = #{num3,jdbcType=INTEGER},
+            num_4 = #{num4,jdbcType=INTEGER},
+            num_5 = #{num5,jdbcType=INTEGER},
+            num_6 = #{num6,jdbcType=INTEGER},
+            num_7 = #{num7,jdbcType=INTEGER},
+            addcate = #{addcate,jdbcType=INTEGER},
+            tj1 = #{tj1,jdbcType=INTEGER},
+            tj2 = #{tj2,jdbcType=INTEGER},
+            tj3 = #{tj3,jdbcType=INTEGER},
+            tj4 = #{tj4,jdbcType=INTEGER},
+            num_ly = #{numLy,jdbcType=INTEGER},
+            Serial = #{serial,jdbcType=NVARCHAR},
+            qbtc = #{qbtc,jdbcType=INTEGER},
+            Channel = #{channel,jdbcType=INTEGER},
+            num_code = #{numCode,jdbcType=NVARCHAR},
+            num2 = #{num2,jdbcType=INTEGER},
+            num3 = #{num3,jdbcType=INTEGER},
+            callModel = #{callmodel,jdbcType=INTEGER},
+            callPreNum = #{callprenum,jdbcType=NVARCHAR},
+            job = #{job,jdbcType=INTEGER},
+            num_week = #{numWeek,jdbcType=INTEGER},
+            num_month = #{numMonth,jdbcType=INTEGER},
+            num_year = #{numYear,jdbcType=INTEGER},
+            num1_xm = #{num1Xm,jdbcType=INTEGER},
+            num2_xm = #{num2Xm,jdbcType=INTEGER},
+            num3_xm = #{num3Xm,jdbcType=INTEGER},
+            mobile_kq = #{mobileKq,jdbcType=INTEGER},
+            jmgou = #{jmgou,jdbcType=INTEGER},
+            salaryClass = #{salaryclass,jdbcType=INTEGER},
+            num_gj_1 = #{numGj1,jdbcType=DOUBLE},
+            num_gj_2 = #{numGj2,jdbcType=DOUBLE},
+            GPS_Open = #{gpsOpen,jdbcType=INTEGER},
+            workPosition = #{workposition,jdbcType=INTEGER},
+            isMobileLoginOn = #{ismobileloginon,jdbcType=INTEGER},
+            orgsid = #{orgsid,jdbcType=INTEGER},
+            partadmin = #{partadmin,jdbcType=INTEGER},
+            pricesorce = #{pricesorce,jdbcType=INTEGER},
+            import = #{import,jdbcType=INTEGER},
+            MobVisitToken = #{mobvisittoken,jdbcType=VARCHAR},
+            sessionData = #{sessiondata,jdbcType=LONGNVARCHAR}
+        where ord = #{ord,jdbcType=INTEGER}
+    </update>
+</mapper>

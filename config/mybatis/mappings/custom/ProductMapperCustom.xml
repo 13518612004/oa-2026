@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.ProductMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.ProductCustom" >
+    <result column="pageSize" property="pageSize" jdbcType="INTEGER" />
+    <result column="danwei" property="danwei" jdbcType="NVARCHAR" />
+  </resultMap>
+
+	<!-- 查询当前类别产品的最大编号 -->
+	<select id="selectMaxProductOrder" parameterType="int" resultType="string">
+		select
+			max(p.order1)
+		from
+			product p left join menu m on p.sort1 = m.id
+		where
+			m.id = #{menuId} and p.order1 not like '%CP%'
+	</select>
+
+	<!-- 查询该产品是否存在 -->
+	<select id="countProduct" parameterType="com.zhl.oa.model.Product" resultType="int">
+		select COUNT(*) from product where title = #{title} and type1 = #{type1}  and del = 1
+	</select>
+
+	<!-- 新增产品 -->
+	<insert id="insertSelective" parameterType="com.zhl.oa.model.ProductCustom" useGeneratedKeys="true" keyProperty="ord">
+		insert into product
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="ord != null">
+				ord,
+			</if>
+			<if test="title != null">
+				title,
+			</if>
+			<if test="type1 != null">
+				type1,
+			</if>
+			<if test="sort1 != null">
+				sort1,
+			</if>
+			<if test="unit != null">
+				unit,
+			</if>
+			<if test="order1 != null">
+				order1,
+			</if>
+			<if test="pricemode != null">
+				priceMode,
+			</if>
+			<if test="price1 != null">
+				price1,
+			</if>
+			<if test="price2 != null">
+				price2,
+			</if>
+			<if test="aleat1 != null">
+				aleat1,
+			</if>
+			<if test="aleat2 != null">
+				aleat2,
+			</if>
+			<if test="per1 != null">
+				per1,
+			</if>
+			<if test="intro1 != null">
+				intro1,
+			</if>
+			<if test="intro2 != null">
+				intro2,
+			</if>
+			<if test="intro3 != null">
+				intro3,
+			</if>
+			<if test="date7 != null">
+				date7,
+			</if>
+			<if test="del != null">
+				del,
+			</if>
+			<if test="delcate != null">
+				delcate,
+			</if>
+			<if test="deldate != null">
+				deldate,
+			</if>
+			<if test="jf != null">
+				jf,
+			</if>
+			<if test="yxq != null">
+				yxq,
+			</if>
+			<if test="unitYxq != null">
+				unit_yxq,
+			</if>
+			<if test="numTc != null">
+				num_tc,
+			</if>
+			<if test="pym != null">
+				pym,
+			</if>
+			<if test="addcate != null">
+				addcate,
+			</if>
+			<if test="company != null">
+				company,
+			</if>
+			<if test="unitjb != null">
+				unitjb,
+			</if>
+			<if test="zdy1 != null">
+				zdy1,
+			</if>
+			<if test="zdy2 != null">
+				zdy2,
+			</if>
+			<if test="zdy3 != null">
+				zdy3,
+			</if>
+			<if test="zdy4 != null">
+				zdy4,
+			</if>
+			<if test="zdy5 != null">
+				zdy5,
+			</if>
+			<if test="zdy6 != null">
+				zdy6,
+			</if>
+			<if test="numSc != null">
+				num_sc,
+			</if>
+			<if test="userList != null">
+				User_List,
+			</if>
+			<if test="period != null">
+				period,
+			</if>
+			<if test="qcId != null">
+				QC_id,
+			</if>
+			<if test="invoicetypes != null">
+				invoiceTypes,
+			</if>
+			<if test="includetax != null">
+				includeTax,
+			</if>
+			<if test="canoutstore != null">
+				canOutStore,
+			</if>
+			<if test="roles != null">
+				Roles,
+			</if>
+			<if test="purchaleaddays != null">
+				PurchaleadDays,
+			</if>
+			<if test="wastage != null">
+				WastAge,
+			</if>
+			<if test="safenum != null">
+				SafeNum,
+			</if>
+			<if test="produceleaddays != null">
+				ProduceleadDays,
+			</if>
+			<if test="extleaddays != null">
+				extleadDays,
+			</if>
+			<if test="extleadnum != null">
+				extleadNum,
+			</if>
+			<if test="qualitytype != null">
+				QualityType,
+			</if>
+			<if test="tcsort1 != null">
+				tcsort1,
+			</if>
+			<if test="tcsort2 != null">
+				tcsort2,
+			</if>
+			<if test="remindnum != null">
+				RemindNum,
+			</if>
+			<if test="remindunit != null">
+				RemindUnit,
+			</if>
+			<if test="remindperson != null">
+				RemindPerson,
+			</if>
+			<if test="maintainnum != null">
+				MaintainNum,
+			</if>
+			<if test="maintainunit != null">
+				MaintainUnit,
+			</if>
+			<if test="rootSort1 != null">
+				RootSort1,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="ord != null">
+				#{ord,jdbcType=INTEGER},
+			</if>
+			<if test="title != null">
+				#{title,jdbcType=NVARCHAR},
+			</if>
+			<if test="type1 != null">
+				#{type1,jdbcType=NVARCHAR},
+			</if>
+			<if test="sort1 != null">
+				#{sort1,jdbcType=INTEGER},
+			</if>
+			<if test="unit != null">
+				#{unit,jdbcType=NVARCHAR},
+			</if>
+			<if test="order1 != null">
+				#{order1,jdbcType=NVARCHAR},
+			</if>
+			<if test="pricemode != null">
+				#{pricemode,jdbcType=INTEGER},
+			</if>
+			<if test="price1 != null">
+				#{price1,jdbcType=DECIMAL},
+			</if>
+			<if test="price2 != null">
+				#{price2,jdbcType=DECIMAL},
+			</if>
+			<if test="aleat1 != null">
+				#{aleat1,jdbcType=DECIMAL},
+			</if>
+			<if test="aleat2 != null">
+				#{aleat2,jdbcType=DECIMAL},
+			</if>
+			<if test="per1 != null">
+				#{per1,jdbcType=DOUBLE},
+			</if>
+			<if test="intro1 != null">
+				#{intro1,jdbcType=LONGNVARCHAR},
+			</if>
+			<if test="intro2 != null">
+				#{intro2,jdbcType=LONGNVARCHAR},
+			</if>
+			<if test="intro3 != null">
+				#{intro3,jdbcType=LONGNVARCHAR},
+			</if>
+			<if test="date7 != null">
+				#{date7,jdbcType=TIMESTAMP},
+			</if>
+			<if test="del != null">
+				#{del,jdbcType=INTEGER},
+			</if>
+			<if test="delcate != null">
+				#{delcate,jdbcType=INTEGER},
+			</if>
+			<if test="deldate != null">
+				#{deldate,jdbcType=TIMESTAMP},
+			</if>
+			<if test="jf != null">
+				#{jf,jdbcType=DECIMAL},
+			</if>
+			<if test="yxq != null">
+				#{yxq,jdbcType=INTEGER},
+			</if>
+			<if test="unitYxq != null">
+				#{unitYxq,jdbcType=INTEGER},
+			</if>
+			<if test="numTc != null">
+				#{numTc,jdbcType=DECIMAL},
+			</if>
+			<if test="pym != null">
+				#{pym,jdbcType=NVARCHAR},
+			</if>
+			<if test="addcate != null">
+				#{addcate,jdbcType=INTEGER},
+			</if>
+			<if test="company != null">
+				#{company,jdbcType=INTEGER},
+			</if>
+			<if test="unitjb != null">
+				#{unitjb,jdbcType=INTEGER},
+			</if>
+			<if test="zdy1 != null">
+				#{zdy1,jdbcType=NVARCHAR},
+			</if>
+			<if test="zdy2 != null">
+				#{zdy2,jdbcType=NVARCHAR},
+			</if>
+			<if test="zdy3 != null">
+				#{zdy3,jdbcType=NVARCHAR},
+			</if>
+			<if test="zdy4 != null">
+				#{zdy4,jdbcType=NVARCHAR},
+			</if>
+			<if test="zdy5 != null">
+				#{zdy5,jdbcType=INTEGER},
+			</if>
+			<if test="zdy6 != null">
+				#{zdy6,jdbcType=INTEGER},
+			</if>
+			<if test="numSc != null">
+				#{numSc,jdbcType=DECIMAL},
+			</if>
+			<if test="userList != null">
+				#{userList,jdbcType=VARCHAR},
+			</if>
+			<if test="period != null">
+				#{period,jdbcType=DECIMAL},
+			</if>
+			<if test="qcId != null">
+				#{qcId,jdbcType=INTEGER},
+			</if>
+			<if test="invoicetypes != null">
+				#{invoicetypes,jdbcType=VARCHAR},
+			</if>
+			<if test="includetax != null">
+				#{includetax,jdbcType=INTEGER},
+			</if>
+			<if test="canoutstore != null">
+				#{canoutstore,jdbcType=INTEGER},
+			</if>
+			<if test="roles != null">
+				#{roles,jdbcType=VARCHAR},
+			</if>
+			<if test="purchaleaddays != null">
+				#{purchaleaddays,jdbcType=INTEGER},
+			</if>
+			<if test="wastage != null">
+				#{wastage,jdbcType=DECIMAL},
+			</if>
+			<if test="safenum != null">
+				#{safenum,jdbcType=DECIMAL},
+			</if>
+			<if test="produceleaddays != null">
+				#{produceleaddays,jdbcType=INTEGER},
+			</if>
+			<if test="extleaddays != null">
+				#{extleaddays,jdbcType=INTEGER},
+			</if>
+			<if test="extleadnum != null">
+				#{extleadnum,jdbcType=DECIMAL},
+			</if>
+			<if test="qualitytype != null">
+				#{qualitytype,jdbcType=INTEGER},
+			</if>
+			<if test="tcsort1 != null">
+				#{tcsort1,jdbcType=INTEGER},
+			</if>
+			<if test="tcsort2 != null">
+				#{tcsort2,jdbcType=INTEGER},
+			</if>
+			<if test="remindnum != null">
+				#{remindnum,jdbcType=DECIMAL},
+			</if>
+			<if test="remindunit != null">
+				#{remindunit,jdbcType=INTEGER},
+			</if>
+			<if test="remindperson != null">
+				#{remindperson,jdbcType=VARCHAR},
+			</if>
+			<if test="maintainnum != null">
+				#{maintainnum,jdbcType=DECIMAL},
+			</if>
+			<if test="maintainunit != null">
+				#{maintainunit,jdbcType=INTEGER},
+			</if>
+			<if test="rootSort1 != null">
+				#{rootSort1,jdbcType=INTEGER},
+			</if>
+		</trim>
+	</insert>
+
+	<!-- 根据条件查询物料信息 -->
+	<select id="selectByParams" parameterType="com.zhl.oa.model.ProductCustom" resultType="com.zhl.oa.model.ProductCustom">
+		select * from (
+			select  ROW_NUMBER() over (order by p.ord) as num, p.ord, p.title, p.type1, p.order1 from product p
+			<where>
+        p.del = 1 and p.ord in (select ord from ku where num2 > 0)
+				<if test="title != '' and title != null">and p.title like '%' + #{title} + '%'</if>
+				<if test="type1 != '' and type1 != null">and p.type1 like '%' + #{type1} + '%'</if>
+				<if test="order1 != '' and order1 != null">and p.order1 like '%' + #{order1} + '%'</if>
+				<if test="pym != '' and pym != null">and p.pym like '%' + #{pym} + '%'</if>
+			</where>
+			 ) as t
+    where t.num between #{begin} and #{end}
+	</select>
+
+	<!-- 根据条件查询物料 总数 -->
+	<select id="selectByParamsPage" parameterType="com.zhl.oa.model.ProductCustom" resultType="com.zhl.oa.model.PageModel">
+		select count(*) totalCount from product p
+		<where>
+      p.del = 1 and p.ord in (select ord from ku where num2 > 0)
+			<if test="title != '' and title != null">and p.title like '%' + #{title} + '%'</if>
+			<if test="type1 != '' and type1 != null">and p.type1 like '%' + #{type1} + '%'</if>
+			<if test="order1 != '' and order1 != null">and p.order1 like '%' + #{order1} + '%'</if>
+			<if test="pym != '' and pym != null">and p.pym like '%' + #{pym} + '%'</if>
+		</where>
+	</select>
+
+  <!-- 根据ord查询物料库存总数 -->
+	<select id="selectKuSumById" parameterType="int" resultType="com.zhl.oa.model.ProductCustom">
+		select sum(num2) kusum, s.sort1 uname, k.unit from ku k
+			inner join sortonehy s on s.ord = k.unit
+		where  num2 > 0 and k.ord = #{ord}
+		group by s.sort1, k.unit
+	</select>
+
+	<!--根据物料编号查询最近入库成本-->
+	<select id="selectPriceByOrder1" resultType="com.zhl.oa.model.ProductCustom" parameterType="string">
+		select top 1 p.order1, k.price1
+		from product p
+			inner join ku k on k.ord = p.ord
+		where p.orderx = #{order1} and k.price1 > 0
+		order by k.daterk desc
+	</select>
+
+</mapper>
+
+<!-- 		<selectKey resultType="java.lang.Long" order="AFTER"  keyProperty="ord"> -->
+<!-- 			select @@IDENTITY as id -->
+<!-- 			SELECT IDENT_CURRENT('product') -->
+<!-- 		</selectKey> -->

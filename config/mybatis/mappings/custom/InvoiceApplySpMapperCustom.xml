@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.InvoiceApplySpMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.InvoiceApplySpCustom"
+             extends="com.zhl.oa.mapper.InvoiceApplySpMapper.BaseResultMap">
+    <!--  <id column="id" property="id" jdbcType="INTEGER" />
+      <result column="invoice_apply_id" property="invoiceApplyId" jdbcType="INTEGER" />
+      <result column="version" property="version" jdbcType="INTEGER" />
+      <result column="step" property="step" jdbcType="INTEGER" />
+      <result column="check_uid" property="checkUid" jdbcType="INTEGER" />
+      <result column="result" property="result" jdbcType="INTEGER" />
+      <result column="remark" property="remark" jdbcType="NVARCHAR" />
+      <result column="check_date" property="checkDate" jdbcType="TIMESTAMP" />
+      <result column="approval_duration" property="approvalDuration" jdbcType="DECIMAL" />
+      <result column="del" property="del" jdbcType="INTEGER" />-->
+    <result column="checkName" property="checkName" jdbcType="NVARCHAR" />
+    <result column="stepName" property="stepName" jdbcType="NVARCHAR" />
+  </resultMap>
+
+  <select id="selectSpList" parameterType="com.zhl.oa.model.InvoiceApplySpCustom" resultMap="BaseResultMap">
+     select g.name checkName, l.name stepName, i.* from invoice_apply_sp i
+     left join gate g on g.ord = i.check_uid
+     left join sd_sp_list l on l.ord = i.step and l.sp_id = #{spId}
+     where invoice_apply_id = #{invoiceApplyId} and i.del = 1
+     order by i.id desc
+  </select>
+
+  <select id="selectLastSp" parameterType="com.zhl.oa.model.InvoiceApplySpCustom" resultMap="BaseResultMap">
+    select top 1 * from invoice_apply_sp
+    where invoice_apply_id = #{invoiceApplyId} and version = #{version} and  del = 1
+    order by id desc
+  </select>
+</mapper>

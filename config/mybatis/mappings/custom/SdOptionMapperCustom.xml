@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdOptionMapperCustom" >
+
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.SdOptionCustom" >
+		<id column="id" property="id" jdbcType="INTEGER" />
+		<result column="fid" property="fid" jdbcType="INTEGER" />
+		<result column="pname" property="pname" jdbcType="NVARCHAR" />
+		<result column="sort" property="sort" jdbcType="INTEGER" />
+		<result column="del" property="del" jdbcType="INTEGER" />
+		<result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+		<result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+		
+		<!-- 合同模板id -->
+		<result column="hid" property="hid" jdbcType="INTEGER" />
+	</resultMap>
+	
+  <!-- 查询选项 -->
+	<select id="selectOptions" parameterType="com.zhl.oa.model.SdOptionCustom" resultMap="BaseResultMap">
+    select p.fid, p.pname, p.id, p.sort, p.ftype from sd_ht_model m
+			left join sd_fields f on m.fid = f.fid
+			left join sd_option p on f.fid = p.fid
+    where m.hid = #{hid} and p.del = 1 and f.del = 1 and p.del = 1
+		order by f.fid,p.sort
+	</select>
+
+	<select id="selectOptionsForWX" parameterType="com.zhl.oa.model.SdOptionCustom" resultMap="BaseResultMap">
+		select id, fid, pname from sd_option where fid in (1,2,29)
+		order by fid,sort
+	</select>
+
+</mapper>

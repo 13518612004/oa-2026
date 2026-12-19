@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdRrecordPersonMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdRrecordPersonCustom">
+    <id column="id" property="id" jdbcType="INTEGER" />
+    <result column="record_id" property="recordId" jdbcType="INTEGER" />
+    <result column="bperson" property="bperson" jdbcType="INTEGER" />
+    <result column="bname" property="bname" jdbcType="NVARCHAR" />
+    <result column="bmobile" property="bmobile" jdbcType="NVARCHAR" />
+    <result column="bank_id" property="bankId" jdbcType="NVARCHAR" />
+    <result column="id_num" property="idNum" jdbcType="NVARCHAR" />
+    <result column="rrecord" property="rrecord" jdbcType="NVARCHAR" />
+    <result column="version" property="version" jdbcType="INTEGER" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="remark" property="remark" jdbcType="NVARCHAR" />
+    <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+  </resultMap>
+
+  <select id="selectByRrecordId" parameterType="com.zhl.oa.model.SdRrecordPersonCustom" resultType="com.zhl.oa.model.SdRrecordPersonCustom">
+    select * from sd_rrecord_person
+    where record_id = #{recordId} and del = #{del}
+  </select>
+
+  <select id="selectMoney" parameterType="com.zhl.oa.model.SdRrecordPersonCustom" resultMap="BaseResultMap">
+    select * from sd_rrecord_person where record_id = #{recordId} and bname = #{bname} and del = 1
+  </select>
+</mapper>

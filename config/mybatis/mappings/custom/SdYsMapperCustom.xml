@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhl.oa.mapper.custom.SdYsMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdYsCustom" extends="com.zhl.oa.mapper.SdYsMapper.BaseResultMap">
+    <!--<id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="type" property="type" jdbcType="INTEGER"/>
+    <result column="title" property="title" jdbcType="NVARCHAR"/>
+    <result column="company" property="company" jdbcType="INTEGER"/>
+    <result column="zzr" property="zzr" jdbcType="NVARCHAR"/>
+    <result column="indate" property="indate" jdbcType="DATE"/>
+    <result column="money" property="money" jdbcType="DECIMAL"/>
+    <result column="kymoney" property="kymoney" jdbcType="DECIMAL"/>
+    <result column="account" property="account" jdbcType="INTEGER"/>
+    <result column="status" property="status" jdbcType="INTEGER"/>
+    <result column="remark" property="remark" jdbcType="NVARCHAR"/>
+    <result column="sp_uid" property="spUid" jdbcType="INTEGER"/>
+    <result column="sp_date" property="spDate" jdbcType="TIMESTAMP"/>
+    <result column="sp_bz" property="spBz" jdbcType="NVARCHAR"/>
+    <result column="create_uid" property="createUid" jdbcType="INTEGER"/>
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP"/>
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />-->
+
+    <!--提报人-->
+    <result column="create_user" property="createUser" jdbcType="NVARCHAR"/>
+    <!--账号名称-->
+    <result column="bank_name" property="bankName" jdbcType="NVARCHAR"/>
+    <!--账号名称-->
+    <result column="company_name" property="companyName" jdbcType="NVARCHAR"/>
+    <!--审核人-->
+    <result column="sp_name" property="spName" jdbcType="NVARCHAR"/>
+    <!--到账日期字符串-->
+    <result column="indate_str" property="indateStr" jdbcType="NVARCHAR"/>
+    <!--预收状态-->
+    <result column="ys_status" property="ysStatus" jdbcType="INTEGER"/>
+    <!--结算状态-->
+    <result column="js" property="js" jdbcType="INTEGER"/>
+    <result column="contract_no" property="contractNo" jdbcType="NVARCHAR"/>
+    <result column="dj" property="dj" jdbcType="DECIMAL"/>
+    <!--使用金额-->
+    <result column="sy_money" property="syMoney" jdbcType="DECIMAL"/>
+    <!--入账金额-->
+    <result column="rz_money" property="rzMoney" jdbcType="DECIMAL"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    id, type, title, company, zzr, indate, money, kymoney, account, status, remark, sp_uid,
+    sp_date, sp_bz, create_uid, create_date
+  </sql>
+
+  <!--根据日期查询当天最大编号-->
+  <select id="selectMaxNo" resultType="java.lang.String" parameterType="java.lang.String">
+    select max(bh) from (
+      select right(title, 3) bh from sd_ys where title like '%' + #{date} + '%' and del = 1
+    ) sqlstr
+  </select>
+
+  <select id="selectById" parameterType="int" resultMap="BaseResultMap">
+    select g.name create_user, b.name bank_name, t.name company_name, g2.name sp_name, y.* from sd_ys y
+      left join sd_bank b on b.account = y.account
+      left join tel t on t.ord = y.company
+      left join gate g on g.ord = y.create_uid
+      left join gate g2 on g2.ord = y.sp_uid
+    where y.id = #{id} and y.del = 1
+  </select>
+
+  <select id="selectById4Udpate" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_ys WITH (UPDLOCK, HOLDLOCK)
+    where id = #{id} and del = 1
+  </select>
+
+  <!--根据条件查询预收列表-->
+  <select id="selectYsList" parameterType="com.zhl.oa.model.SdYsCustom" resultMap="BaseResultMap">
+    select y.id, y.title, y.status, g.name create_user, b.name bank_name from sd_ys y
+      left join sd_bank b on b.account = y.account
+      left join gate g on g.ord = y.create_uid
+    <where>
+      <if test="role != '0'.toString">create_uid in
+        <foreach collection="roleIds" item="createUid" open="(" separator="," close=")">#{createUid}</foreach>
+      </if>
+      <if test="status != null and status != ''">and y.status = #{status}</if>
+      <if test="titleQ != null and titleQ != ''">and y.title like '%' + #{titleQ} + '%'</if>
+      <if test="bankName != null and bankName != ''">and b.name like '%' + #{bankName} + '%'</if>
+      <if test="zzrQ != null and zzrQ != ''">and  y.zzr like '%' + #{zzrQ} + '%'</if>
+      and y.del = 1
+    </where>
+    order by y.id desc
+  </select>
+
+  <!--根据客户名称查询定金和尾款-->
+  <select id="selectCompanyYs" parameterType="int" resultMap="BaseResultMap">
+    select id,kymoney,zzr,type,indate,status from sd_ys
+    where company = #{companyId}
+      and type in (1)
+      and kymoney > 0
+      and del = 1
+    order by zzr, create_date desc
+  </select>
+
+  <!--根据合同id查询定金-->
+  <select id="selectHtDj" parameterType="int" resultMap="BaseResultMap">
+    select sy.contract_id, c.contract_no, ys.zzr, ys.indate, l.money, b.name bank_name from sd_yssy sy
+      inner join sd_contract c on c.id = sy.contract_id
+      inner join sd_yssy_list l on sy.id = l.yssy_id
+      inner join sd_ys ys on ys.id = l.ys_id
+      inner join sd_bank b on b.account = ys.account
+    where sy.contract_id = #{contractId} and sy.stop = 1 and sy.status > 0 and sy.del = 1 and l.del = 1 and ys.del = 1 and ys.type = 1
+    order by indate
+  </select>
+
+  <!--根据条件查询预收列表-->
+  <select id="selectListByParams" parameterType="com.zhl.oa.model.SdYsCustom" resultMap="BaseResultMap">
+    select y.id, convert(nvarchar,y.indate, 23) indate_str, t.name company_name, b.name bank_name, y.money, kymoney, thmoney, symoney, kcmoney, jsmoney, zzr, y.status, y.isuse, y.type from sd_ys y
+    inner join sd_bank b on y.account = b.account
+    inner join tel t on t.ord = y.company
+
+    <if test="(isKy != null and isKy == 4) or (ywDateBegin != null and ywDateBegin != '') or (ywDateEnd != null and ywDateEnd != '')">
+      inner join sd_yssy_list yl on yl.ys_id = y.id and yl.del = 1
+      inner join sd_yssy ys on ys.id = yl.yssy_id and ys.status = 3 and ys.stop = 1 and ys_status = 2 and ys.del = 1
+      inner join sd_jsdetail j on j.yssy_id = ys.id and j.del = 1
+      <if test="ywDateBegin != null and ywDateBegin != ''">
+        and convert(nvarchar, j.js_date, 23) &gt;= #{ywDateBegin}
+      </if>
+      <if test="ywDateEnd != null and ywDateEnd != ''">
+        and convert(nvarchar, j.js_date, 23)  &lt;= #{ywDateEnd}
+      </if>
+    </if>
+
+    <where>
+      <if test="indateBegin != '' and indateBegin != null">convert(nvarchar,indate, 23) &gt;= #{indateBegin}</if>
+      <if test="indateEnd != '' and indateEnd != null">and convert(nvarchar,indate, 23) &lt;= #{indateEnd}</if>
+      <if test="status != '' and status != null">and y.status = #{status}</if>
+      <if test="account != '' and account != null">and y.account = #{account}</if>
+      <if test="isuse != '' and isuse != null">and y.isuse = #{isuse}</if>
+      <if test="isKy != null and isKy == 1 ">and y.kymoney > 0</if>
+      <if test="isKy != null and isKy == 2 ">and (y.money - y.kymoney - y.kcmoney - y.jsmoney) > 0</if>
+      <if test="isKy != null and isKy == 3 ">and y.kcmoney > 0</if>
+      <if test="companyName != '' and companyName != null">and t.name like '%'+ #{companyName} + '%'</if>
+      and y.del = 1
+    </where>
+
+    order by y.indate_str
+<!--
+    where convert(nvarchar,indate, 23) >= '2020-07-01' and convert(nvarchar,indate, 23) &lt;= '2020-07-31'
+
+    and t.name like '%%'
+    and b.account =
+
+    and status = 2
+    and isuse = 1
+    -->
+  </select>
+
+  <select id="selectYsDetail" parameterType="com.zhl.oa.model.SdYsCustom" resultType="com.zhl.oa.model.SdYsCustom">
+    select c.js, ys.stop, y.id, c.id contractId, y.isuse, ys.status, ys.ys_status , y.title, y.zzr, convert(nvarchar, y.indate, 23) indatestr, b.name bankName, y.money dzmoney, y.kymoney, c.contract_no contractNo, ys.money htdj, yl.money djmx from sd_ys y
+      left join sd_yssy_list yl on yl.ys_id = y.id
+      left join sd_yssy ys on ys.id = yl.yssy_id
+      left join sd_contract c on c.id = ys.contract_id
+      left join gate g on g.ord = ys.create_uid
+      left join sd_bank b on b.account = y.account
+    where
+      y.indate &gt;= '2022-02-01' and ys.del = 1 and
+      y.id in
+      (
+        select y.ys_id from sd_yssy_list y
+        inner join sd_contract c on c.id = y.contract_id
+        where c.contract_no = #{contractNo} and y.del = 1 and c.del = 1
+      )
+  </select>
+  <select id="selectForJz" resultType="com.zhl.oa.model.SdYsCustom">
+    select
+      y.id, y.title, t.name company_name, y.zzr, b.name bank_name, y.indate, y.money, y.create_date, g.name create_user, y.type
+    from sd_ys y
+      inner join tel t on t.ord = y.company
+      inner join sd_bank b on b.account = y.account
+      inner join gate g on g.ord = y.create_uid
+    where isuse = 1 and y.status = 2 and y.del = 1 and y.indate &gt;= '2022-02-01'
+    order by y.id
+  </select>
+
+  <select id="selectCountForJz" resultType="int" parameterType="com.zhl.oa.model.SdYsCustom">
+    select count(*) from sd_ys where isuse = 1 and status = 2 and del = 1 and indate &gt;= '2022-02-01' and id in
+    <foreach collection="jzIds" item="jzIds" separator="," open="(" close=")">
+      #{jzIds}
+    </foreach>
+  </select>
+
+  <update id="updateJzs" parameterType="com.zhl.oa.model.SdYsCustom" flushCache="true" >
+    update sd_ys set isuse = #{isuse}, jz_uid = #{jzUid}, jz_date = #{jzDate} where indate &gt;= '2022-02-01' and id in
+    <foreach collection="jzIds" item="jzIds" separator="," open="(" close=")">
+      #{jzIds}
+    </foreach>
+
+    ; update sd_yssy_list set isuse = #{isuse} where ys_id in
+    <foreach collection="jzIds" item="jzIds" separator="," open="(" close=")">
+      #{jzIds}
+    </foreach>
+
+    ; update sd_yssy set isuse = #{isuse} where id in (
+      select yssy_id from sd_yssy_list where ys_id in
+      <foreach collection="jzIds" item="jzIds" separator="," open="(" close=")">
+        #{jzIds}
+      </foreach>
+    )
+  </update>
+
+  <select id="selectHtDjDetail" parameterType="int" resultMap="BaseResultMap">
+    select c.contract_no, l.dj, yl.money sy_money, y.indate, b.name bank_name, y.zzr, y.title, y.money rz_money, y.id from sd_ys y
+      inner join sd_yssy_list yl on y.id = yl.ys_id
+      inner join sd_yssy ys on ys.id = yl.yssy_id
+      inner join sd_contract c on c.id = yl.contract_id
+      inner join sd_contract_list l on l.contract_id = c.id
+      inner join sd_bank b on b.account = y.account
+      where y.del = 1 and c.del = 1 and yl.del = 1 and ys.del = 1 and stop = 1
+          and l.contract_id in (
+          select c.id  from sd_ys y
+          inner join sd_yssy_list l on y.id = l.ys_id
+          inner join sd_contract c on c.id = l.contract_id
+          where y.id = #{id}  and l.del = 1 and y.del = 1 and c.del = 1
+      )
+  </select>
+
+  <select id="selectkyMoneyByContNo" parameterType="string" resultMap="BaseResultMap">
+   select y.id, b.name bank_name, y.type, y.title, y.zzr, y.kymoney, y.indate from sd_contract c
+    left join sd_contract_list l on c.id = l.contract_id
+    left join sd_ys y on y.company = l.company
+    left join sd_bank b on b.account = y.account
+    where c.contract_no = #{contractNo} and c.del = 1 and y.del = 1 and kymoney > 0 and y.type in (1,2)
+    order by y.type desc
+  </select>
+
+  <select id="selectForUpdate" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+    select * from sd_ys WITH (UPDLOCK, HOLDLOCK)
+    where id = #{id,jdbcType=INTEGER} and del = 1
+  </select>
+</mapper>

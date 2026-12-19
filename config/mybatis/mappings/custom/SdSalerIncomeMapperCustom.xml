@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdSalerIncomeMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSalerIncomeCustom"
+             extends="com.zhl.oa.mapper.SdSalerIncomeMapper.BaseResultMap">
+    <result column="areaName" property="areaName" jdbcType="NVARCHAR" />
+  </resultMap>
+
+  <select id="selectQuarterDjs" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdSalerIncomeCustom">
+    select * from sd_saler_income where status = 1 and type in (1,2,3,4)
+  </select>
+
+  <select id="selectForJs" resultMap="BaseResultMap">
+    select * from sd_saler_income where status = 2
+  </select>
+
+  <select id="selectJsQ" resultType="com.zhl.oa.model.SdSalerIncomeCustom" parameterType="string">
+    select s.sort1 areaName, i.area, i.id, year, type, task_total, wc_total, js_total, cincome, lincome, income, js_date from sd_saler_income i
+     inner join sortonehy s on s.id = i.area
+    where convert(nvarchar, js_date, 23) like #{yearMonth}+'%' and i.del = 1
+    order by i.area
+  </select>
+</mapper>

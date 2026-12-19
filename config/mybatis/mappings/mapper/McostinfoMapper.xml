@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.McostinfoMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.Mcostinfo" >
+        <id column="Id" property="id" jdbcType="INTEGER" />
+        <result column="ProductId" property="productid" jdbcType="INTEGER" />
+        <result column="Unit" property="unit" jdbcType="INTEGER" />
+        <result column="ProductAttr1" property="productattr1" jdbcType="INTEGER" />
+        <result column="ProductAttr2" property="productattr2" jdbcType="INTEGER" />
+        <result column="CommUnitAttr" property="communitattr" jdbcType="NVARCHAR" />
+        <result column="CKID" property="ckid" jdbcType="INTEGER" />
+        <result column="KuinListId" property="kuinlistid" jdbcType="INTEGER" />
+        <result column="KuId" property="kuid" jdbcType="INTEGER" />
+        <result column="CostType" property="costtype" jdbcType="INTEGER" />
+        <result column="Date1" property="date1" jdbcType="TIMESTAMP" />
+        <result column="Date2" property="date2" jdbcType="TIMESTAMP" />
+        <result column="IsLocked" property="islocked" jdbcType="BIT" />
+        <result column="CurrPrice" property="currprice" jdbcType="DECIMAL" />
+        <result column="StockNum" property="stocknum" jdbcType="DECIMAL" />
+        <result column="OnWayNum" property="onwaynum" jdbcType="DECIMAL" />
+        <result column="CurrNum" property="currnum" jdbcType="DECIMAL" />
+        <result column="CurrMoney" property="currmoney" jdbcType="DECIMAL" />
+        <result column="Curr_Material_M" property="currMaterialM" jdbcType="DECIMAL" />
+        <result column="Curr_Material_W" property="currMaterialW" jdbcType="DECIMAL" />
+        <result column="Curr_Labor_C" property="currLaborC" jdbcType="DECIMAL" />
+        <result column="Curr_Labor_H" property="currLaborH" jdbcType="DECIMAL" />
+        <result column="Curr_Outlay_W" property="currOutlayW" jdbcType="DECIMAL" />
+        <result column="Curr_Outlay_D" property="currOutlayD" jdbcType="DECIMAL" />
+        <result column="Curr_Outlay_O" property="currOutlayO" jdbcType="DECIMAL" />
+        <result column="LogCount" property="logcount" jdbcType="INTEGER" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        Id, ProductId, Unit, ProductAttr1, ProductAttr2, CommUnitAttr, CKID, KuinListId, 
+        KuId, CostType, Date1, Date2, IsLocked, CurrPrice, StockNum, OnWayNum, CurrNum, CurrMoney, 
+        Curr_Material_M, Curr_Material_W, Curr_Labor_C, Curr_Labor_H, Curr_Outlay_W, Curr_Outlay_D, 
+        Curr_Outlay_O, LogCount
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from MCostInfo
+        where Id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from MCostInfo
+        where Id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Mcostinfo" useGeneratedKeys="true" keyProperty="id" >
+        insert into MCostInfo (ProductId, Unit,
+            ProductAttr1, ProductAttr2, CommUnitAttr, 
+            CKID, KuinListId, KuId, 
+            CostType, Date1, Date2, 
+            IsLocked, CurrPrice, StockNum, 
+            OnWayNum, CurrNum, CurrMoney, 
+            Curr_Material_M, Curr_Material_W, Curr_Labor_C, 
+            Curr_Labor_H, Curr_Outlay_W, Curr_Outlay_D, 
+            Curr_Outlay_O, LogCount)
+        values (#{productid,jdbcType=INTEGER}, #{unit,jdbcType=INTEGER},
+            #{productattr1,jdbcType=INTEGER}, #{productattr2,jdbcType=INTEGER}, #{communitattr,jdbcType=NVARCHAR}, 
+            #{ckid,jdbcType=INTEGER}, #{kuinlistid,jdbcType=INTEGER}, #{kuid,jdbcType=INTEGER}, 
+            #{costtype,jdbcType=INTEGER}, #{date1,jdbcType=TIMESTAMP}, #{date2,jdbcType=TIMESTAMP}, 
+            #{islocked,jdbcType=BIT}, #{currprice,jdbcType=DECIMAL}, #{stocknum,jdbcType=DECIMAL}, 
+            #{onwaynum,jdbcType=DECIMAL}, #{currnum,jdbcType=DECIMAL}, #{currmoney,jdbcType=DECIMAL}, 
+            #{currMaterialM,jdbcType=DECIMAL}, #{currMaterialW,jdbcType=DECIMAL}, #{currLaborC,jdbcType=DECIMAL}, 
+            #{currLaborH,jdbcType=DECIMAL}, #{currOutlayW,jdbcType=DECIMAL}, #{currOutlayD,jdbcType=DECIMAL}, 
+            #{currOutlayO,jdbcType=DECIMAL}, #{logcount,jdbcType=INTEGER})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.Mcostinfo" >
+        insert into MCostInfo
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                Id,
+            </if>
+            <if test="productid != null" >
+                ProductId,
+            </if>
+            <if test="unit != null" >
+                Unit,
+            </if>
+            <if test="productattr1 != null" >
+                ProductAttr1,
+            </if>
+            <if test="productattr2 != null" >
+                ProductAttr2,
+            </if>
+            <if test="communitattr != null" >
+                CommUnitAttr,
+            </if>
+            <if test="ckid != null" >
+                CKID,
+            </if>
+            <if test="kuinlistid != null" >
+                KuinListId,
+            </if>
+            <if test="kuid != null" >
+                KuId,
+            </if>
+            <if test="costtype != null" >
+                CostType,
+            </if>
+            <if test="date1 != null" >
+                Date1,
+            </if>
+            <if test="date2 != null" >
+                Date2,
+            </if>
+            <if test="islocked != null" >
+                IsLocked,
+            </if>
+            <if test="currprice != null" >
+                CurrPrice,
+            </if>
+            <if test="stocknum != null" >
+                StockNum,
+            </if>
+            <if test="onwaynum != null" >
+                OnWayNum,
+            </if>
+            <if test="currnum != null" >
+                CurrNum,
+            </if>
+            <if test="currmoney != null" >
+                CurrMoney,
+            </if>
+            <if test="currMaterialM != null" >
+                Curr_Material_M,
+            </if>
+            <if test="currMaterialW != null" >
+                Curr_Material_W,
+            </if>
+            <if test="currLaborC != null" >
+                Curr_Labor_C,
+            </if>
+            <if test="currLaborH != null" >
+                Curr_Labor_H,
+            </if>
+            <if test="currOutlayW != null" >
+                Curr_Outlay_W,
+            </if>
+            <if test="currOutlayD != null" >
+                Curr_Outlay_D,
+            </if>
+            <if test="currOutlayO != null" >
+                Curr_Outlay_O,
+            </if>
+            <if test="logcount != null" >
+                LogCount,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="productid != null" >
+                #{productid,jdbcType=INTEGER},
+            </if>
+            <if test="unit != null" >
+                #{unit,jdbcType=INTEGER},
+            </if>
+            <if test="productattr1 != null" >
+                #{productattr1,jdbcType=INTEGER},
+            </if>
+            <if test="productattr2 != null" >
+                #{productattr2,jdbcType=INTEGER},
+            </if>
+            <if test="communitattr != null" >
+                #{communitattr,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckid != null" >
+                #{ckid,jdbcType=INTEGER},
+            </if>
+            <if test="kuinlistid != null" >
+                #{kuinlistid,jdbcType=INTEGER},
+            </if>
+            <if test="kuid != null" >
+                #{kuid,jdbcType=INTEGER},
+            </if>
+            <if test="costtype != null" >
+                #{costtype,jdbcType=INTEGER},
+            </if>
+            <if test="date1 != null" >
+                #{date1,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date2 != null" >
+                #{date2,jdbcType=TIMESTAMP},
+            </if>
+            <if test="islocked != null" >
+                #{islocked,jdbcType=BIT},
+            </if>
+            <if test="currprice != null" >
+                #{currprice,jdbcType=DECIMAL},
+            </if>
+            <if test="stocknum != null" >
+                #{stocknum,jdbcType=DECIMAL},
+            </if>
+            <if test="onwaynum != null" >
+                #{onwaynum,jdbcType=DECIMAL},
+            </if>
+            <if test="currnum != null" >
+                #{currnum,jdbcType=DECIMAL},
+            </if>
+            <if test="currmoney != null" >
+                #{currmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="currMaterialM != null" >
+                #{currMaterialM,jdbcType=DECIMAL},
+            </if>
+            <if test="currMaterialW != null" >
+                #{currMaterialW,jdbcType=DECIMAL},
+            </if>
+            <if test="currLaborC != null" >
+                #{currLaborC,jdbcType=DECIMAL},
+            </if>
+            <if test="currLaborH != null" >
+                #{currLaborH,jdbcType=DECIMAL},
+            </if>
+            <if test="currOutlayW != null" >
+                #{currOutlayW,jdbcType=DECIMAL},
+            </if>
+            <if test="currOutlayD != null" >
+                #{currOutlayD,jdbcType=DECIMAL},
+            </if>
+            <if test="currOutlayO != null" >
+                #{currOutlayO,jdbcType=DECIMAL},
+            </if>
+            <if test="logcount != null" >
+                #{logcount,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.Mcostinfo" >
+        update MCostInfo
+        <set >
+            <if test="productid != null" >
+                ProductId = #{productid,jdbcType=INTEGER},
+            </if>
+            <if test="unit != null" >
+                Unit = #{unit,jdbcType=INTEGER},
+            </if>
+            <if test="productattr1 != null" >
+                ProductAttr1 = #{productattr1,jdbcType=INTEGER},
+            </if>
+            <if test="productattr2 != null" >
+                ProductAttr2 = #{productattr2,jdbcType=INTEGER},
+            </if>
+            <if test="communitattr != null" >
+                CommUnitAttr = #{communitattr,jdbcType=NVARCHAR},
+            </if>
+            <if test="ckid != null" >
+                CKID = #{ckid,jdbcType=INTEGER},
+            </if>
+            <if test="kuinlistid != null" >
+                KuinListId = #{kuinlistid,jdbcType=INTEGER},
+            </if>
+            <if test="kuid != null" >
+                KuId = #{kuid,jdbcType=INTEGER},
+            </if>
+            <if test="costtype != null" >
+                CostType = #{costtype,jdbcType=INTEGER},
+            </if>
+            <if test="date1 != null" >
+                Date1 = #{date1,jdbcType=TIMESTAMP},
+            </if>
+            <if test="date2 != null" >
+                Date2 = #{date2,jdbcType=TIMESTAMP},
+            </if>
+            <if test="islocked != null" >
+                IsLocked = #{islocked,jdbcType=BIT},
+            </if>
+            <if test="currprice != null" >
+                CurrPrice = #{currprice,jdbcType=DECIMAL},
+            </if>
+            <if test="stocknum != null" >
+                StockNum = #{stocknum,jdbcType=DECIMAL},
+            </if>
+            <if test="onwaynum != null" >
+                OnWayNum = #{onwaynum,jdbcType=DECIMAL},
+            </if>
+            <if test="currnum != null" >
+                CurrNum = #{currnum,jdbcType=DECIMAL},
+            </if>
+            <if test="currmoney != null" >
+                CurrMoney = #{currmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="currMaterialM != null" >
+                Curr_Material_M = #{currMaterialM,jdbcType=DECIMAL},
+            </if>
+            <if test="currMaterialW != null" >
+                Curr_Material_W = #{currMaterialW,jdbcType=DECIMAL},
+            </if>
+            <if test="currLaborC != null" >
+                Curr_Labor_C = #{currLaborC,jdbcType=DECIMAL},
+            </if>
+            <if test="currLaborH != null" >
+                Curr_Labor_H = #{currLaborH,jdbcType=DECIMAL},
+            </if>
+            <if test="currOutlayW != null" >
+                Curr_Outlay_W = #{currOutlayW,jdbcType=DECIMAL},
+            </if>
+            <if test="currOutlayD != null" >
+                Curr_Outlay_D = #{currOutlayD,jdbcType=DECIMAL},
+            </if>
+            <if test="currOutlayO != null" >
+                Curr_Outlay_O = #{currOutlayO,jdbcType=DECIMAL},
+            </if>
+            <if test="logcount != null" >
+                LogCount = #{logcount,jdbcType=INTEGER},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.Mcostinfo" >
+        update MCostInfo
+        set ProductId = #{productid,jdbcType=INTEGER},
+            Unit = #{unit,jdbcType=INTEGER},
+            ProductAttr1 = #{productattr1,jdbcType=INTEGER},
+            ProductAttr2 = #{productattr2,jdbcType=INTEGER},
+            CommUnitAttr = #{communitattr,jdbcType=NVARCHAR},
+            CKID = #{ckid,jdbcType=INTEGER},
+            KuinListId = #{kuinlistid,jdbcType=INTEGER},
+            KuId = #{kuid,jdbcType=INTEGER},
+            CostType = #{costtype,jdbcType=INTEGER},
+            Date1 = #{date1,jdbcType=TIMESTAMP},
+            Date2 = #{date2,jdbcType=TIMESTAMP},
+            IsLocked = #{islocked,jdbcType=BIT},
+            CurrPrice = #{currprice,jdbcType=DECIMAL},
+            StockNum = #{stocknum,jdbcType=DECIMAL},
+            OnWayNum = #{onwaynum,jdbcType=DECIMAL},
+            CurrNum = #{currnum,jdbcType=DECIMAL},
+            CurrMoney = #{currmoney,jdbcType=DECIMAL},
+            Curr_Material_M = #{currMaterialM,jdbcType=DECIMAL},
+            Curr_Material_W = #{currMaterialW,jdbcType=DECIMAL},
+            Curr_Labor_C = #{currLaborC,jdbcType=DECIMAL},
+            Curr_Labor_H = #{currLaborH,jdbcType=DECIMAL},
+            Curr_Outlay_W = #{currOutlayW,jdbcType=DECIMAL},
+            Curr_Outlay_D = #{currOutlayD,jdbcType=DECIMAL},
+            Curr_Outlay_O = #{currOutlayO,jdbcType=DECIMAL},
+            LogCount = #{logcount,jdbcType=INTEGER}
+        where Id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdPassMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdPass" >
+        <id column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="pass_no" property="passNo" jdbcType="NVARCHAR" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="head_no" property="headNo" jdbcType="NVARCHAR" />
+        <result column="back_no" property="backNo" jdbcType="NVARCHAR" />
+        <result column="customer" property="customer" jdbcType="NVARCHAR" />
+        <result column="reason" property="reason" jdbcType="NVARCHAR" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="status" property="status" jdbcType="NVARCHAR" />
+        <result column="jffs" property="jffs" jdbcType="NVARCHAR" />
+        <result column="con_no" property="conNo" jdbcType="NVARCHAR" />
+        <result column="dept" property="dept" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="prt" property="prt" jdbcType="INTEGER" />
+        <result column="prt_info" property="prtInfo" jdbcType="NVARCHAR" />
+        <result column="create_user" property="createUser" jdbcType="NVARCHAR" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        ord, version, pass_no, head_no, back_no, customer, reason, remark, status, jffs, con_no, dept, del,
+        prt, prt_info, create_user, create_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_pass
+        where ord = #{ord,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_pass
+        where ord = #{ord,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdPass" keyProperty="ord" useGeneratedKeys="true">
+        insert into sd_pass (pass_no, head_no,
+            back_no, customer, reason, 
+            remark, status, jffs, con_no,
+            dept, del, version, prt,
+            prt_info, create_user, create_date
+            )
+        values (#{passNo,jdbcType=NVARCHAR}, #{headNo,jdbcType=NVARCHAR},
+            #{backNo,jdbcType=NVARCHAR}, #{customer,jdbcType=NVARCHAR}, #{reason,jdbcType=NVARCHAR}, 
+            #{remark,jdbcType=NVARCHAR}, #{status,jdbcType=NVARCHAR}, #{jffs,jdbcType=NVARCHAR}, #{conNo,jdbcType=NVARCHAR},
+            #{dept,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER}, #{version,jdbcType=INTEGER}, #{prt,jdbcType=INTEGER},
+            #{prtInfo,jdbcType=NVARCHAR}, #{createUser,jdbcType=NVARCHAR}, #{createDate,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdPass" >
+        insert into sd_pass
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="passNo != null" >
+                pass_no,
+            </if>
+            <if test="headNo != null" >
+                head_no,
+            </if>
+            <if test="backNo != null" >
+                back_no,
+            </if>
+            <if test="customer != null" >
+                customer,
+            </if>
+            <if test="reason != null" >
+                reason,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="jffs != null" >
+                jffs,
+            </if>
+            <if test="conNo != null" >
+                con_no,
+            </if>
+            <if test="dept != null" >
+                dept,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="prt != null" >
+                prt,
+            </if>
+            <if test="prtInfo != null" >
+                prt_info,
+            </if>
+            <if test="createUser != null" >
+                create_user,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="passNo != null" >
+                #{passNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="headNo != null" >
+                #{headNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="backNo != null" >
+                #{backNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="customer != null" >
+                #{customer,jdbcType=NVARCHAR},
+            </if>
+            <if test="reason != null" >
+                #{reason,jdbcType=NVARCHAR},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=NVARCHAR},
+            </if>
+            <if test="jffs != null" >
+                #{jffs,jdbcType=NVARCHAR},
+            </if>
+            <if test="conNo != null" >
+                #{conNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="dept != null" >
+                #{dept,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="prt != null" >
+                #{prt,jdbcType=INTEGER},
+            </if>
+            <if test="prtInfo != null" >
+                #{prtInfo,jdbcType=NVARCHAR},
+            </if>
+            <if test="createUser != null" >
+                #{createUser,jdbcType=NVARCHAR},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdPass" >
+        update sd_pass
+        <set >
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="passNo != null" >
+                pass_no = #{passNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="headNo != null" >
+                head_no = #{headNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="backNo != null" >
+                back_no = #{backNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="customer != null" >
+                customer = #{customer,jdbcType=NVARCHAR},
+            </if>
+            <if test="reason != null" >
+                reason = #{reason,jdbcType=NVARCHAR},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=NVARCHAR},
+            </if>
+            <if test="jffs != null" >
+                jffs = #{jffs,jdbcType=NVARCHAR},
+            </if>
+            <if test="conNo != null" >
+                con_no = #{conNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="dept != null" >
+                dept = #{dept,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="prt != null" >
+                prt = #{prt,jdbcType=INTEGER},
+            </if>
+            <if test="prtInfo != null" >
+                prt_info = #{prtInfo,jdbcType=NVARCHAR},
+            </if>
+            <if test="createUser != null" >
+                create_user = #{createUser,jdbcType=NVARCHAR},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where ord = #{ord,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdPass" >
+        update sd_pass
+        set pass_no = #{passNo,jdbcType=NVARCHAR},
+            head_no = #{headNo,jdbcType=NVARCHAR},
+            back_no = #{backNo,jdbcType=NVARCHAR},
+            customer = #{customer,jdbcType=NVARCHAR},
+            reason = #{reason,jdbcType=NVARCHAR},
+            remark = #{remark,jdbcType=NVARCHAR},
+            status = #{status,jdbcType=NVARCHAR},
+            jffs = #{jffs,jdbcType=NVARCHAR},
+            con_no = #{conNo,jdbcType=NVARCHAR},
+            dept = #{dept,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            prt = #{prt,jdbcType=INTEGER},
+            prt_info = #{prtInfo,jdbcType=NVARCHAR},
+            create_user = #{createUser,jdbcType=NVARCHAR},
+            create_date = #{createDate,jdbcType=TIMESTAMP}
+        where ord = #{ord,jdbcType=INTEGER}
+    </update>
+</mapper>

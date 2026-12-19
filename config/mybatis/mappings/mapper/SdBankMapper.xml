@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdBankMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdBank" >
+        <result column="id" property="id" jdbcType="INTEGER" />
+        <result column="account" property="account" jdbcType="INTEGER" />
+        <result column="name" property="name" jdbcType="NVARCHAR" />
+        <result column="type1" property="type1" jdbcType="INTEGER" />
+        <result column="sort" property="sort" jdbcType="INTEGER" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdBank" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_bank ( account, name, 
+            type1, sort, del)
+        values ( #{account,jdbcType=INTEGER}, #{name,jdbcType=NVARCHAR}, 
+            #{type1,jdbcType=INTEGER}, #{sort,jdbcType=INTEGER}, #{del,jdbcType=INTEGER})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdBank" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_bank
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="account != null" >
+                account,
+            </if>
+            <if test="name != null" >
+                name,
+            </if>
+            <if test="type1 != null" >
+                type1,
+            </if>
+            <if test="sort != null" >
+                sort,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="account != null" >
+                #{account,jdbcType=INTEGER},
+            </if>
+            <if test="name != null" >
+                #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="type1 != null" >
+                #{type1,jdbcType=INTEGER},
+            </if>
+            <if test="sort != null" >
+                #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+</mapper>

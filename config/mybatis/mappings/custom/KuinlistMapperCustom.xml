@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.KuinlistMapperCustom">
+
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.Kuinlist">
+		<result column="id" property="id" jdbcType="INTEGER" />
+    <result column="ord" property="ord" jdbcType="INTEGER" />
+    <result column="price1" property="price1" jdbcType="DECIMAL" />
+    <result column="price2" property="price2" jdbcType="DECIMAL" />
+    <result column="num1" property="num1" jdbcType="DECIMAL" />
+    <result column="num2" property="num2" jdbcType="DECIMAL" />
+    <result column="money1" property="money1" jdbcType="DECIMAL" />
+    <result column="money2" property="money2" jdbcType="DECIMAL" />
+    <result column="priceMonth" property="pricemonth" jdbcType="DECIMAL" />
+    <result column="basePrice" property="baseprice" jdbcType="DECIMAL" />
+    <result column="baseMoney" property="basemoney" jdbcType="DECIMAL" />
+    <result column="kuin" property="kuin" jdbcType="INTEGER" />
+    <result column="ku" property="ku" jdbcType="INTEGER" />
+    <result column="caigou" property="caigou" jdbcType="INTEGER" />
+    <result column="sort" property="sort" jdbcType="INTEGER" />
+    <result column="dateadd" property="dateadd" jdbcType="TIMESTAMP" />
+    <result column="date7" property="date7" jdbcType="TIMESTAMP" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="addcate" property="addcate" jdbcType="INTEGER" />
+    <result column="bz" property="bz" jdbcType="INTEGER" />
+    <result column="js" property="js" jdbcType="NVARCHAR" />
+    <result column="unit" property="unit" jdbcType="INTEGER" />
+    <result column="commUnitAttr" property="communitattr" jdbcType="NVARCHAR" />
+    <result column="intro" property="intro" jdbcType="NVARCHAR" />
+    <result column="ph" property="ph" jdbcType="NVARCHAR" />
+    <result column="xlh" property="xlh" jdbcType="LONGNVARCHAR" />
+    <result column="datesc" property="datesc" jdbcType="TIMESTAMP" />
+    <result column="dateyx" property="dateyx" jdbcType="TIMESTAMP" />
+    <result column="company" property="company" jdbcType="INTEGER" />
+    <result column="caigoulist" property="caigoulist" jdbcType="INTEGER" />
+    <result column="sort1" property="sort1" jdbcType="INTEGER" />
+    <result column="mxpx" property="mxpx" jdbcType="INTEGER" />
+    <result column="zdy1" property="zdy1" jdbcType="NVARCHAR" />
+    <result column="zdy2" property="zdy2" jdbcType="NVARCHAR" />
+    <result column="zdy3" property="zdy3" jdbcType="NVARCHAR" />
+    <result column="zdy4" property="zdy4" jdbcType="NVARCHAR" />
+    <result column="zdy5" property="zdy5" jdbcType="INTEGER" />
+    <result column="zdy6" property="zdy6" jdbcType="INTEGER" />
+    <result column="date2" property="date2" jdbcType="TIMESTAMP" />
+    <result column="QTLID" property="qtlid" jdbcType="INTEGER" />
+    <result column="BFID" property="bfid" jdbcType="INTEGER" />
+    <result column="MOrderID" property="morderid" jdbcType="INTEGER" />
+    <result column="M2_QTLID" property="m2Qtlid" jdbcType="INTEGER" />
+    <result column="M2_BFID" property="m2Bfid" jdbcType="INTEGER" />
+    <result column="M2_OrderID" property="m2Orderid" jdbcType="INTEGER" />
+    <result column="JoinDBListID" property="joindblistid" jdbcType="INTEGER" />
+    <result column="kuoutlist2" property="kuoutlist2" jdbcType="INTEGER" />
+    <result column="caigoulist2" property="caigoulist2" jdbcType="INTEGER" />
+    <result column="StoreCode" property="storecode" jdbcType="VARCHAR" />
+    <result column="CaigouQCList" property="caigouqclist" jdbcType="INTEGER" />
+    <result column="CaigouQC" property="caigouqc" jdbcType="INTEGER" />
+    <result column="kuinlist" property="kuinlist" jdbcType="INTEGER" />
+	</resultMap>
+
+  <!-- 批量更新第一种方法，通过接收传进来的参数list进行循环着组装sql -->
+  <update id="batchUpdate" parameterType="java.util.List">
+    <!-- 接收list参数，循环着组装sql语句，注意for循环的写法
+         separator=";" 代表着每次循环完，在sql后面放一个分号
+         item="cus" 循环List的每条的结果集
+         collection="list" list 即为 map传过来的参数key -->
+    <foreach collection="list" separator=";" item="cost">
+      update kuinlist set price1 = #{cost.cost}, price2 = #{cost.cost}, money1 = #{cost.cost}, money2 = #{cost.cost} , sysbz = #{cost.sysbz} where ord = #{cost.ord} and price1 = #{cost.yprice};
+      update ku set price1 = #{cost.cost}, money1 = #{cost.cost}, sysbz = #{cost.sysbz} where ord = #{cost.ord} and price1 = #{cost.yprice};
+      update kuoutlist2 set price1 = #{cost.cost}, money1 = #{cost.cost}, sysbz = #{cost.sysbz} where ord = #{cost.ord} and price1 = #{cost.yprice};
+    </foreach>
+  </update>
+
+  <update id="batchUpdateCost" parameterType="java.util.List">
+    <!-- 接收list参数，循环着组装sql语句，注意for循环的写法
+         separator=";" 代表着每次循环完，在sql后面放一个分号
+         item="cus" 循环List的每条的结果集
+         collection="list" list 即为 map传过来的参数key
+         update sd_contract set sz_money = #{cost.cost}, sysbz = sysbz + '##'+ #{cost.sysbz} where contract_no = #{cost.contractNo};
+         -->
+    <foreach collection="list" separator=";" item="cost">
+      update kuinlist set price1 = #{cost.cost}, price2 = #{cost.cost}, money1 = #{cost.cost}, money2 = #{cost.cost} , sysbz = #{cost.sysbz} where convert(nvarchar, xlh) = #{cost.contractNo} and price1 = #{cost.yprice};
+      update ku set price1 = #{cost.cost}, money1 = #{cost.cost}, sysbz = #{cost.sysbz} where xlh = #{cost.contractNo} and price1 = #{cost.yprice};
+      update kuoutlist2 set price1 = #{cost.cost}, money1 = #{cost.cost}, sysbz = #{cost.sysbz} where xlh = #{cost.contractNo} and price1 = #{cost.yprice};
+      update sd_contract set sz_money = #{cost.cost}, sysbz = #{cost.sysbz} where contract_no = #{cost.contractNo}
+    </foreach>
+  </update>
+
+  <!--根据车型编号、入库方式，查询该车型入库数量-->
+  <select id="selectByInitCost" parameterType="java.util.Map" resultType="java.util.Map">
+		select l.ord,t.name carType, count(*) sysCount from kuinlist l
+    left join sd_car_type t on t.ord = l.ord
+    where l.sort = #{sort} and price1 = #{yprice} and l.del = 1
+    group by l.ord, t.name
+    order by l.ord
+	</select>
+
+  <!--根据车型编号、入库方式、备注信息，查询该车型入库成本-->
+  <select id="selectPriceByParam" parameterType="java.util.Map" resultType="java.util.Map">
+     select price1 cost, ord from kuinlist where ord = #{ord} and sort = #{sort} and sysbz = #{sysbz} and del = 1 group by price1,ord
+  </select>
+
+  <!-- 根据序列号查询是否有重复的数据 -->
+	<select id="selectCountByXlh" parameterType="string" resultType="int">
+		select count(id) from kuinlist where del = 1 and  convert(nvarchar(50),xlh) = #{xlh}
+	</select>
+
+	<insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.zhl.oa.model.Kuinlist">
+		insert into kuinlist (ord, price1,
+			price2, num1, num2,
+			money1, money2, priceMonth,
+			basePrice, baseMoney, kuin,
+			ku, caigou, sort,
+			dateadd, date7, del,
+			addcate, bz, js,
+			unit, commUnitAttr, intro,
+			ph, xlh, datesc,
+			dateyx, company, caigoulist,
+			sort1, mxpx, zdy1,
+			zdy2, zdy3, zdy4,
+			zdy5, zdy6, date2,
+			QTLID, BFID, MOrderID,
+			M2_QTLID, M2_BFID, M2_OrderID,
+			JoinDBListID, kuoutlist2, caigoulist2,
+			StoreCode, CaigouQCList, CaigouQC,
+			kuinlist)
+		values 
+			(#{ord,jdbcType=INTEGER}, #{price1,jdbcType=NVARCHAR},
+				#{price2,jdbcType=NVARCHAR}, #{num1,jdbcType=DECIMAL}, #{num2,jdbcType=DECIMAL},
+				#{money1,jdbcType=DECIMAL}, #{money2,jdbcType=DECIMAL}, #{pricemonth,jdbcType=DECIMAL},
+				#{baseprice,jdbcType=DECIMAL}, #{basemoney,jdbcType=DECIMAL}, #{kuin,jdbcType=INTEGER},
+				#{ku,jdbcType=INTEGER}, #{caigou,jdbcType=INTEGER}, #{sort,jdbcType=INTEGER},
+				#{dateadd,jdbcType=TIMESTAMP}, #{date7,jdbcType=TIMESTAMP}, #{del,jdbcType=INTEGER},
+				#{addcate,jdbcType=INTEGER}, #{bz,jdbcType=INTEGER}, #{js,jdbcType=NVARCHAR},
+				#{unit,jdbcType=INTEGER}, #{communitattr,jdbcType=NVARCHAR}, #{intro,jdbcType=NVARCHAR},
+				#{ph,jdbcType=NVARCHAR}, #{xlh,jdbcType=LONGNVARCHAR}, #{datesc,jdbcType=TIMESTAMP},
+				#{dateyx,jdbcType=TIMESTAMP}, #{company,jdbcType=INTEGER}, #{caigoulist,jdbcType=INTEGER},
+				#{sort1,jdbcType=INTEGER}, #{mxpx,jdbcType=INTEGER}, #{zdy1,jdbcType=NVARCHAR},
+				#{zdy2,jdbcType=NVARCHAR}, #{zdy3,jdbcType=NVARCHAR}, #{zdy4,jdbcType=NVARCHAR},
+				#{zdy5,jdbcType=INTEGER}, #{zdy6,jdbcType=INTEGER}, #{date2,jdbcType=TIMESTAMP},
+				#{qtlid,jdbcType=INTEGER}, #{bfid,jdbcType=INTEGER}, #{morderid,jdbcType=INTEGER},
+				#{m2Qtlid,jdbcType=INTEGER}, #{m2Bfid,jdbcType=INTEGER}, #{m2Orderid,jdbcType=INTEGER},
+				#{joindblistid,jdbcType=INTEGER}, #{kuoutlist2,jdbcType=INTEGER}, #{caigoulist2,jdbcType=INTEGER},
+				#{storecode,jdbcType=VARCHAR}, #{caigouqclist,jdbcType=INTEGER}, #{caigouqc,jdbcType=INTEGER},
+				#{kuinlist,jdbcType=INTEGER}
+			)
+	</insert>
+
+  <select id="selectByPk" parameterType="integer" resultMap="BaseResultMap">
+    select kuin, date7 from kuinlist where id = #{ord} and del = 1
+  </select>
+</mapper>

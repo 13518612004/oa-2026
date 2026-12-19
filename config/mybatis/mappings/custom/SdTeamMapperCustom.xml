@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdTeamMapperCustom">
+
+	<!-- 查询所有班组 -->
+	<select id="selectAll" resultType="com.zhl.oa.model.SdTeam" >
+		select * from sd_team where del = 1 order by sort asc
+	</select>
+
+	<select id="selectTeams" resultType="com.zhl.oa.model.SdTeam" >
+		select id, name from sd_team where del = 1 order by sort asc
+	</select>
+
+	<select id="selectTeamForZj" resultType="com.zhl.oa.model.SdTeam">
+		select id, left(name, 4) name from sd_team where del = 1 and gate2 > 0 order by gate2
+	</select>
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdContractBgMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdContractBgCustom">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="contract_id" property="contractId" jdbcType="INTEGER"/>
+    <result column="cont_list_id" property="contListId" jdbcType="INTEGER"/>
+    <result column="type" property="type" jdbcType="INTEGER"/>
+    <result column="fqr" property="fqr" jdbcType="NVARCHAR"/>
+    <result column="xsnq" property="xsnq" jdbcType="NVARCHAR"/>
+    <result column="xszj" property="xszj" jdbcType="NVARCHAR"/>
+    <result column="zjl" property="zjl" jdbcType="NVARCHAR"/>
+    <result column="ggry" property="ggry" jdbcType="NVARCHAR"/>
+    <result column="scry" property="scry" jdbcType="NVARCHAR"/>
+    <result column="sqdate" property="sqdate" jdbcType="TIMESTAMP"/>
+    <result column="tgdate" property="tgdate" jdbcType="TIMESTAMP"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, contract_id, cont_list_id, type, fqr, xsnq, xszj, zjl, ggry, scry, sqdate, tgdate
+    </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+    select
+    <include refid="Base_Column_List"/>
+    from sd_contract_bg
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <!-- 根据合同明细id和临时版本号查询 -->
+  <select id="selectByConLIdAndVer" parameterType="com.zhl.oa.model.SdContractBgCustom" resultType="com.zhl.oa.model.SdContractBgCustom">
+    select * from sd_contract_bg
+     <where>
+       <if test="contListId != null and contListId != ''">cont_list_id = #{contListId}</if>
+       <if test="version != null and version != ''">and version = #{version}</if>
+     </where>
+  </select>
+
+</mapper>

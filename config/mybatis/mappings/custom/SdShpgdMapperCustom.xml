@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdShpgdMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdShpgdCustom"
+             extends="com.zhl.oa.mapper.SdShpgdMapper.BaseResultMap">
+    <result column="create_user" property="createUser" jdbcType="NVARCHAR" />
+    <result column="contract_no" property="contractNo" jdbcType="NVARCHAR" />
+    <result column="ps_no" property="psNo" jdbcType="NVARCHAR" />
+    <result column="address" property="address" jdbcType="NVARCHAR" />
+    <result column="ggxx" property="ggxx" jdbcType="NVARCHAR" />
+    <result column="gcys" property="gcys" jdbcType="NVARCHAR" />
+    <result column="cxys" property="cxys" jdbcType="NVARCHAR" />
+    <result column="dlys" property="dlys" jdbcType="NVARCHAR" />
+  </resultMap>
+
+  <select id="selectByPostId" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_shpgd where post_id = #{postId}
+  </select>
+
+  <select id="selectPgdByPostId" parameterType="int" resultMap="BaseResultMap">
+    select p.ggxx, o1.pname gcys, o2.pname cxys, o3.pname dlys, s.*, g.name create_user, p.contract_no ,p.ps_no, p.address from sd_shpgd s
+      inner join gate g on g.ord = s.create_uid
+      inner join sd_post_sale p on p.id = s.post_id
+      left join sd_option o1 on o1.id = p.gcys
+      left join sd_option o2 on o2.id = p.cxys
+      left join sd_option o3 on o3.id = p.dlys
+    where post_id = #{postId}
+  </select>
+
+  <select id="selectPgdById" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_shpgd where id = #{id}
+  </select>
+
+</mapper>

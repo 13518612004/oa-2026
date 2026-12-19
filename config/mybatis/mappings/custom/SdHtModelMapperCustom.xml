@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdHtModelMapperCustom" >
+
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.SdHtModelCustom" >
+    <id column="id" property="id" jdbcType="INTEGER" />
+    <result column="hid" property="hid" jdbcType="INTEGER" />
+    <result column="fid" property="fid" jdbcType="INTEGER" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="bz" property="bz" jdbcType="NVARCHAR" />
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+	</resultMap>
+
+  <select id="selectByHid" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_ht_model where hid = #{hid}
+  </select>
+</mapper>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdUnitPayMapperCustom">
+
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.SdUnitPayCustom">
+		<id column="id" property="id" jdbcType="INTEGER" />
+		<result column="type_id" property="typeId" jdbcType="INTEGER" />
+		<result column="process_id" property="processId" jdbcType="INTEGER" />
+		<result column="unit_pay" property="unitPay" jdbcType="DECIMAL" />
+		<result column="remark" property="remark" jdbcType="NVARCHAR" />
+		<result column="del" property="del" jdbcType="INTEGER" />
+		<result column="create_uid" property="createUid" jdbcType="INTEGER" />
+		<result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+		
+		<!-- 自定义 -->
+		<result column="con_id" property="conId" jdbcType="INTEGER" />
+		<result column="team_id" property="teamId" jdbcType="INTEGER" />
+	</resultMap>
+	
+	<sql id="Base_Column_List">
+		id, type_id, process_id, unit_pay, create_uid, create_date
+	</sql>
+	
+	<!-- 根据车型查询工序数量 -->
+	<select id="selectCountByCarType" parameterType="int" resultType="int">
+		select count(*) from sd_unit_pay where type_id = #{typeId} and del = 1
+	</select>
+
+  <!-- 根据id查询未删除的工序列表 -->
+	<select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+		select
+		<include refid="Base_Column_List" />
+		from sd_unit_pay
+		where id = #{id,jdbcType=INTEGER} and del = 1
+	</select>
+	
+	<!-- 根据合同id和五个工序（下料、龙门架制作、立柱制作、锁杆制作、蓬杆制作）id查询未登记的工序和工时费 -->
+	<select id="selectByContId" parameterType="int" resultMap="BaseResultMap">
+    select con.id as con_id, u.process_id, u.unit_pay, u.id, m.id team_id
+		from
+			sd_unit_pay u
+			left join sd_contract con on con.type_id = u.type_id
+			inner join sd_team m on m.process_id = u.process_id
+		where con.id = #{conId} and u.process_id  in (1,6,7,8,9,18) and u.process_id not in (
+			select process_id from sd_task where contract_id = #{conId} and process_id in (1,6,7,8,9,18) and del = 1
+			)
+	</select>
+</mapper>

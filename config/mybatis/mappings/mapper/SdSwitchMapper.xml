@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdSwitchMapper">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSwitch">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="contract_id" property="contractId" jdbcType="INTEGER"/>
+    <result column="old_area" property="oldArea" jdbcType="INTEGER"/>
+    <result column="new_area" property="newArea" jdbcType="INTEGER"/>
+    <result column="old_company" property="oldCompany" jdbcType="INTEGER"/>
+    <result column="new_company" property="newCompany" jdbcType="INTEGER"/>
+    <result column="old_person" property="oldPerson" jdbcType="INTEGER"/>
+    <result column="new_person" property="newPerson" jdbcType="INTEGER"/>
+    <result column="old_khmc" property="oldKhmc" jdbcType="NVARCHAR"/>
+    <result column="new_khmc" property="newKhmc" jdbcType="NVARCHAR"/>
+    <result column="old_tel" property="oldTel" jdbcType="NVARCHAR"/>
+    <result column="new_tel" property="newTel" jdbcType="NVARCHAR"/>
+    <result column="old_dj" property="oldDj" jdbcType="DECIMAL"/>
+    <result column="new_dj" property="newDj" jdbcType="DECIMAL"/>
+    <result column="old_fl" property="oldFl" jdbcType="NVARCHAR"/>
+    <result column="new_fl" property="newFl" jdbcType="NVARCHAR"/>
+    <result column="new_grfl" property="newGrfl" jdbcType="NVARCHAR"/>
+    <result column="old_grfl" property="oldGrfl" jdbcType="NVARCHAR"/>
+    <result column="old_yearmonth" property="oldYearmonth" jdbcType="NVARCHAR"/>
+    <result column="new_yearmonth" property="newYearmonth" jdbcType="NVARCHAR"/>
+    <result column="old_sale_uid" property="oldSaleUid" jdbcType="INTEGER"/>
+    <result column="new_sale_uid" property="newSaleUid" jdbcType="INTEGER"/>
+    <result column="last_tcstatus" property="lastTcstatus" jdbcType="INTEGER"/>
+    <result column="last_sales_status" property="lastSalesStatus" jdbcType="INTEGER"/>
+    <result column="bz" property="bz" jdbcType="NVARCHAR"/>
+    <result column="type" property="type" jdbcType="INTEGER"/>
+    <result column="status" property="status" jdbcType="INTEGER"/>
+    <result column="version" property="version" jdbcType="INTEGER"/>
+    <result column="sp_uid" property="spUid" jdbcType="INTEGER"/>
+    <result column="spbz" property="spbz" jdbcType="NVARCHAR"/>
+    <result column="sp_date" property="spDate" jdbcType="TIMESTAMP"/>
+    <result column="create_uid" property="createUid" jdbcType="INTEGER"/>
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP"/>
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER"/>
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, contract_id, old_area, new_area, old_company, new_company, old_person, new_person,
+        old_khmc, new_khmc, old_tel, new_tel, old_dj, new_dj, old_fl, new_fl, old_grfl, new_grfl, old_yearmonth,
+        new_yearmonth, old_sale_uid, new_sale_uid, last_tcstatus, last_sales_status, bz, type, status, version,
+        sp_uid, spbz, sp_date, create_uid, create_date, update_uid, update_date
+    </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+    select
+    <include refid="Base_Column_List"/>
+    from sd_switch
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from sd_switch
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+  <insert id="insert" parameterType="com.zhl.oa.model.SdSwitch" keyProperty="id" useGeneratedKeys="true">
+        insert into sd_switch (id, contract_id, old_area,
+            new_area, old_company, new_company,
+            old_person, new_person, old_khmc,
+            new_khmc, old_tel, new_tel,
+            old_dj, new_dj, old_fl,
+            new_fl,old_grfl, new_grfl, old_yearmonth, new_yearmonth,
+            old_sale_uid, new_sale_uid, last_tcstatus, last_sales_status
+            bz, type, status,
+            version, sp_uid, spbz,
+            sp_date, create_uid, create_date,
+            update_uid, update_date)
+        values (#{id,jdbcType=INTEGER}, #{contractId,jdbcType=INTEGER}, #{oldArea,jdbcType=INTEGER},
+            #{newArea,jdbcType=INTEGER}, #{oldCompany,jdbcType=INTEGER}, #{newCompany,jdbcType=INTEGER},
+            #{oldPerson,jdbcType=INTEGER}, #{newPerson,jdbcType=INTEGER}, #{oldKhmc,jdbcType=NVARCHAR},
+            #{newKhmc,jdbcType=NVARCHAR}, #{oldTel,jdbcType=NVARCHAR}, #{newTel,jdbcType=NVARCHAR},
+            #{oldDj,jdbcType=DECIMAL}, #{newDj,jdbcType=DECIMAL}, #{oldFl,jdbcType=NVARCHAR},
+            #{newFl,jdbcType=NVARCHAR}, #{oldGrfl,jdbcType=NVARCHAR}, #{newGrfl,jdbcType=NVARCHAR}, #{oldYearmonth,jdbcType=NVARCHAR}, #{newYearmonth,jdbcType=NVARCHAR},
+            #{oldSaleUid,jdbcType=INTEGER}, #{newSaleUid,jdbcType=INTEGER}, #{lastTcstatus,jdbcType=INTEGER},#{lastSalesStatus,jdbcType=INTEGER},
+            #{bz,jdbcType=NVARCHAR}, #{type,jdbcType=INTEGER}, #{status,jdbcType=INTEGER},
+            #{version,jdbcType=INTEGER}, #{spUid,jdbcType=INTEGER}, #{spbz,jdbcType=NVARCHAR},
+            #{spDate,jdbcType=TIMESTAMP}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP},
+            #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP})
+    </insert>
+
+  <insert id="insertSelective" parameterType="com.zhl.oa.model.SdSwitch" keyProperty="id" useGeneratedKeys="true">
+    insert into sd_switch
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="contractId != null">
+        contract_id,
+      </if>
+      <if test="oldArea != null">
+        old_area,
+      </if>
+      <if test="newArea != null">
+        new_area,
+      </if>
+      <if test="oldCompany != null">
+        old_company,
+      </if>
+      <if test="newCompany != null">
+        new_company,
+      </if>
+      <if test="oldPerson != null">
+        old_person,
+      </if>
+      <if test="newPerson != null">
+        new_person,
+      </if>
+      <if test="oldKhmc != null">
+        old_khmc,
+      </if>
+      <if test="newKhmc != null">
+        new_khmc,
+      </if>
+      <if test="oldTel != null">
+        old_tel,
+      </if>
+      <if test="newTel != null">
+        new_tel,
+      </if>
+      <if test="oldDj != null">
+        old_dj,
+      </if>
+      <if test="newDj != null">
+        new_dj,
+      </if>
+      <if test="oldFl != null">
+        old_fl,
+      </if>
+      <if test="newFl != null">
+        new_fl,
+      </if>
+      <if test="oldGrfl != null">
+        old_grfl,
+      </if>
+      <if test="newGrfl != null">
+        new_grfl,
+      </if>
+      <if test="oldYearmonth != null">
+        old_yearmonth,
+      </if>
+      <if test="newYearmonth != null">
+        new_yearmonth,
+      </if>
+      <if test="oldSaleUid != null">
+        old_sale_uid,
+      </if>
+      <if test="newSaleUid != null">
+        new_sale_uid,
+      </if>
+      <if test="lastTcstatus != null">
+        last_tcstatus,
+      </if>
+      <if test="lastSalesStatus != null">
+        last_sales_status,
+      </if>
+      <if test="bz != null">
+        bz,
+      </if>
+      <if test="type != null">
+        type,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="version != null">
+        version,
+      </if>
+      <if test="spUid != null">
+        sp_uid,
+      </if>
+      <if test="spbz != null">
+        spbz,
+      </if>
+      <if test="spDate != null">
+        sp_date,
+      </if>
+      <if test="createUid != null">
+        create_uid,
+      </if>
+      <if test="createDate != null">
+        create_date,
+      </if>
+      <if test="updateUid != null">
+        update_uid,
+      </if>
+      <if test="updateDate != null">
+        update_date,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="contractId != null">
+        #{contractId,jdbcType=INTEGER},
+      </if>
+      <if test="oldArea != null">
+        #{oldArea,jdbcType=INTEGER},
+      </if>
+      <if test="newArea != null">
+        #{newArea,jdbcType=INTEGER},
+      </if>
+      <if test="oldCompany != null">
+        #{oldCompany,jdbcType=INTEGER},
+      </if>
+      <if test="newCompany != null">
+        #{newCompany,jdbcType=INTEGER},
+      </if>
+      <if test="oldPerson != null">
+        #{oldPerson,jdbcType=INTEGER},
+      </if>
+      <if test="newPerson != null">
+        #{newPerson,jdbcType=INTEGER},
+      </if>
+      <if test="oldKhmc != null">
+        #{oldKhmc,jdbcType=NVARCHAR},
+      </if>
+      <if test="newKhmc != null">
+        #{newKhmc,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldTel != null">
+        #{oldTel,jdbcType=NVARCHAR},
+      </if>
+      <if test="newTel != null">
+        #{newTel,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldDj != null">
+        #{oldDj,jdbcType=DECIMAL},
+      </if>
+      <if test="newDj != null">
+        #{newDj,jdbcType=DECIMAL},
+      </if>
+      <if test="oldFl != null">
+        #{oldFl,jdbcType=NVARCHAR},
+      </if>
+      <if test="newFl != null">
+        #{newFl,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldGrfl != null">
+        #{oldGrfl,jdbcType=NVARCHAR},
+      </if>
+      <if test="newGrfl != null">
+        #{newGrfl,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldYearmonth != null">
+        #{oldYearmonth,jdbcType=NVARCHAR},
+      </if>
+      <if test="newYearmonth != null">
+        #{newYearmonth,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldSaleUid != null">
+        #{oldSaleUid,jdbcType=INTEGER},
+      </if>
+      <if test="newSaleUid != null">
+        #{newSaleUid,jdbcType=INTEGER},
+      </if>
+      <if test="lastTcstatus != null">
+        #{lastTcstatus,jdbcType=INTEGER},
+      </if>
+      <if test="lastSalesStatus != null">
+        #{lastSalesStatus,jdbcType=INTEGER},
+      </if>
+      <if test="bz != null">
+        #{bz,jdbcType=NVARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="version != null">
+        #{version,jdbcType=INTEGER},
+      </if>
+      <if test="spUid != null">
+        #{spUid,jdbcType=INTEGER},
+      </if>
+      <if test="spbz != null">
+        #{spbz,jdbcType=NVARCHAR},
+      </if>
+      <if test="spDate != null">
+        #{spDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUid != null">
+        #{createUid,jdbcType=INTEGER},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateUid != null">
+        #{updateUid,jdbcType=INTEGER},
+      </if>
+      <if test="updateDate != null">
+        #{updateDate,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdSwitch">
+    update sd_switch
+    <set>
+      <if test="contractId != null">
+        contract_id = #{contractId,jdbcType=INTEGER},
+      </if>
+      <if test="oldArea != null">
+        old_area = #{oldArea,jdbcType=INTEGER},
+      </if>
+      <if test="newArea != null">
+        new_area = #{newArea,jdbcType=INTEGER},
+      </if>
+      <if test="oldCompany != null">
+        old_company = #{oldCompany,jdbcType=INTEGER},
+      </if>
+      <if test="newCompany != null">
+        new_company = #{newCompany,jdbcType=INTEGER},
+      </if>
+      <if test="oldPerson != null">
+        old_person = #{oldPerson,jdbcType=INTEGER},
+      </if>
+      <if test="newPerson != null">
+        new_person = #{newPerson,jdbcType=INTEGER},
+      </if>
+      <if test="oldKhmc != null">
+        old_khmc = #{oldKhmc,jdbcType=NVARCHAR},
+      </if>
+      <if test="newKhmc != null">
+        new_khmc = #{newKhmc,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldTel != null">
+        old_tel = #{oldTel,jdbcType=NVARCHAR},
+      </if>
+      <if test="newTel != null">
+        new_tel = #{newTel,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldDj != null">
+        old_dj = #{oldDj,jdbcType=DECIMAL},
+      </if>
+      <if test="newDj != null">
+        new_dj = #{newDj,jdbcType=DECIMAL},
+      </if>
+      <if test="oldFl != null">
+        old_fl = #{oldFl,jdbcType=NVARCHAR},
+      </if>
+      <if test="newFl != null">
+        new_fl = #{newFl,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldYearmonth != null">
+        old_yearmonth = #{oldYearmonth,jdbcType=NVARCHAR},
+      </if>
+      <if test="newYearmonth != null">
+        new_yearmonth = #{newYearmonth,jdbcType=NVARCHAR},
+      </if>
+      <if test="oldSaleUid != null">
+        old_sale_uid = #{oldSaleUid,jdbcType=INTEGER},
+      </if>
+      <if test="newSaleUid != null">
+        new_sale_uid = #{newSaleUid,jdbcType=INTEGER},
+      </if>
+      <if test="lastTcstatus != null">
+        last_tcstatus = #{lastTcstatus,jdbcType=INTEGER},
+      </if>
+      <if test="lastSalesStatus != null">
+        last_sales_status = #{lastSalesStatus,jdbcType=INTEGER},
+      </if>
+      <if test="bz != null">
+        bz = #{bz,jdbcType=NVARCHAR},
+      </if>
+      <if test="type != null">
+        type = #{type,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="version != null">
+        version = #{version,jdbcType=INTEGER},
+      </if>
+      <if test="spUid != null">
+        sp_uid = #{spUid,jdbcType=INTEGER},
+      </if>
+      <if test="spbz != null">
+        spbz = #{spbz,jdbcType=NVARCHAR},
+      </if>
+      <if test="spDate != null">
+        sp_date = #{spDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUid != null">
+        create_uid = #{createUid,jdbcType=INTEGER},
+      </if>
+      <if test="createDate != null">
+        create_date = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateUid != null">
+        update_uid = #{updateUid,jdbcType=INTEGER},
+      </if>
+      <if test="updateDate != null">
+        update_date = #{updateDate,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+
+  <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdSwitch">
+        update sd_switch
+        set contract_id = #{contractId,jdbcType=INTEGER},
+            old_area = #{oldArea,jdbcType=INTEGER},
+            new_area = #{newArea,jdbcType=INTEGER},
+            old_company = #{oldCompany,jdbcType=INTEGER},
+            new_company = #{newCompany,jdbcType=INTEGER},
+            old_person = #{oldPerson,jdbcType=INTEGER},
+            new_person = #{newPerson,jdbcType=INTEGER},
+            old_khmc = #{oldKhmc,jdbcType=NVARCHAR},
+            new_khmc = #{newKhmc,jdbcType=NVARCHAR},
+            old_tel = #{oldTel,jdbcType=NVARCHAR},
+            new_tel = #{newTel,jdbcType=NVARCHAR},
+            old_dj = #{oldDj,jdbcType=DECIMAL},
+            new_dj = #{newDj,jdbcType=DECIMAL},
+            old_fl = #{oldFl,jdbcType=NVARCHAR},
+            new_fl = #{newFl,jdbcType=NVARCHAR},
+            old_grfl = #{oldGrfl ,jdbcType=NVARCHAR},
+            new_grfl = #{newGrfl,jdbcType=NVARCHAR},
+            old_yearmonth = #{oldYearmonth,jdbcType=NVARCHAR},
+            new_yearmonth = #{newYearmonth,jdbcType=NVARCHAR},
+            old_sale_uid = #{oldSaleUid,jdbcType=INTEGER},
+            new_sale_uid = #{newSaleUid,jdbcType=INTEGER},
+            last_tcstatus = #{lastTcstatus,jdbcType=INTEGER},
+            last_sales_status = #{lastSalesStatus,jdbcType=INTEGER},
+            bz = #{bz,jdbcType=NVARCHAR},
+            type = #{type,jdbcType=INTEGER},
+            status = #{status,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            sp_uid = #{spUid,jdbcType=INTEGER},
+            spbz = #{spbz,jdbcType=NVARCHAR},
+            sp_date = #{spDate,jdbcType=TIMESTAMP},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

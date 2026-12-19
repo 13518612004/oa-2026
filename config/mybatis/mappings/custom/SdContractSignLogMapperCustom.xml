@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdContractSignLogMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdContractSignLogCustom"
+             extends="com.zhl.oa.mapper.SdContractSignLogMapper.BaseResultMap">
+
+  </resultMap>
+
+  <select id="selectQuerySignStatus" resultType="com.zhl.oa.model.SdContractSignLogCustom">
+    select s.* from sd_contract_list l
+        inner join sd_contract_sign_log s on l.id = s.cont_list_id
+    where s.sign_status = 1 and s.del = 1
+  </select>
+
+  <select id="selectByConListId" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_contract_sign_log where cont_list_id = #{conListId} and del = 1
+  </select>
+
+  <update id="updateSdContractSignLogByContListId" parameterType="com.zhl.oa.model.SdContractSignLogCustom">
+    update sd_contract_sign_log set sign_status = #{signStatus}, sign_text = #{signText}, sign_remark = #{signRemark} where cont_list_id = #{contListId}
+</update>
+</mapper>

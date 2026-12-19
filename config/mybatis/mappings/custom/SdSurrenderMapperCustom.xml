@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdSurrenderMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSurrenderCustom"
+             extends="com.zhl.oa.mapper.SdSurrenderMapper.BaseResultMap">
+
+  </resultMap>
+
+  <select id="selectByContractId" resultMap="BaseResultMap" parameterType="int">
+    select * from sd_surrender where contract_id = #{contractId} and del = 1 and status &lt;&gt; 0
+  </select>
+
+  <select id="selectById" resultMap="BaseResultMap" parameterType="int">
+    select * from sd_surrender where id = #{id} and del = 1
+  </select>
+</mapper>

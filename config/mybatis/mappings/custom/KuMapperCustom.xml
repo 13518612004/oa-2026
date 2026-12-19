@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.KuMapperCustom" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.KuCustom" extends="com.zhl.oa.mapper.KuMapper.BaseResultMap" >
+	   <!-- <result column="id" property="id" jdbcType="INTEGER" />
+	    <result column="ord" property="ord" jdbcType="INTEGER" />
+	    <result column="num1" property="num1" jdbcType="DECIMAL" />
+	    <result column="ck" property="ck" jdbcType="INTEGER" />
+	    <result column="price1" property="price1" jdbcType="DECIMAL" />
+	    <result column="money1" property="money1" jdbcType="DECIMAL" />
+	    <result column="pricemonth" property="pricemonth" jdbcType="DECIMAL" />
+	    <result column="unit" property="unit" jdbcType="INTEGER" />
+	    <result column="commUnitAttr" property="communitattr" jdbcType="NVARCHAR" />
+	    <result column="ph" property="ph" jdbcType="NVARCHAR" />
+	    <result column="xlh" property="xlh" jdbcType="NVARCHAR" />
+	    <result column="datesc" property="datesc" jdbcType="TIMESTAMP" />
+	    <result column="dateyx" property="dateyx" jdbcType="TIMESTAMP" />
+	    <result column="bz" property="bz" jdbcType="INTEGER" />
+	    <result column="js" property="js" jdbcType="DECIMAL" />
+	    <result column="intro" property="intro" jdbcType="NVARCHAR" />
+	    <result column="caigoulist" property="caigoulist" jdbcType="INTEGER" />
+	    <result column="gys" property="gys" jdbcType="INTEGER" />
+	    <result column="kuinlist" property="kuinlist" jdbcType="INTEGER" />
+	    <result column="num2" property="num2" jdbcType="DECIMAL" />
+	    <result column="daterk" property="daterk" jdbcType="TIMESTAMP" />
+	    <result column="Status" property="status" jdbcType="INTEGER" />
+	    <result column="num3" property="num3" jdbcType="DECIMAL" />
+	    <result column="date2" property="date2" jdbcType="TIMESTAMP" />
+	    <result column="caigoulist2" property="caigoulist2" jdbcType="INTEGER" />
+	    <result column="alt" property="alt" jdbcType="INTEGER" />
+	    <result column="locked" property="locked" jdbcType="INTEGER" />
+	    <result column="locknum" property="locknum" jdbcType="DECIMAL" />
+	    <result column="lockCate" property="lockcate" jdbcType="INTEGER" />
+	    <result column="lockDate" property="lockdate" jdbcType="TIMESTAMP" />
+	    <result column="lockIntro" property="lockintro" jdbcType="NVARCHAR" />
+	    <result column="unRemind" property="unremind" jdbcType="VARCHAR" />
+	    <result column="alt2" property="alt2" jdbcType="VARCHAR" />-->
+
+	    <result column="ku_name" property="kuName" jdbcType="VARCHAR" />
+	    <result column="title" property="title" jdbcType="VARCHAR" />
+	    <result column="type1" property="type1" jdbcType="VARCHAR" />
+	    <result column="unit_name" property="unitName" jdbcType="VARCHAR" />
+	    <result column="ptype" property="ptype" jdbcType="VARCHAR" />
+	    <result column="kl" property="kl" jdbcType="INTEGER" />
+	    <result column="order1" property="order1" jdbcType="VARCHAR" />
+	    <result column="cost" property="cost" jdbcType="DECIMAL" />
+			<result column="last_out_date" property="lastOutDate" jdbcType="TIMESTAMP" />
+			<result column="last_out_day" property="lastOutDay" jdbcType="INTEGER" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Ku">
+        insert into ku (ord, num1, 
+            ck, price1, money1, 
+            pricemonth, unit, commUnitAttr, 
+            ph, xlh, datesc, 
+            dateyx, bz, js, 
+            intro, caigoulist, gys, 
+            kuinlist, num2, daterk, 
+            Status, num3, date2, 
+            caigoulist2, alt, locked, 
+            locknum, unRemind, alt2
+            )
+        values (#{ord,jdbcType=INTEGER}, #{num1,jdbcType=DECIMAL}, 
+            #{ck,jdbcType=INTEGER}, #{price1,jdbcType=DECIMAL}, #{money1,jdbcType=DECIMAL}, 
+            #{pricemonth,jdbcType=DECIMAL}, #{unit,jdbcType=INTEGER}, #{communitattr,jdbcType=NVARCHAR}, 
+            #{ph,jdbcType=NVARCHAR}, #{xlh,jdbcType=NVARCHAR}, #{datesc,jdbcType=TIMESTAMP}, 
+            #{dateyx,jdbcType=TIMESTAMP}, #{bz,jdbcType=INTEGER}, #{js,jdbcType=DECIMAL}, 
+            #{intro,jdbcType=NVARCHAR}, #{caigoulist,jdbcType=INTEGER}, #{gys,jdbcType=INTEGER}, 
+            #{kuinlist,jdbcType=INTEGER}, #{num2,jdbcType=DECIMAL}, #{daterk,jdbcType=TIMESTAMP}, 
+            #{status,jdbcType=INTEGER}, #{num3,jdbcType=DECIMAL}, #{date2,jdbcType=TIMESTAMP}, 
+            #{caigoulist2,jdbcType=INTEGER}, #{alt,jdbcType=INTEGER}, #{locked,jdbcType=INTEGER}, 
+            #{locknum,jdbcType=INTEGER}, #{unremind,jdbcType=VARCHAR}, #{alt2,jdbcType=VARCHAR}
+            )
+    </insert>
+
+		<select id="selectByPid" parameterType="int" resultType="com.zhl.oa.model.Ku">
+			select * from ku where ord = #{ord} and num2 > 0 order by daterk
+		</select>
+
+		<select id="selectByPord" parameterType="int" resultType="com.zhl.oa.model.KuCustom">
+			select k.id, left(ki.title, 6) gysName, k.num2, k.ph, ck.sort1 ckName from ku k
+			 left join sortck ck on k.ck = ck.ord
+			 left join kuinlist kl on kl.id = k.kuinlist
+			 left join kuin ki on ki.ord = kl.kuin
+			where k.ord = #{ord} and k.num2 > 0
+			order by k.ph
+		</select>
+
+		<select id="selectByXlh" parameterType="string" resultMap="BaseResultMap">
+			select * from ku where xlh = #{xlh} and ck = 2 order by id
+		</select>
+
+		<select id="selectByKuinlist" resultMap="BaseResultMap" parameterType="integer">
+			select * from ku where kuinlist = #{kuinlistId}
+		</select>
+
+		<select id="selectKl" parameterType="com.zhl.oa.model.KuCustom" resultType="com.zhl.oa.model.KuCustom">
+			select * from (
+			select  m.fullpath ptype, k.id, sk.sort1 ku_name, p.title, p.type1, s.sort1 unit_name, datediff(d, k.daterk, getdate()) kl, p.order1, k.num2, k.num1, k.price1, k.FinaMoney , round( k.num2 * k.price1, 2) cost  from ku k
+			inner join sortck sk on k.ck = sk.id
+			inner join product p on p.ord = k.ord
+			inner join sortonehy s on s.ord = k.unit
+			inner join menu m on m.id = p.sort1
+			<where>
+				and p.canOutStore = 1
+				and k.num2 > 0
+				<if test="listParam != null">
+					and p.sort1 in
+					<foreach collection="listParam" item="listParam" open="(" separator="," close=")">#{listParam}</foreach>
+				</if>
+        <if test="(klb &gt; 0) and (kle &gt; 0)">
+          and datediff(d, k.daterk, getdate()) &gt; #{klb} and datediff(d, k.daterk, getdate()) &lt;= #{kle}
+        </if>
+        <if test="(klb &gt; 0) and (kle &lt;= 0)">
+          and datediff(d, k.daterk, getdate()) &gt; #{klb}
+        </if>
+        <if test="(klb &lt;= 0) and (kle &gt; 0)">
+          and datediff(d, k.daterk, getdate()) &lt; #{kle}
+        </if>
+
+				<if test='xppj == "1"'>
+					and (p.title like '%车桥%' or p.title like '%鼓刹桥%')
+				</if>
+				<if test='xppj == "2"'>
+					and (p.title like '%气囊%' or p.title like '%板簧%')
+				</if>
+				<if test='xppj == "3"'>
+					and p.title like '%轮胎%'
+				</if>
+				<if test='xppj == "4"'>
+					and (p.title like '%钢圈%' or p.title  like '%铝圈%')
+				</if>
+				<if test='xppj == "5"'>
+					and p.title like '%ABS%'
+				</if>
+			</where>
+			) a where a.kl > 0
+			order by a.ptype, a.title, a.order1
+		</select>
+
+	<select id="selectKcCb" resultMap="BaseResultMap">
+			select fullpath title, sum(cb) cost from  (
+				select m.fullsort, m.fullpath, p.ord, p.title, p.type1, k.num2, s.sort1, k.ph, k.price1, round(k.num2*k.price1, 2) cb, p.order1, p.del, p.isStop, p.sort1 ps from ku k
+				 inner join product p on k.ord = p.ord
+				 inner join menu m on p.sort1 = m.id
+				 inner join sortonehy s on s.ord = k.unit
+				where
+					p.del = 1
+					and p.canOutStore = 1
+					and fullpath not like '成品%'
+					and fullpath not like '废旧物资%'
+					and k.num2 > 0
+				) a
+			group by fullsort ,fullpath
+			order by fullsort
+		</select>
+
+		<select id="selectLastOutDay" parameterType="int" resultType="com.zhl.oa.model.KuCustom">
+			select top 1 date1 last_out_date, datediff(y, date1, getdate()) last_out_day from kuoutlist2 where ku = #{id} and del = 1
+			order by date1 desc
+		</select>
+</mapper>

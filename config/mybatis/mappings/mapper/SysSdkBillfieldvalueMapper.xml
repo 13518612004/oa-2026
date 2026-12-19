@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SysSdkBillfieldvalueMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SysSdkBillfieldvalue" >
+        <id column="BillType" property="billtype" jdbcType="INTEGER" />
+        <id column="BillListType" property="billlisttype" jdbcType="INTEGER" />
+        <id column="BillId" property="billid" jdbcType="INTEGER" />
+        <id column="ListID" property="listid" jdbcType="INTEGER" />
+        <id column="InheritId" property="inheritid" jdbcType="INTEGER" />
+        <result column="iord" property="iord" jdbcType="INTEGER" />
+        <result column="FieldId" property="fieldid" jdbcType="INTEGER" />
+        <result column="Value" property="value" jdbcType="NVARCHAR" />
+        <result column="BigValue" property="bigvalue" jdbcType="LONGNVARCHAR" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        BillType, BillListType, BillId, ListID, InheritId, iord, FieldId, Value, BigValue
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SysSdkBillfieldvalueKey" >
+        select 
+        <include refid="Base_Column_List" />
+        from sys_sdk_BillFieldValue
+        where BillType = #{billtype,jdbcType=INTEGER}
+          and BillListType = #{billlisttype,jdbcType=INTEGER}
+          and BillId = #{billid,jdbcType=INTEGER}
+          and ListID = #{listid,jdbcType=INTEGER}
+          and InheritId = #{inheritid,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="com.zhl.oa.model.SysSdkBillfieldvalueKey" >
+        delete from sys_sdk_BillFieldValue
+        where BillType = #{billtype,jdbcType=INTEGER}
+          and BillListType = #{billlisttype,jdbcType=INTEGER}
+          and BillId = #{billid,jdbcType=INTEGER}
+          and ListID = #{listid,jdbcType=INTEGER}
+          and InheritId = #{inheritid,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SysSdkBillfieldvalue" >
+        insert into sys_sdk_BillFieldValue (BillType, BillListType, BillId, 
+            ListID, InheritId, FieldId, Value, BigValue
+            )
+        values (#{billtype,jdbcType=INTEGER}, #{billlisttype,jdbcType=INTEGER}, #{billid,jdbcType=INTEGER}, 
+            #{listid,jdbcType=INTEGER}, #{inheritid,jdbcType=INTEGER},
+            #{fieldid,jdbcType=INTEGER}, #{value,jdbcType=NVARCHAR}, #{bigvalue,jdbcType=LONGNVARCHAR}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SysSdkBillfieldvalue" >
+        insert into sys_sdk_BillFieldValue
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="billtype != null" >
+                BillType,
+            </if>
+            <if test="billlisttype != null" >
+                BillListType,
+            </if>
+            <if test="billid != null" >
+                BillId,
+            </if>
+            <if test="listid != null" >
+                ListID,
+            </if>
+            <if test="inheritid != null" >
+                InheritId,
+            </if>
+            <if test="iord != null" >
+                iord,
+            </if>
+            <if test="fieldid != null" >
+                FieldId,
+            </if>
+            <if test="value != null" >
+                Value,
+            </if>
+            <if test="bigvalue != null" >
+                BigValue,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="billtype != null" >
+                #{billtype,jdbcType=INTEGER},
+            </if>
+            <if test="billlisttype != null" >
+                #{billlisttype,jdbcType=INTEGER},
+            </if>
+            <if test="billid != null" >
+                #{billid,jdbcType=INTEGER},
+            </if>
+            <if test="listid != null" >
+                #{listid,jdbcType=INTEGER},
+            </if>
+            <if test="inheritid != null" >
+                #{inheritid,jdbcType=INTEGER},
+            </if>
+            <if test="iord != null" >
+                #{iord,jdbcType=INTEGER},
+            </if>
+            <if test="fieldid != null" >
+                #{fieldid,jdbcType=INTEGER},
+            </if>
+            <if test="value != null" >
+                #{value,jdbcType=NVARCHAR},
+            </if>
+            <if test="bigvalue != null" >
+                #{bigvalue,jdbcType=LONGNVARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SysSdkBillfieldvalue" >
+        update sys_sdk_BillFieldValue
+        <set >
+            <if test="iord != null" >
+                iord = #{iord,jdbcType=INTEGER},
+            </if>
+            <if test="fieldid != null" >
+                FieldId = #{fieldid,jdbcType=INTEGER},
+            </if>
+            <if test="value != null" >
+                Value = #{value,jdbcType=NVARCHAR},
+            </if>
+            <if test="bigvalue != null" >
+                BigValue = #{bigvalue,jdbcType=LONGNVARCHAR},
+            </if>
+        </set>
+        where BillType = #{billtype,jdbcType=INTEGER}
+          and BillListType = #{billlisttype,jdbcType=INTEGER}
+          and BillId = #{billid,jdbcType=INTEGER}
+          and ListID = #{listid,jdbcType=INTEGER}
+          and InheritId = #{inheritid,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SysSdkBillfieldvalue" >
+        update sys_sdk_BillFieldValue
+        set iord = #{iord,jdbcType=INTEGER},
+            FieldId = #{fieldid,jdbcType=INTEGER},
+            Value = #{value,jdbcType=NVARCHAR},
+            BigValue = #{bigvalue,jdbcType=LONGNVARCHAR}
+        where BillType = #{billtype,jdbcType=INTEGER}
+          and BillListType = #{billlisttype,jdbcType=INTEGER}
+          and BillId = #{billid,jdbcType=INTEGER}
+          and ListID = #{listid,jdbcType=INTEGER}
+          and InheritId = #{inheritid,jdbcType=INTEGER}
+    </update>
+</mapper>

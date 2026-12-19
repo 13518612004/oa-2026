@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdXxtMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdXxt" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="type" property="type" jdbcType="NVARCHAR" />
+        <result column="color" property="color" jdbcType="NVARCHAR" />
+        <result column="xlh" property="xlh" jdbcType="NVARCHAR" />
+        <result column="zjy" property="zjy" jdbcType="NVARCHAR" />
+        <result column="hth" property="hth" jdbcType="NVARCHAR" />
+        <result column="ggxx" property="ggxx" jdbcType="NVARCHAR" />
+        <result column="code_no" property="codeNo" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, type, color, xlh, zjy, hth, ggxx, code_no, del, create_uid, create_date, update_uid, 
+        update_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_xxt
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_xxt
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdXxt" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_xxt ( type, color,             xlh, zjy, hth, 
+            ggxx, code_no, del, 
+            create_uid, create_date, update_uid, 
+            update_date)
+        values ( #{type,jdbcType=NVARCHAR}, #{color,jdbcType=NVARCHAR},             #{xlh,jdbcType=NVARCHAR}, #{zjy,jdbcType=NVARCHAR}, #{hth,jdbcType=NVARCHAR}, 
+            #{ggxx,jdbcType=NVARCHAR}, #{codeNo,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER}, 
+            #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, #{updateUid,jdbcType=INTEGER}, 
+            #{updateDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdXxt" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_xxt
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="type != null" >
+                type,
+            </if>
+            <if test="color != null" >
+                color,
+            </if>
+            <if test="xlh != null" >
+                xlh,
+            </if>
+            <if test="zjy != null" >
+                zjy,
+            </if>
+            <if test="hth != null" >
+                hth,
+            </if>
+            <if test="ggxx != null" >
+                ggxx,
+            </if>
+            <if test="codeNo != null" >
+                code_no,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="type != null" >
+                #{type,jdbcType=NVARCHAR},
+            </if>
+            <if test="color != null" >
+                #{color,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlh != null" >
+                #{xlh,jdbcType=NVARCHAR},
+            </if>
+            <if test="zjy != null" >
+                #{zjy,jdbcType=NVARCHAR},
+            </if>
+            <if test="hth != null" >
+                #{hth,jdbcType=NVARCHAR},
+            </if>
+            <if test="ggxx != null" >
+                #{ggxx,jdbcType=NVARCHAR},
+            </if>
+            <if test="codeNo != null" >
+                #{codeNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdXxt" >
+        update sd_xxt
+        <set >
+            <if test="type != null" >
+                type = #{type,jdbcType=NVARCHAR},
+            </if>
+            <if test="color != null" >
+                color = #{color,jdbcType=NVARCHAR},
+            </if>
+            <if test="xlh != null" >
+                xlh = #{xlh,jdbcType=NVARCHAR},
+            </if>
+            <if test="zjy != null" >
+                zjy = #{zjy,jdbcType=NVARCHAR},
+            </if>
+            <if test="hth != null" >
+                hth = #{hth,jdbcType=NVARCHAR},
+            </if>
+            <if test="ggxx != null" >
+                ggxx = #{ggxx,jdbcType=NVARCHAR},
+            </if>
+            <if test="codeNo != null" >
+                code_no = #{codeNo,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdXxt" >
+        update sd_xxt
+        set type = #{type,jdbcType=NVARCHAR},
+            color = #{color,jdbcType=NVARCHAR},
+            xlh = #{xlh,jdbcType=NVARCHAR},
+            zjy = #{zjy,jdbcType=NVARCHAR},
+            hth = #{hth,jdbcType=NVARCHAR},
+            ggxx = #{ggxx,jdbcType=NVARCHAR},
+            code_no = #{codeNo,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

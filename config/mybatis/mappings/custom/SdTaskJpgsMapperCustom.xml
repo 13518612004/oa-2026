@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdTaskJpgsMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdTaskJpgsCustom"
+             extends="com.zhl.oa.mapper.SdTaskJpgsMapper.BaseResultMap">
+
+  </resultMap>
+
+  <select id="selectByProcessId" parameterType="int" resultMap="BaseResultMap">
+    select * from sd_task_jpgs where process_id = #{processId} and del = 1
+  </select>
+</mapper>

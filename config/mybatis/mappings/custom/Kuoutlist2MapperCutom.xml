@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.Kuoutlist2MapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.Kuoutlist2Custom"
+             extends="com.zhl.oa.mapper.Kuoutlist2Mapper.BaseResultMap">
+    <result column="dayly" property="dayly" jdbcType="INTEGER" />
+    <result column="total" property="total" jdbcType="INTEGER" />
+    <result column="ptype" property="ptype" jdbcType="NVARCHAR" />
+    <result column="areaName" property="areaName" jdbcType="NVARCHAR" />
+  </resultMap>
+
+  <select id="selectKuoutDetail" resultType="java.util.Map" parameterType="com.zhl.oa.model.Kuoutlist2Custom">
+    select * from (
+      select ROW_NUMBER() over (order by kt.date5) as num, kt.date5 qrdate, p.title pname, p.type1, u.sort1, l.num1, l.price1, l.money1, l.ph, kt.zdy5, s.Value lldw,
+      kt.zdy1 sqr, kt.ord, ck.sort1 ck, kt.title, kt.ckbh from kuoutlist2 l
+      inner join product p on p.ord = l.ord
+      inner join sortonehy u on u.id = l.unit
+      inner join kuout kt on kt.ord = l.kuout
+      inner join sys_sdk_BillFieldValue s on s.BillId = kt.ord
+      left join sortck ck on ck.ord = l.ck
+      <where>l.del = 1 and kt.del = 1 and l.sort1 = 4 and s.Fieldid = 594
+        <if test="sortList != null and sortList.size > 0">and p.sort1 in
+          <foreach collection="sortList" item="sortList" open="(" close=")" separator=",">#{sortList}</foreach>
+        </if>
+        <if test="lldwName != null and lldwName != ''">and s.Value like '%'+ #{lldwName} +'%'</if>
+        <if test="dateBegin != null and dateBegin != ''">and convert(nvarchar, kt.date5, 23) &gt;= #{dateBegin}</if>
+        <if test="dateEnd != null and dateEnd != ''">and convert(nvarchar, kt.date5, 23) &lt;= #{dateEnd}</if>
+        <if test="lldw != null and lldw != ''">and s.Value = (select sort1 from sortonehy where ord = #{lldw})</if>
+        <if test="title != '' and typeFlag == '1'.toString()">and kt.title like '%'+ #{title} +'%'</if>
+        <if test="title != '' and typeFlag == '2'.toString()">and p.title like '%'+ #{title} +'%'</if>
+        <if test="title != '' and typeFlag == '3'.toString()">and p.type1 like '%'+ #{title} +'%'</if>
+        <if test="title != '' and typeFlag == '4'.toString()">and p.order1 = #{title}</if>
+      </where>
+    ) as z
+    where z.num between #{begin} and #{end}
+  </select>
+
+  <select id="selectKuoutDetailPageModel" parameterType="com.zhl.oa.model.Kuoutlist2Custom" resultType="com.zhl.oa.model.PageModel">
+    select count(*) totalCount, sum(l.money1) totalMoney from kuoutlist2 l
+      inner join product p on p.ord = l.ord
+      inner join sortonehy u on u.id = l.unit
+      inner join kuout kt on kt.ord = l.kuout
+      inner join sys_sdk_BillFieldValue s on s.BillId = kt.ord
+      left join sortck ck on ck.ord = l.ck
+    <where>
+      l.del = 1 and kt.del = 1 and l.sort1 = 4 and s.Fieldid = 594
+      <if test="sortList != null and sortList.size > 0">and p.sort1 in
+        <foreach collection="sortList" item="sortList" open="(" close=")" separator=",">#{sortList}</foreach>
+      </if>
+      <if test="lldwName != null and lldwName != ''">and s.Value like '%'+ #{lldwName} +'%'</if>
+      <if test="dateBegin != null and dateBegin != ''">and convert(nvarchar, kt.date5, 23) &gt;= #{dateBegin}</if>
+      <if test="dateEnd != null and dateEnd != ''">and convert(nvarchar, kt.date5, 23) &lt;= #{dateEnd}</if>
+      <if test="lldw != null and lldw != ''">and s.Value = (select sort1 from sortonehy where ord = #{lldw})</if>
+      <if test="title != '' and typeFlag == '1'.toString()">and kt.title like '%'+ #{title} +'%'</if>
+      <if test="title != '' and typeFlag == '2'.toString()">and p.title like '%'+ #{title} +'%'</if>
+      <if test="title != '' and typeFlag == '3'.toString()">and p.type1 like '%'+ #{title} +'%'</if>
+      <if test="title != '' and typeFlag == '4'.toString()">and p.order1 = #{title}</if>
+    </where>
+  </select>
+
+  <select id="selectKuoutByXlh" parameterType="string" resultType="com.zhl.oa.model.Kuoutlist2Custom">
+    select * from kuoutlist2 where xlh = #{xlh} and del = 1 and sort1 = 4
+  </select>
+  
+  <select id="selectDaylyTc" parameterType="com.zhl.oa.model.Kuoutlist2Custom" resultMap="BaseResultMap">
+    select convert(int, right(convert(nvarchar, date1, 23),2)) dayly , sum(num1) total
+    from kuoutlist2 l where sort1 = 4 and (xlh like '202%' or xlh like 'D%') and convert(nvarchar, date1, 23) between #{dateBegin} and #{dateEnd} and l.del = 1
+    group by convert(nvarchar, date1, 23)
+  </select>
+  
+  <select id="selectTcType" parameterType="com.zhl.oa.model.Kuoutlist2Custom" resultMap="BaseResultMap">
+    select o.ptype, sum(num1) total from kuoutlist2 l
+    inner join sd_contract c on c.contract_no = l.xlh
+    inner join sd_contract_list cl on cl.contract_id = c.id
+    inner join sd_option o on o.id = cl.gcys
+    where sort1 = 4 and (xlh like '202%' or xlh like 'D%') and convert(nvarchar, date1, 23) between #{dateBegin} and #{dateEnd} and l.del = 1 and c.del = 1
+    group by o.ptype
+  </select>
+
+  <select id="selectTcDaily" parameterType="com.zhl.oa.model.Kuoutlist2Custom" resultMap="BaseResultMap">
+    select o.ptype, sum(num1) total from kuoutlist2 l
+      inner join sd_contract c on c.contract_no = l.xlh
+      inner join sd_contract_list cl on cl.contract_id = c.id
+      inner join sd_option o on o.id = cl.gcys
+    where sort1 = 4 and (xlh like '202%' or xlh like 'D%') and convert(nvarchar, date1, 23) = #{today} and l.del = 1 and c.del = 1
+    group by o.ptype
+    order by sum(num1) desc
+  </select>
+  
+  <select id="selectTcDailyArea" parameterType="com.zhl.oa.model.Kuoutlist2Custom" resultMap="BaseResultMap">
+    select s.sort1 areaName, sum(num1) total from kuoutlist2 l
+      inner join sd_contract c on c.contract_no = l.xlh
+      inner join sortonehy s on s.id = c.area
+    where l.sort1 = 4 and (xlh like '202%' or xlh like 'D%') and convert(nvarchar, date1, 23) = #{today} and l.del = 1 and c.del = 1
+    group by s.sort1
+    order by sum(num1)
+  </select>
+
+  <select id="selectTcMonthlyArea" parameterType="com.zhl.oa.model.Kuoutlist2Custom" resultMap="BaseResultMap">
+    select s.sort1 areaName, sum(num1) total from kuoutlist2 l
+      inner join sd_contract c on c.contract_no = l.xlh
+      inner join sortonehy s on s.id = c.area
+    where l.sort1 = 4 and (xlh like '202%' or xlh like 'D%') and convert(nvarchar, date1, 23) between #{dateBegin} and #{dateEnd} and l.del = 1 and c.del = 1
+    group by s.sort1
+    order by sum(num1)
+  </select>
+
+  <select id="selectKuType" parameterType="com.zhl.oa.model.Kuoutlist2Custom" resultMap="BaseResultMap">
+  select o.ptype, sum(num2) total from ku k
+    inner join sd_contract c on c.contract_no = k.xlh
+    inner join sd_contract_list cl on cl.contract_id = c.id
+    inner join sd_option o on o.id = cl.gcys
+  where (xlh like '202%' or xlh like 'D%') and num2 = 1
+  group by o.ptype
+  order by sum(num2)
+</select>
+
+</mapper>

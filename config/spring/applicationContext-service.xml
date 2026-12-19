@@ -1,0 +1,286 @@
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:aop="http://www.springframework.org/schema/aop" xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+		http://www.springframework.org/schema/beans/spring-beans.xsd 
+		http://www.springframework.org/schema/mvc 
+		http://www.springframework.org/schema/mvc/spring-mvc.xsd 
+		http://www.springframework.org/schema/context 
+		http://www.springframework.org/schema/context/spring-context.xsd 
+		http://www.springframework.org/schema/aop 
+		http://www.springframework.org/schema/aop/spring-aop.xsd 
+		http://www.springframework.org/schema/tx 
+		http://www.springframework.org/schema/tx/spring-tx.xsd ">
+
+  <!-- 配置声明service -->
+  <!-- 公用 -->
+  <bean id="commonService" class="com.zhl.oa.service.impl.CommonServiceImpl">
+    <property name="sortonehyMapperCustom" ref="sortonehyMapperCustom"/>
+    <property name="sdSpDetailMapperCustom" ref="sdSpDetailMapperCustom"/>
+    <property name="sdImagesMapper" ref="sdImagesMapper"/>
+    <property name="sdImagesMapperCustom" ref="sdImagesMapperCustom"/>
+    <property name="sdContractMapperCustom" ref="sdContractMapperCustom"/>
+    <property name="telMapperCustom" ref="telMapperCustom"/>
+    <property name="gateMapper" ref="gateMapper"/>
+    <property name="gateMapperCustom" ref="gateMapperCustom"/>
+    <property name="menuMapperCustom" ref="menuMapperCustom"/>
+    <property name="sdVisitMapper" ref="sdVisitMapper"/>
+    <property name="sdPassMapper" ref="sdPassMapper"/>
+    <property name="sdPassMapperCustom" ref="sdPassMapperCustom"/>
+    <property name="sdSpListMapperCustom" ref="sdSpListMapperCustom"/>
+    <property name="sdAppProcessMapperCustom" ref="sdAppProcessMapperCustom"/>
+    <property name="sdPostSaleMapperCustom" ref="sdPostSaleMapperCustom"/>
+  </bean>
+
+  <!--<bean id="recordVisit" class="com.zhl.oa.service.impl.RecortVisitImpl">-->
+  <!--<property name="sdVisitMapper" ref="sdVisitMapper"/>-->
+  <!--</bean>-->
+
+  <!-- 登录 -->
+  <bean id="loginService" class="com.zhl.oa.service.impl.LoginServiceImpl">
+    <property name="gateMapper" ref="gateMapper"/>
+    <property name="gateMapperCustom" ref="gateMapperCustom"/>
+    <property name="productMapperCustom" ref="productMapperCustom"/>
+    <property name="sdRolesMapper" ref="sdRolesMapper"/>
+    <property name="sortonehyMapperCustom" ref="sortonehyMapperCustom"/>
+  </bean>
+
+  <!-- 产品 -->
+  <bean id="productService" class="com.zhl.oa.service.impl.ProductServiceImpl">
+    <property name="menuMapperCustom" ref="menuMapperCustom"/>
+    <property name="productMapperCustom" ref="productMapperCustom"/>
+    <property name="sortonehyMapperCustom" ref="sortonehyMapperCustom"/>
+    <property name="jiageMapper" ref="jiageMapper"/>
+  </bean>
+
+  <!-- 工资 -->
+  <bean id="salaryService" class="com.zhl.oa.service.impl.SalaryServiceImpl">
+    <property name="sdSalaryMapperCustom" ref="sdSalaryMapperCustom"/>
+    <property name="sdSalaryListMapperCustom" ref="sdSalaryListMapperCustom"/>
+  </bean>
+
+  <!-- 生产 -->
+  <bean id="taskService" class="com.zhl.oa.service.impl.TaskServiceImpl">
+    <property name="sdContractMapper" ref="sdContractMapper"/>
+    <property name="sdContractMapperCustom" ref="sdContractMapperCustom"/>
+    <property name="sdCarTypeMapperCustom" ref="sdCarTypeMapperCustom"/>
+    <property name="sdCarTypeMapper" ref="sdCarTypeMapper"/>
+    <property name="sdTeamMapperCustom" ref="sdTeamMapperCustom"/>
+    <property name="sdTaskMapperCustom" ref="sdTaskMapperCustom"/>
+    <property name="sdTaskMapper" ref="sdTaskMapper"/>
+    <property name="sdUnitPayMapperCustom" ref="sdUnitPayMapperCustom"/>
+    <property name="sdProcessMapperCustom" ref="sdProcessMapperCustom"/>
+    <property name="kuinMapperCustom" ref="kuinMapperCustom"/>
+    <property name="kuinlistMapperCustom" ref="kuinlistMapperCustom"/>
+    <property name="kuMapperCustom" ref="kuMapperCustom"/>
+    <property name="sortonehyMapperCustom" ref="sortonehyMapperCustom"/>
+    <property name="sdZhouMapperCustom" ref="sdZhouMapperCustom"/>
+    <property name="sdTaskZhouMapperCustom" ref="sdTaskZhouMapperCustom"/>
+    <property name="sdXxtMapper" ref="sdXxtMapper"/>
+    <property name="sdMcostMapper" ref="sdMcostMapper"/>
+    <property name="sdMcostMapperCustom" ref="sdMcostMapperCustom"/>
+    <property name="mcostinfoMapper" ref="mcostinfoMapper"/>
+    <property name="mcostlogMapper" ref="mcostlogMapper"/>
+    <property name="sdTcyyMapperCustom" ref="sdTcyyMapperCustom"/>
+    <property name="sdTcyyMapper" ref="sdTcyyMapper"/>
+    <property name="sdZppgdMapper" ref="sdZppgdMapper"/>
+    <property name="sdZppgdMapperCustom" ref="sdZppgdMapperCustom"/>
+    <property name="sdContractListMapperCustom" ref="sdContractListMapperCustom"/>
+    <property name="sdTaskJpgsMapperCustom" ref="sdTaskJpgsMapperCustom"/>
+    <property name="sdTaskDetailMapper" ref="sdTaskDetailMapper"/>
+    <property name="sdTaskDetailMapperCustom" ref="sdTaskDetailMapperCustom"/>
+    <property name="commonService" ref="commonService"/>
+    <property name="sdContractListMapper" ref="sdContractListMapper"/>
+  </bean>
+
+  <!-- 销售 -->
+  <bean id="salesService" class="com.zhl.oa.service.impl.SalesServiceImpl">
+    <property name="sdSalesMapperCustom" ref="sdSalesMapperCustom"/>
+    <property name="sdContractMapperCustom" ref="sdContractMapperCustom"/>
+    <property name="sdContractMapper" ref="sdContractMapper"/>
+    <property name="sdTcMapper" ref="sdTcMapper"/>
+    <property name="sdTcMapperCustom" ref="sdTcMapperCustom"/>
+    <property name="sdSalesMapper" ref="sdSalesMapper"/>
+    <property name="sdSalesSalaryMapperCustom" ref="sdSalesSalaryMapperCustom"/>
+    <property name="sortonehyMapperCustom" ref="sortonehyMapperCustom"/>
+    <property name="sdSalesSalaryMapper" ref="sdSalesSalaryMapper"/>
+    <property name="sdSalesJsdetailMapper" ref="sdSalesJsdetailMapper"/>
+    <property name="sdSalesJsdetailMapperCustom" ref="sdSalesJsdetailMapperCustom"/>
+    <property name="sdSalerIncomeMapperCustom" ref="sdSalerIncomeMapperCustom"/>
+    <property name="sdSalerIncomeMapper" ref="sdSalerIncomeMapper"/>
+    <property name="sdSalesOplogMapper" ref="sdSalesOplogMapper"/>
+  </bean>
+
+  <!-- 合同 -->
+  <bean id="contractService" class="com.zhl.oa.service.impl.ContractServiceImpl">
+    <property name="telMapper" ref="telMapper"/>
+    <property name="telMapperCustom" ref="telMapperCustom"/>
+    <property name="personMapperCustom" ref="personMapperCustom"/>
+    <property name="sdHtModelMapperCustom" ref="sdHtModelMapperCustom"/>
+    <property name="sdOptionMapperCustom" ref="sdOptionMapperCustom"/>
+    <property name="sdOptionMapper" ref="sdOptionMapper"/>
+    <property name="sdYwqyMapperCustom" ref="sdYwqyMapperCustom"/>
+    <property name="sdContractListMapper" ref="sdContractListMapper"/>
+    <property name="sdContractListMapperCustom" ref="sdContractListMapperCustom"/>
+    <property name="sdContractMapper" ref="sdContractMapper"/>
+    <property name="sdContractMapperCustom" ref="sdContractMapperCustom"/>
+    <property name="sdXpbzMapper" ref="sdXpbzMapper"/>
+    <property name="sdSpListMapperCustom" ref="sdSpListMapperCustom"/>
+    <property name="gateMapperCustom" ref="gateMapperCustom"/>
+    <property name="sdSpDetailMapper" ref="sdSpDetailMapper"/>
+    <property name="sdGgxxMapperCustom" ref="sdGgxxMapperCustom"/>
+    <property name="sdContractBgMapper" ref="sdContractBgMapper"/>
+    <property name="sdContractBgMapperCustom" ref="sdContractBgMapperCustom"/>
+    <property name="sdFieldsMapperCustom" ref="sdFieldsMapperCustom"/>
+    <property name="sdPlanTicheMapper" ref="sdPlanTicheMapper"/>
+    <property name="sdPlanTicheMapperCustom" ref="sdPlanTicheMapperCustom"/>
+    <property name="sdGgxxLogMapper" ref="sdGgxxLogMapper"/>
+    <property name="sdYsMapper" ref="sdYsMapper"/>
+    <property name="sdYssyMapper" ref="sdYssyMapper"/>
+    <property name="sdYssyMapperCustom" ref="sdYssyMapperCustom"/>
+    <property name="sdYssyListMapper" ref="sdYssyListMapper"/>
+    <property name="sdSwitchMapper" ref="sdSwitchMapper"/>
+    <property name="sdSwitchMapperCustom" ref="sdSwitchMapperCustom"/>
+    <property name="sdTcMapper" ref="sdTcMapper"/>
+    <property name="sdTcMapperCustom" ref="sdTcMapperCustom"/>
+    <property name="sdYssyListMapperCustom" ref="sdYssyListMapperCustom"/>
+    <property name="sdBankMapperCustom" ref="sdBankMapperCustom"/>
+    <property name="sdYsMapperCustom" ref="sdYsMapperCustom"/>
+    <property name="sdTaskMapperCustom" ref="sdTaskMapperCustom"/>
+    <property name="sdGgxxMapper" ref="sdGgxxMapper"/>
+    <property name="commonService" ref="commonService"/>
+    <property name="sdPassMapperCustom" ref="sdPassMapperCustom"/>
+    <property name="sdPassMapper" ref="sdPassMapper"/>
+    <property name="sdSurrenderMapper" ref="sdSurrenderMapper"/>
+    <property name="sdSurrenderMapperCustom" ref="sdSurrenderMapperCustom"/>
+    <property name="sdAppProcessMapper" ref="sdAppProcessMapper"/>
+    <property name="sdAppProcessMapperCustom" ref="sdAppProcessMapperCustom"/>
+    <property name="sdStModelMapperCustom" ref="sdStModelMapperCustom"/>
+    <property name="sdXpbzMapperCustom" ref="sdXpbzMapperCustom"/>
+    <property name="sdImagesMapperCustom" ref="sdImagesMapperCustom"/>
+    <property name="sdImagesMapper" ref="sdImagesMapper"/>
+    <property name="sdZppgdMapper" ref="sdZppgdMapper"/>
+    <property name="sdZppgdMapperCustom" ref="sdZppgdMapperCustom"/>
+    <property name="sdTcyyMapper" ref="sdTcyyMapper"/>
+    <property name="sdTcyyMapperCustom" ref="sdTcyyMapperCustom"/>
+    <property name="sdContractSignLogMapper" ref="sdContractSignLogMapper"/>
+    <property name="sdContractSignLogMapperCustom" ref="sdContractSignLogMapperCustom"/>
+    <property name="sdContractDispatchMapper" ref="sdContractDispatchMapper"/>
+    <property name="sdContractDispatchMapperCustom" ref="sdContractDispatchMapperCustom"/>
+    <property name="sdCarTypeMapper" ref="sdCarTypeMapper"/>
+    <property name="sdTcyyPlanMapperCustom" ref="sdTcyyPlanMapperCustom"/>
+    <property name="sdTcyyPlanMapper" ref="sdTcyyPlanMapper"/>
+    <property name="sdContractDisSpMapper" ref="sdContractDisSpMapper"/>
+    <property name="sdContractDisSpMapperCustom" ref="sdContractDisSpMapperCustom"/>
+    <property name="invoiceApplyMapper" ref="invoiceApplyMapper"/>
+    <property name="invoiceApplyMapperCustom" ref="invoiceApplyMapperCustom"/>
+    <property name="invoiceApplySpMapperCustom" ref="invoiceApplySpMapperCustom"/>
+    <property name="invoiceApplySpMapper" ref="invoiceApplySpMapper"/>
+    <property name="incomService" ref="incomeService"/>
+  </bean>
+
+  <!-- 成本-->
+  <bean id="costService" class="com.zhl.oa.service.impl.CostServiceImpl">
+    <property name="kuinlistMapperCustom" ref="kuinlistMapperCustom"/>
+    <property name="sdContractMapperCustom" ref="sdContractMapperCustom"/>
+    <property name="sdDataFileMapper" ref="sdDataFileMapper"/>
+    <property name="sdDataFileMapperCustom" ref="sdDataFileMapperCustom"/>
+  </bean>
+
+  <!--收入-->
+  <bean id="incomeService" class="com.zhl.oa.service.impl.IncomServiceImpl">
+    <property name="sdBankMapperCustom" ref="sdBankMapperCustom"/>
+    <property name="sdYsMapper" ref="sdYsMapper"/>
+    <property name="sdYsMapperCustom" ref="sdYsMapperCustom"/>
+    <property name="sdYssyMapper" ref="sdYssyMapper"/>
+    <property name="sdYssyListMapper" ref="sdYssyListMapper"/>
+    <property name="sdYssyMapperCustom" ref="sdYssyMapperCustom"/>
+    <property name="sdYssyListMapperCustom" ref="sdYssyListMapperCustom"/>
+    <property name="sdContractMapperCustom" ref="sdContractMapperCustom"/>
+    <property name="sdContractListMapper" ref="sdContractListMapper"/>
+    <property name="sdSwitchMapper" ref="sdSwitchMapper"/>
+    <property name="sdJsdetailMapper" ref="sdJsdetailMapper"/>
+    <property name="sdJsdetailMapperCustom" ref="sdJsdetailMapperCustom"/>
+    <property name="sdContractMapper" ref="sdContractMapper"/>
+    <property name="sdContractListMapperCustom" ref="sdContractListMapperCustom"/>
+    <property name="commonService" ref="commonService"/>
+  </bean>
+
+  <!--库存-->
+  <bean id="kuService" class="com.zhl.oa.service.impl.KuServiceImpl">
+    <property name="kuMapperCustom" ref="kuMapperCustom"/>
+  </bean>
+
+  <!--返利备案-->
+  <bean id="rrecordService" class="com.zhl.oa.service.impl.RrecordServiceImpl">
+    <property name="sdRrecordMapper" ref="sdRrecordMapper"/>
+    <property name="sdRrecordPersonMapper" ref="sdRrecordPersonMapper"/>
+    <property name="sdRrecordMapperCustom" ref="sdRrecordMapperCustom"/>
+    <property name="sdRrecordPersonMapperCustom" ref="sdRrecordPersonMapperCustom"/>
+    <property name="commonService" ref="commonService"/>
+    <property name="sdSpListMapperCustom" ref="sdSpListMapperCustom"/>
+    <property name="gateMapperCustom" ref="gateMapperCustom"/>
+    <property name="sdSpListMapper" ref="sdSpListMapper"/>
+    <property name="sdSpLogMapper" ref="sdSpLogMapper"/>
+    <property name="sdSpLogMapperCustom" ref="sdSpLogMapperCustom"/>
+  </bean>
+
+  <!--售后-->
+  <bean id="postSaleService" class="com.zhl.oa.service.impl.PostSaleServiceImpl">
+    <property name="sdOptionMapperCustom" ref="sdOptionMapperCustom"/>
+    <property name="sdPostSaleMapper" ref="sdPostSaleMapper"/>
+    <property name="sdPsListMapper" ref="sdPsListMapper"/>
+    <property name="sdPsBzMapper" ref="sdPsBzMapper"/>
+    <property name="sdPostSaleMapperCustom" ref="sdPostSaleMapperCustom"/>
+    <property name="sdPsBzMapperCustom" ref="sdPsBzMapperCustom"/>
+    <property name="sdPsListMapperCustom" ref="sdPsListMapperCustom"/>
+    <property name="sdPsLogMapper" ref="sdPsLogMapper"/>
+    <property name="sdPsLogMapperCustom" ref="sdPsLogMapperCustom"/>
+    <property name="kuoutlist2MapperCustom" ref="kuoutlist2MapperCustom"/>
+    <property name="sdSpListMapperCustom" ref="sdSpListMapperCustom"/>
+    <property name="sdShpgdMapper" ref="sdShpgdMapper"/>
+    <property name="sdShpgdMapperCustom" ref="sdShpgdMapperCustom"/>
+  </bean>
+
+  <!--仓库-->
+  <bean id="depotService" class="com.zhl.oa.service.impl.DepotServiceImpl">
+    <property name="productMapperCustom" ref="productMapperCustom"/>
+    <property name="kuoutMapper" ref="kuoutMapper"/>
+    <property name="kuoutMapperCustom" ref="kuoutMapperCustom"/>
+    <property name="kuoutlistMapper" ref="kuoutlistMapper"/>
+    <property name="kuMapperCustom" ref="kuMapperCustom"/>
+    <property name="kuMapper" ref="kuMapper"/>
+    <property name="kuoutlist2Mapper" ref="kuoutlist2Mapper"/>
+    <property name="sortonehyMapperCustom" ref="sortonehyMapperCustom"/>
+    <property name="kuoutlist2MapperCustom" ref="kuoutlist2MapperCustom"/>
+    <property name="gateMapper" ref="gateMapper"/>
+    <property name="sortonehyMapper" ref="sortonehyMapper"/>
+    <property name="sysSdkBillfieldvalueMapper" ref="sysSdkBillfieldvalueMapper"/>
+  </bean>
+
+  <!--销售BI-->
+  <bean id="salesBiService" class="com.zhl.oa.service.impl.SalesBiServiceImpl">
+    <property name="sdContractMapperCustom" ref="sdContractMapperCustom"/>
+    <property name="sdSalesMapperCustom" ref="sdSalesMapperCustom"/>
+    <property name="kuoutlist2MapperCustom" ref="kuoutlist2MapperCustom"/>
+    <property name="sdTeamMapperCustom" ref="sdTeamMapperCustom"/>
+    <property name="sdQualityDetailMapperCustom" ref="sdQualityDetailMapperCustom"/>
+  </bean>
+
+  <!--质检-->
+  <bean id="qualityService" class="com.zhl.oa.service.impl.QualityServiceImpl">
+    <property name="sdQualityModelMapper" ref="sdQualityModelMapper"/>
+    <property name="sdQualityModelMapperCustom" ref="sdQualityModelMapperCustom"/>
+    <property name="sdQualityDetailMapper" ref="sdQualityDetailMapper"/>
+    <property name="sdQualityDetailMapperCustom" ref="sdQualityDetailMapperCustom"/>
+    <property name="sdContractMapper" ref="sdContractMapper"/>
+    <property name="sdTeamMapperCustom" ref="sdTeamMapperCustom"/>
+    <property name="sdQualityKhmxMapper" ref="sdQualityKhmxMapper"/>
+  </bean>
+
+  <!-- 测试service -->
+  <bean id="testService" class="com.zhl.oa.service.impl.TestServiceImpl">
+    <property name="productMapperCustom" ref="productMapperCustom"/>
+  </bean>
+</beans>

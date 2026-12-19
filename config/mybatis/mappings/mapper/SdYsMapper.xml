@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdYsMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdYs" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="type" property="type" jdbcType="INTEGER" />
+        <result column="title" property="title" jdbcType="NVARCHAR" />
+        <result column="company" property="company" jdbcType="INTEGER" />
+        <result column="zzr" property="zzr" jdbcType="NVARCHAR" />
+        <result column="indate" property="indate" jdbcType="DATE" />
+        <result column="cjbz" property="cjbz" jdbcType="NVARCHAR" />
+        <result column="rate" property="rate" jdbcType="DECIMAL" />
+        <result column="money" property="money" jdbcType="DECIMAL" />
+        <result column="kymoney" property="kymoney" jdbcType="DECIMAL" />
+        <result column="symoney" property="symoney" jdbcType="DECIMAL" />
+        <result column="thmoney" property="thmoney" jdbcType="DECIMAL" />
+        <result column="kcmoney" property="kcmoney" jdbcType="DECIMAL" />
+        <result column="jsmoney" property="jsmoney" jdbcType="DECIMAL" />
+        <result column="account" property="account" jdbcType="INTEGER" />
+        <result column="isuse" property="isuse" jdbcType="INTEGER" />
+        <result column="jz_uid" property="jzUid" jdbcType="INTEGER" />
+        <result column="jz_date" property="jzDate" jdbcType="TIMESTAMP" />
+        <result column="jz_bz" property="jzBz" jdbcType="NVARCHAR" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="sp_uid" property="spUid" jdbcType="INTEGER" />
+        <result column="sp_date" property="spDate" jdbcType="TIMESTAMP" />
+        <result column="sp_bz" property="spBz" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+        <result column="yssy_list_id" property="yssyListId" jdbcType="INTEGER" />
+        <result column="sysbz" property="sysbz" jdbcType="NVARCHAR" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, type, title, company, zzr, indate, cjbz, rate, money, kymoney, symoney, thmoney, 
+        kcmoney, jsmoney, account, isuse, jz_uid, jz_date, jz_bz, status, remark, sp_uid, 
+        sp_date, sp_bz, del, create_uid, create_date, update_uid, update_date, yssy_list_id, 
+        sysbz
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_ys
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_ys
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdYs" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_ys ( type, title, 
+            company, zzr, indate, 
+            cjbz, rate, money, 
+            kymoney, symoney, thmoney, 
+            kcmoney, jsmoney, account, 
+            isuse, jz_uid, jz_date, 
+            jz_bz, status, remark, 
+            sp_uid, sp_date, sp_bz, 
+            del, create_uid, create_date, 
+            update_uid, update_date, yssy_list_id, 
+            sysbz)
+        values ( #{type,jdbcType=INTEGER}, #{title,jdbcType=NVARCHAR}, 
+            #{company,jdbcType=INTEGER}, #{zzr,jdbcType=NVARCHAR}, #{indate,jdbcType=DATE}, 
+            #{cjbz,jdbcType=NVARCHAR}, #{rate,jdbcType=DECIMAL}, #{money,jdbcType=DECIMAL}, 
+            #{kymoney,jdbcType=DECIMAL}, #{symoney,jdbcType=DECIMAL}, #{thmoney,jdbcType=DECIMAL}, 
+            #{kcmoney,jdbcType=DECIMAL}, #{jsmoney,jdbcType=DECIMAL}, #{account,jdbcType=INTEGER}, 
+            #{isuse,jdbcType=INTEGER}, #{jzUid,jdbcType=INTEGER}, #{jzDate,jdbcType=TIMESTAMP}, 
+            #{jzBz,jdbcType=NVARCHAR}, #{status,jdbcType=INTEGER}, #{remark,jdbcType=NVARCHAR}, 
+            #{spUid,jdbcType=INTEGER}, #{spDate,jdbcType=TIMESTAMP}, #{spBz,jdbcType=NVARCHAR}, 
+            #{del,jdbcType=INTEGER}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, 
+            #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP}, #{yssyListId,jdbcType=INTEGER}, 
+            #{sysbz,jdbcType=NVARCHAR})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdYs" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_ys
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="type != null" >
+                type,
+            </if>
+            <if test="title != null" >
+                title,
+            </if>
+            <if test="company != null" >
+                company,
+            </if>
+            <if test="zzr != null" >
+                zzr,
+            </if>
+            <if test="indate != null" >
+                indate,
+            </if>
+            <if test="cjbz != null" >
+                cjbz,
+            </if>
+            <if test="rate != null" >
+                rate,
+            </if>
+            <if test="money != null" >
+                money,
+            </if>
+            <if test="kymoney != null" >
+                kymoney,
+            </if>
+            <if test="symoney != null" >
+                symoney,
+            </if>
+            <if test="thmoney != null" >
+                thmoney,
+            </if>
+            <if test="kcmoney != null" >
+                kcmoney,
+            </if>
+            <if test="jsmoney != null" >
+                jsmoney,
+            </if>
+            <if test="account != null" >
+                account,
+            </if>
+            <if test="isuse != null" >
+                isuse,
+            </if>
+            <if test="jzUid != null" >
+                jz_uid,
+            </if>
+            <if test="jzDate != null" >
+                jz_date,
+            </if>
+            <if test="jzBz != null" >
+                jz_bz,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="spUid != null" >
+                sp_uid,
+            </if>
+            <if test="spDate != null" >
+                sp_date,
+            </if>
+            <if test="spBz != null" >
+                sp_bz,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+            <if test="yssyListId != null" >
+                yssy_list_id,
+            </if>
+            <if test="sysbz != null" >
+                sysbz,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="type != null" >
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="title != null" >
+                #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="company != null" >
+                #{company,jdbcType=INTEGER},
+            </if>
+            <if test="zzr != null" >
+                #{zzr,jdbcType=NVARCHAR},
+            </if>
+            <if test="indate != null" >
+                #{indate,jdbcType=DATE},
+            </if>
+            <if test="cjbz != null" >
+                #{cjbz,jdbcType=NVARCHAR},
+            </if>
+            <if test="rate != null" >
+                #{rate,jdbcType=DECIMAL},
+            </if>
+            <if test="money != null" >
+                #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="kymoney != null" >
+                #{kymoney,jdbcType=DECIMAL},
+            </if>
+            <if test="symoney != null" >
+                #{symoney,jdbcType=DECIMAL},
+            </if>
+            <if test="thmoney != null" >
+                #{thmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="kcmoney != null" >
+                #{kcmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="jsmoney != null" >
+                #{jsmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="account != null" >
+                #{account,jdbcType=INTEGER},
+            </if>
+            <if test="isuse != null" >
+                #{isuse,jdbcType=INTEGER},
+            </if>
+            <if test="jzUid != null" >
+                #{jzUid,jdbcType=INTEGER},
+            </if>
+            <if test="jzDate != null" >
+                #{jzDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jzBz != null" >
+                #{jzBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="spUid != null" >
+                #{spUid,jdbcType=INTEGER},
+            </if>
+            <if test="spDate != null" >
+                #{spDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="spBz != null" >
+                #{spBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="yssyListId != null" >
+                #{yssyListId,jdbcType=INTEGER},
+            </if>
+            <if test="sysbz != null" >
+                #{sysbz,jdbcType=NVARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdYs" >
+        update sd_ys
+        <set >
+            <if test="type != null" >
+                type = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="title != null" >
+                title = #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="company != null" >
+                company = #{company,jdbcType=INTEGER},
+            </if>
+            <if test="zzr != null" >
+                zzr = #{zzr,jdbcType=NVARCHAR},
+            </if>
+            <if test="indate != null" >
+                indate = #{indate,jdbcType=DATE},
+            </if>
+            <if test="cjbz != null" >
+                cjbz = #{cjbz,jdbcType=NVARCHAR},
+            </if>
+            <if test="rate != null" >
+                rate = #{rate,jdbcType=DECIMAL},
+            </if>
+            <if test="money != null" >
+                money = #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="kymoney != null" >
+                kymoney = #{kymoney,jdbcType=DECIMAL},
+            </if>
+            <if test="symoney != null" >
+                symoney = #{symoney,jdbcType=DECIMAL},
+            </if>
+            <if test="thmoney != null" >
+                thmoney = #{thmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="kcmoney != null" >
+                kcmoney = #{kcmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="jsmoney != null" >
+                jsmoney = #{jsmoney,jdbcType=DECIMAL},
+            </if>
+            <if test="account != null" >
+                account = #{account,jdbcType=INTEGER},
+            </if>
+            <if test="isuse != null" >
+                isuse = #{isuse,jdbcType=INTEGER},
+            </if>
+            <if test="jzUid != null" >
+                jz_uid = #{jzUid,jdbcType=INTEGER},
+            </if>
+            <if test="jzDate != null" >
+                jz_date = #{jzDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jzBz != null" >
+                jz_bz = #{jzBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="spUid != null" >
+                sp_uid = #{spUid,jdbcType=INTEGER},
+            </if>
+            <if test="spDate != null" >
+                sp_date = #{spDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="spBz != null" >
+                sp_bz = #{spBz,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="yssyListId != null" >
+                yssy_list_id = #{yssyListId,jdbcType=INTEGER},
+            </if>
+            <if test="sysbz != null" >
+                sysbz = #{sysbz,jdbcType=NVARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdYs" >
+        update sd_ys
+        set type = #{type,jdbcType=INTEGER},
+            title = #{title,jdbcType=NVARCHAR},
+            company = #{company,jdbcType=INTEGER},
+            zzr = #{zzr,jdbcType=NVARCHAR},
+            indate = #{indate,jdbcType=DATE},
+            cjbz = #{cjbz,jdbcType=NVARCHAR},
+            rate = #{rate,jdbcType=DECIMAL},
+            money = #{money,jdbcType=DECIMAL},
+            kymoney = #{kymoney,jdbcType=DECIMAL},
+            symoney = #{symoney,jdbcType=DECIMAL},
+            thmoney = #{thmoney,jdbcType=DECIMAL},
+            kcmoney = #{kcmoney,jdbcType=DECIMAL},
+            jsmoney = #{jsmoney,jdbcType=DECIMAL},
+            account = #{account,jdbcType=INTEGER},
+            isuse = #{isuse,jdbcType=INTEGER},
+            jz_uid = #{jzUid,jdbcType=INTEGER},
+            jz_date = #{jzDate,jdbcType=TIMESTAMP},
+            jz_bz = #{jzBz,jdbcType=NVARCHAR},
+            status = #{status,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=NVARCHAR},
+            sp_uid = #{spUid,jdbcType=INTEGER},
+            sp_date = #{spDate,jdbcType=TIMESTAMP},
+            sp_bz = #{spBz,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP},
+            yssy_list_id = #{yssyListId,jdbcType=INTEGER},
+            sysbz = #{sysbz,jdbcType=NVARCHAR}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

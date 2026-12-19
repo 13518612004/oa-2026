@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdQualityModelMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdQualityModelCustom"
+             extends="com.zhl.oa.mapper.SdQualityModelMapper.BaseResultMap">
+    <result column="process_name" property="processName" jdbcType="NVARCHAR" />
+  </resultMap>
+
+  <select id="selectQualityModelByProcessIds" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdQualityModelCustom">
+    select p.name process_name, m.*
+    from sd_quality_type q
+    inner join sd_car_type ct on ct.type_id = q.type_id
+    inner join sd_contract c on c.type_id = ct.id
+    inner join sd_quality_model m on q.quality_id = m.id
+    inner join sd_process p on p.id = m.procee_id
+    <where>
+      c.id = #{contractId}
+      and p.del = 1 and m.del = 1 and q.del = 1 and c.del = 1 and m.qmtype = 1
+      <if test="processIds != null">
+        and p.id in
+        <foreach collection="processIds" item="processId" open="(" close=")" separator=",">#{processId}</foreach>
+      </if>
+    </where>
+    order by p.id, m.sort
+  </select>
+
+  <select id="selectFinal" resultMap="BaseResultMap">
+    select id, num, title from sd_quality_model where qmtype = 2 and del = 1 order by sort
+  </select>
+</mapper>

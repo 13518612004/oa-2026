@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdPsLogMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdPsLogCustom">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="ps_id" property="psId" jdbcType="INTEGER"/>
+    <result column="version" property="version" jdbcType="INTEGER"/>
+    <result column="spjg" property="spjg" jdbcType="INTEGER"/>
+    <result column="spyj" property="spyj" jdbcType="NVARCHAR"/>
+    <result column="del" property="del" jdbcType="INTEGER"/>
+    <result column="sp_uid" property="spUid" jdbcType="INTEGER"/>
+    <result column="sp_date" property="spDate" jdbcType="TIMESTAMP"/>
+    <result column="sp_user_name" property="spUserName" jdbcType="NVARCHAR"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        ps_id, version, spjg, spyj, sp_date, g.name sp_user_name
+    </sql>
+
+  <select id="selectByPs" parameterType="com.zhl.oa.model.SdPsLog" resultMap="BaseResultMap">
+    select
+      <include refid="Base_Column_List"/>
+    from sd_ps_log p
+    inner join gate g on g.ord = p.sp_uid
+    where ps_id = #{psId} and p.del = #{del}
+    order by id
+   </select>
+</mapper>

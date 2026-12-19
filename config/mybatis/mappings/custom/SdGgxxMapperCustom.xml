@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdGgxxMapperCustom" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdGgxxCustom" extends="com.zhl.oa.mapper.SdGgxxMapper.BaseResultMap" >
+      <result column="contract_no" property="contractNo" jdbcType="NVARCHAR"/>
+      <result column="sp_name" property="spName" jdbcType="NVARCHAR"/>
+      <result column="create_name" property="createName" jdbcType="NVARCHAR"/>
+      <result column="update_name" property="updateName" jdbcType="NVARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List2" >
+         id, cont_list_id, ggxh, zj, hx, wxcc, zbzl, ggbz, vin, version, status, sp_uid, sp_date, sp_remark,
+        create_uid, create_date, update_uid, update_date
+    </sql>
+    
+    <select id="selectByContListId" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List2" />
+        from sd_ggxx
+        where cont_list_id = #{contListId}
+    </select>
+
+    <sql id="Base_Column_List" >
+        id, cont_list_id, ggxh, zj, hx, wxcc, zbzl, ggbz, create_uid, create_date, update_uid, 
+        update_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        *
+        from sd_ggxx
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_ggxx
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <select id="selectDSList" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdGgxxCustom">
+      select c.contract_no, g. *, g1.name sp_name, g2.name create_name, g3.name update_name from sd_ggxx g
+        inner join sd_contract_list l on l.id = g.cont_list_id
+        inner join sd_contract c on c.id = l.contract_id
+        left join gate g1 on g1.ord = g.sp_uid
+        left join gate g2 on g2.ord = g.create_uid
+        left join gate g3 on g3.ord = g.update_uid
+      where g.status = #{status}
+      order by g.update_date
+    </select>
+
+    <select id="selectDSDetail" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdGgxxCustom">
+      select l.* , l.del_date update_date, g1.name sp_name, g2.name create_name, g3.name update_name from sd_ggxx g
+        inner join sd_ggxx_log l on g.id = l.ggxx_id
+        left join gate g1 on g1.ord = l.sp_uid
+        left join gate g2 on g2.ord = l.create_uid
+        left join gate g3 on g3.ord = l.del_uid
+      where g.id = #{id}
+      order by l.id desc
+    </select>
+</mapper>

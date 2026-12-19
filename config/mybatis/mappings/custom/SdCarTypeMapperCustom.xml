@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdCarTypeMapperCustom" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdCarTypeCustom"
+               extends="com.zhl.oa.mapper.SdCarTypeMapper.BaseResultMap" >
+
+        <result column="process_name" property="processName" jdbcType="VARCHAR" />
+        <result column="unit_pay" property="unitPay" jdbcType="DECIMAL" />
+        <result column="remark" property="remark" jdbcType="VARCHAR" />
+    </resultMap>
+
+    <select id="selectAll" resultType="com.zhl.oa.model.SdCarType">
+    	select * from sd_car_type where del = 1 order by sort
+    </select>
+
+    <select id="selectTypeMoney" resultMap="BaseResultMap" parameterType="int">
+        select c.name, d.name process_name, p.unit_pay, remark from sd_car_type c
+        left join sd_unit_pay p on p.type_id = c.id
+        left join sd_process d on d.id = p.process_id and d.del = 1
+        where c.id = #{id}
+        order by c.id, d.sort
+    </select>
+</mapper>

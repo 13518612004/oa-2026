@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdSpListMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSpList" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="sp_id" property="spId" jdbcType="INTEGER" />
+        <result column="name" property="name" jdbcType="NVARCHAR" />
+        <result column="roles" property="roles" jdbcType="NVARCHAR" />
+        <result column="next" property="next" jdbcType="INTEGER" />
+        <result column="money1" property="money1" jdbcType="INTEGER" />
+        <result column="money2" property="money2" jdbcType="INTEGER" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, ord, sp_id, name, roles, next, money1, money2, del, create_uid, create_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select
+        <include refid="Base_Column_List" />
+        from sd_sp_list
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_sp_list
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdSpList" >
+        insert into sd_sp_list (id, ord, sp_id,
+            name, roles, next,
+            money1, money2, del,
+            create_uid, create_date)
+        values (#{id,jdbcType=INTEGER}, #{ord,jdbcType=INTEGER}, #{spId,jdbcType=INTEGER},
+            #{name,jdbcType=NVARCHAR}, #{roles,jdbcType=NVARCHAR}, #{next,jdbcType=INTEGER},
+            #{money1,jdbcType=INTEGER}, #{money2,jdbcType=INTEGER}, #{del,jdbcType=INTEGER},
+            #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdSpList" >
+        insert into sd_sp_list
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="spId != null" >
+                sp_id,
+            </if>
+            <if test="name != null" >
+                name,
+            </if>
+            <if test="roles != null" >
+                roles,
+            </if>
+            <if test="next != null" >
+                next,
+            </if>
+            <if test="money1 != null" >
+                money1,
+            </if>
+            <if test="money2 != null" >
+                money2,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="spId != null" >
+                #{spId,jdbcType=INTEGER},
+            </if>
+            <if test="name != null" >
+                #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="roles != null" >
+                #{roles,jdbcType=NVARCHAR},
+            </if>
+            <if test="next != null" >
+                #{next,jdbcType=INTEGER},
+            </if>
+            <if test="money1 != null" >
+                #{money1,jdbcType=INTEGER},
+            </if>
+            <if test="money2 != null" >
+                #{money2,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdSpList" >
+        update sd_sp_list
+        <set >
+            <if test="ord != null" >
+                ord = #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="spId != null" >
+                sp_id = #{spId,jdbcType=INTEGER},
+            </if>
+            <if test="name != null" >
+                name = #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="roles != null" >
+                roles = #{roles,jdbcType=NVARCHAR},
+            </if>
+            <if test="next != null" >
+                next = #{next,jdbcType=INTEGER},
+            </if>
+            <if test="money1 != null" >
+                money1 = #{money1,jdbcType=INTEGER},
+            </if>
+            <if test="money2 != null" >
+                money2 = #{money2,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdSpList" >
+        update sd_sp_list
+        set ord = #{ord,jdbcType=INTEGER},
+            sp_id = #{spId,jdbcType=INTEGER},
+            name = #{name,jdbcType=NVARCHAR},
+            roles = #{roles,jdbcType=NVARCHAR},
+            next = #{next,jdbcType=INTEGER},
+            money1 = #{money1,jdbcType=INTEGER},
+            money2 = #{money2,jdbcType=INTEGER},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

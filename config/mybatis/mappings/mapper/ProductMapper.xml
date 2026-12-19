@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.ProductMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.Product" >
+        <result column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="title" property="title" jdbcType="NVARCHAR" />
+        <result column="type1" property="type1" jdbcType="NVARCHAR" />
+        <result column="sort1" property="sort1" jdbcType="INTEGER" />
+        <result column="unit" property="unit" jdbcType="NVARCHAR" />
+        <result column="order1" property="order1" jdbcType="NVARCHAR" />
+        <result column="priceMode" property="pricemode" jdbcType="INTEGER" />
+        <result column="price1" property="price1" jdbcType="DECIMAL" />
+        <result column="price2" property="price2" jdbcType="DECIMAL" />
+        <result column="aleat1" property="aleat1" jdbcType="DECIMAL" />
+        <result column="aleat2" property="aleat2" jdbcType="DECIMAL" />
+        <result column="per1" property="per1" jdbcType="DOUBLE" />
+        <result column="intro1" property="intro1" jdbcType="LONGNVARCHAR" />
+        <result column="intro2" property="intro2" jdbcType="LONGNVARCHAR" />
+        <result column="intro3" property="intro3" jdbcType="LONGNVARCHAR" />
+        <result column="date7" property="date7" jdbcType="TIMESTAMP" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="delcate" property="delcate" jdbcType="INTEGER" />
+        <result column="deldate" property="deldate" jdbcType="TIMESTAMP" />
+        <result column="jf" property="jf" jdbcType="DECIMAL" />
+        <result column="yxq" property="yxq" jdbcType="INTEGER" />
+        <result column="unit_yxq" property="unitYxq" jdbcType="INTEGER" />
+        <result column="num_tc" property="numTc" jdbcType="DECIMAL" />
+        <result column="pym" property="pym" jdbcType="NVARCHAR" />
+        <result column="addcate" property="addcate" jdbcType="INTEGER" />
+        <result column="company" property="company" jdbcType="INTEGER" />
+        <result column="unitjb" property="unitjb" jdbcType="INTEGER" />
+        <result column="zdy1" property="zdy1" jdbcType="NVARCHAR" />
+        <result column="zdy2" property="zdy2" jdbcType="NVARCHAR" />
+        <result column="zdy3" property="zdy3" jdbcType="NVARCHAR" />
+        <result column="zdy4" property="zdy4" jdbcType="NVARCHAR" />
+        <result column="zdy5" property="zdy5" jdbcType="INTEGER" />
+        <result column="zdy6" property="zdy6" jdbcType="INTEGER" />
+        <result column="num_sc" property="numSc" jdbcType="DECIMAL" />
+        <result column="User_List" property="userList" jdbcType="VARCHAR" />
+        <result column="period" property="period" jdbcType="DECIMAL" />
+        <result column="QC_id" property="qcId" jdbcType="INTEGER" />
+        <result column="invoiceTypes" property="invoicetypes" jdbcType="VARCHAR" />
+        <result column="includeTax" property="includetax" jdbcType="INTEGER" />
+        <result column="canOutStore" property="canoutstore" jdbcType="INTEGER" />
+        <result column="Roles" property="roles" jdbcType="VARCHAR" />
+        <result column="PurchaleadDays" property="purchaleaddays" jdbcType="INTEGER" />
+        <result column="WastAge" property="wastage" jdbcType="DECIMAL" />
+        <result column="SafeNum" property="safenum" jdbcType="DECIMAL" />
+        <result column="ProduceleadDays" property="produceleaddays" jdbcType="INTEGER" />
+        <result column="extleadDays" property="extleaddays" jdbcType="INTEGER" />
+        <result column="extleadNum" property="extleadnum" jdbcType="DECIMAL" />
+        <result column="QualityType" property="qualitytype" jdbcType="INTEGER" />
+        <result column="tcsort1" property="tcsort1" jdbcType="INTEGER" />
+        <result column="tcsort2" property="tcsort2" jdbcType="INTEGER" />
+        <result column="RemindNum" property="remindnum" jdbcType="DECIMAL" />
+        <result column="RemindUnit" property="remindunit" jdbcType="INTEGER" />
+        <result column="RemindPerson" property="remindperson" jdbcType="VARCHAR" />
+        <result column="MaintainNum" property="maintainnum" jdbcType="DECIMAL" />
+        <result column="MaintainUnit" property="maintainunit" jdbcType="INTEGER" />
+        <result column="RootSort1" property="rootSort1" jdbcType="INTEGER" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.Product" >
+        insert into product (ord, title, type1, 
+            sort1, unit, order1, 
+            priceMode, price1, price2, 
+            aleat1, aleat2, per1, 
+            intro1, intro2, intro3, 
+            date7, del, delcate, 
+            deldate, jf, yxq, 
+            unit_yxq, num_tc, pym, 
+            addcate, company, unitjb, 
+            zdy1, zdy2, zdy3, 
+            zdy4, zdy5, zdy6, 
+            num_sc, User_List, period, 
+            QC_id, invoiceTypes, includeTax, 
+            canOutStore, Roles, PurchaleadDays, 
+            WastAge, SafeNum, ProduceleadDays, 
+            extleadDays, extleadNum, QualityType, 
+            tcsort1, tcsort2, RemindNum, 
+            RemindUnit, RemindPerson, MaintainNum, 
+            MaintainUnit)
+        values (#{ord,jdbcType=INTEGER}, #{title,jdbcType=NVARCHAR}, #{type1,jdbcType=NVARCHAR}, 
+            #{sort1,jdbcType=INTEGER}, #{unit,jdbcType=NVARCHAR}, #{order1,jdbcType=NVARCHAR}, 
+            #{pricemode,jdbcType=INTEGER}, #{price1,jdbcType=DECIMAL}, #{price2,jdbcType=DECIMAL}, 
+            #{aleat1,jdbcType=DECIMAL}, #{aleat2,jdbcType=DECIMAL}, #{per1,jdbcType=DOUBLE}, 
+            #{intro1,jdbcType=LONGNVARCHAR}, #{intro2,jdbcType=LONGNVARCHAR}, #{intro3,jdbcType=LONGNVARCHAR}, 
+            #{date7,jdbcType=TIMESTAMP}, #{del,jdbcType=INTEGER}, #{delcate,jdbcType=INTEGER}, 
+            #{deldate,jdbcType=TIMESTAMP}, #{jf,jdbcType=DECIMAL}, #{yxq,jdbcType=INTEGER}, 
+            #{unitYxq,jdbcType=INTEGER}, #{numTc,jdbcType=DECIMAL}, #{pym,jdbcType=NVARCHAR}, 
+            #{addcate,jdbcType=INTEGER}, #{company,jdbcType=INTEGER}, #{unitjb,jdbcType=INTEGER}, 
+            #{zdy1,jdbcType=NVARCHAR}, #{zdy2,jdbcType=NVARCHAR}, #{zdy3,jdbcType=NVARCHAR}, 
+            #{zdy4,jdbcType=NVARCHAR}, #{zdy5,jdbcType=INTEGER}, #{zdy6,jdbcType=INTEGER}, 
+            #{numSc,jdbcType=DECIMAL}, #{userList,jdbcType=VARCHAR}, #{period,jdbcType=DECIMAL}, 
+            #{qcId,jdbcType=INTEGER}, #{invoicetypes,jdbcType=VARCHAR}, #{includetax,jdbcType=INTEGER}, 
+            #{canoutstore,jdbcType=INTEGER}, #{roles,jdbcType=VARCHAR}, #{purchaleaddays,jdbcType=INTEGER}, 
+            #{wastage,jdbcType=DECIMAL}, #{safenum,jdbcType=DECIMAL}, #{produceleaddays,jdbcType=INTEGER}, 
+            #{extleaddays,jdbcType=INTEGER}, #{extleadnum,jdbcType=DECIMAL}, #{qualitytype,jdbcType=INTEGER}, 
+            #{tcsort1,jdbcType=INTEGER}, #{tcsort2,jdbcType=INTEGER}, #{remindnum,jdbcType=DECIMAL}, 
+            #{remindunit,jdbcType=INTEGER}, #{remindperson,jdbcType=VARCHAR}, #{maintainnum,jdbcType=DECIMAL}, 
+            #{maintainunit,jdbcType=INTEGER})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.Product" >
+        insert into product
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="title != null" >
+                title,
+            </if>
+            <if test="type1 != null" >
+                type1,
+            </if>
+            <if test="sort1 != null" >
+                sort1,
+            </if>
+            <if test="unit != null" >
+                unit,
+            </if>
+            <if test="order1 != null" >
+                order1,
+            </if>
+            <if test="pricemode != null" >
+                priceMode,
+            </if>
+            <if test="price1 != null" >
+                price1,
+            </if>
+            <if test="price2 != null" >
+                price2,
+            </if>
+            <if test="aleat1 != null" >
+                aleat1,
+            </if>
+            <if test="aleat2 != null" >
+                aleat2,
+            </if>
+            <if test="per1 != null" >
+                per1,
+            </if>
+            <if test="intro1 != null" >
+                intro1,
+            </if>
+            <if test="intro2 != null" >
+                intro2,
+            </if>
+            <if test="intro3 != null" >
+                intro3,
+            </if>
+            <if test="date7 != null" >
+                date7,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="delcate != null" >
+                delcate,
+            </if>
+            <if test="deldate != null" >
+                deldate,
+            </if>
+            <if test="jf != null" >
+                jf,
+            </if>
+            <if test="yxq != null" >
+                yxq,
+            </if>
+            <if test="unitYxq != null" >
+                unit_yxq,
+            </if>
+            <if test="numTc != null" >
+                num_tc,
+            </if>
+            <if test="pym != null" >
+                pym,
+            </if>
+            <if test="addcate != null" >
+                addcate,
+            </if>
+            <if test="company != null" >
+                company,
+            </if>
+            <if test="unitjb != null" >
+                unitjb,
+            </if>
+            <if test="zdy1 != null" >
+                zdy1,
+            </if>
+            <if test="zdy2 != null" >
+                zdy2,
+            </if>
+            <if test="zdy3 != null" >
+                zdy3,
+            </if>
+            <if test="zdy4 != null" >
+                zdy4,
+            </if>
+            <if test="zdy5 != null" >
+                zdy5,
+            </if>
+            <if test="zdy6 != null" >
+                zdy6,
+            </if>
+            <if test="numSc != null" >
+                num_sc,
+            </if>
+            <if test="userList != null" >
+                User_List,
+            </if>
+            <if test="period != null" >
+                period,
+            </if>
+            <if test="qcId != null" >
+                QC_id,
+            </if>
+            <if test="invoicetypes != null" >
+                invoiceTypes,
+            </if>
+            <if test="includetax != null" >
+                includeTax,
+            </if>
+            <if test="canoutstore != null" >
+                canOutStore,
+            </if>
+            <if test="roles != null" >
+                Roles,
+            </if>
+            <if test="purchaleaddays != null" >
+                PurchaleadDays,
+            </if>
+            <if test="wastage != null" >
+                WastAge,
+            </if>
+            <if test="safenum != null" >
+                SafeNum,
+            </if>
+            <if test="produceleaddays != null" >
+                ProduceleadDays,
+            </if>
+            <if test="extleaddays != null" >
+                extleadDays,
+            </if>
+            <if test="extleadnum != null" >
+                extleadNum,
+            </if>
+            <if test="qualitytype != null" >
+                QualityType,
+            </if>
+            <if test="tcsort1 != null" >
+                tcsort1,
+            </if>
+            <if test="tcsort2 != null" >
+                tcsort2,
+            </if>
+            <if test="remindnum != null" >
+                RemindNum,
+            </if>
+            <if test="remindunit != null" >
+                RemindUnit,
+            </if>
+            <if test="remindperson != null" >
+                RemindPerson,
+            </if>
+            <if test="maintainnum != null" >
+                MaintainNum,
+            </if>
+            <if test="maintainunit != null" >
+                MaintainUnit,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="title != null" >
+                #{title,jdbcType=NVARCHAR},
+            </if>
+            <if test="type1 != null" >
+                #{type1,jdbcType=NVARCHAR},
+            </if>
+            <if test="sort1 != null" >
+                #{sort1,jdbcType=INTEGER},
+            </if>
+            <if test="unit != null" >
+                #{unit,jdbcType=NVARCHAR},
+            </if>
+            <if test="order1 != null" >
+                #{order1,jdbcType=NVARCHAR},
+            </if>
+            <if test="pricemode != null" >
+                #{pricemode,jdbcType=INTEGER},
+            </if>
+            <if test="price1 != null" >
+                #{price1,jdbcType=DECIMAL},
+            </if>
+            <if test="price2 != null" >
+                #{price2,jdbcType=DECIMAL},
+            </if>
+            <if test="aleat1 != null" >
+                #{aleat1,jdbcType=DECIMAL},
+            </if>
+            <if test="aleat2 != null" >
+                #{aleat2,jdbcType=DECIMAL},
+            </if>
+            <if test="per1 != null" >
+                #{per1,jdbcType=DOUBLE},
+            </if>
+            <if test="intro1 != null" >
+                #{intro1,jdbcType=LONGNVARCHAR},
+            </if>
+            <if test="intro2 != null" >
+                #{intro2,jdbcType=LONGNVARCHAR},
+            </if>
+            <if test="intro3 != null" >
+                #{intro3,jdbcType=LONGNVARCHAR},
+            </if>
+            <if test="date7 != null" >
+                #{date7,jdbcType=TIMESTAMP},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="delcate != null" >
+                #{delcate,jdbcType=INTEGER},
+            </if>
+            <if test="deldate != null" >
+                #{deldate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jf != null" >
+                #{jf,jdbcType=DECIMAL},
+            </if>
+            <if test="yxq != null" >
+                #{yxq,jdbcType=INTEGER},
+            </if>
+            <if test="unitYxq != null" >
+                #{unitYxq,jdbcType=INTEGER},
+            </if>
+            <if test="numTc != null" >
+                #{numTc,jdbcType=DECIMAL},
+            </if>
+            <if test="pym != null" >
+                #{pym,jdbcType=NVARCHAR},
+            </if>
+            <if test="addcate != null" >
+                #{addcate,jdbcType=INTEGER},
+            </if>
+            <if test="company != null" >
+                #{company,jdbcType=INTEGER},
+            </if>
+            <if test="unitjb != null" >
+                #{unitjb,jdbcType=INTEGER},
+            </if>
+            <if test="zdy1 != null" >
+                #{zdy1,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy2 != null" >
+                #{zdy2,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy3 != null" >
+                #{zdy3,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy4 != null" >
+                #{zdy4,jdbcType=NVARCHAR},
+            </if>
+            <if test="zdy5 != null" >
+                #{zdy5,jdbcType=INTEGER},
+            </if>
+            <if test="zdy6 != null" >
+                #{zdy6,jdbcType=INTEGER},
+            </if>
+            <if test="numSc != null" >
+                #{numSc,jdbcType=DECIMAL},
+            </if>
+            <if test="userList != null" >
+                #{userList,jdbcType=VARCHAR},
+            </if>
+            <if test="period != null" >
+                #{period,jdbcType=DECIMAL},
+            </if>
+            <if test="qcId != null" >
+                #{qcId,jdbcType=INTEGER},
+            </if>
+            <if test="invoicetypes != null" >
+                #{invoicetypes,jdbcType=VARCHAR},
+            </if>
+            <if test="includetax != null" >
+                #{includetax,jdbcType=INTEGER},
+            </if>
+            <if test="canoutstore != null" >
+                #{canoutstore,jdbcType=INTEGER},
+            </if>
+            <if test="roles != null" >
+                #{roles,jdbcType=VARCHAR},
+            </if>
+            <if test="purchaleaddays != null" >
+                #{purchaleaddays,jdbcType=INTEGER},
+            </if>
+            <if test="wastage != null" >
+                #{wastage,jdbcType=DECIMAL},
+            </if>
+            <if test="safenum != null" >
+                #{safenum,jdbcType=DECIMAL},
+            </if>
+            <if test="produceleaddays != null" >
+                #{produceleaddays,jdbcType=INTEGER},
+            </if>
+            <if test="extleaddays != null" >
+                #{extleaddays,jdbcType=INTEGER},
+            </if>
+            <if test="extleadnum != null" >
+                #{extleadnum,jdbcType=DECIMAL},
+            </if>
+            <if test="qualitytype != null" >
+                #{qualitytype,jdbcType=INTEGER},
+            </if>
+            <if test="tcsort1 != null" >
+                #{tcsort1,jdbcType=INTEGER},
+            </if>
+            <if test="tcsort2 != null" >
+                #{tcsort2,jdbcType=INTEGER},
+            </if>
+            <if test="remindnum != null" >
+                #{remindnum,jdbcType=DECIMAL},
+            </if>
+            <if test="remindunit != null" >
+                #{remindunit,jdbcType=INTEGER},
+            </if>
+            <if test="remindperson != null" >
+                #{remindperson,jdbcType=VARCHAR},
+            </if>
+            <if test="maintainnum != null" >
+                #{maintainnum,jdbcType=DECIMAL},
+            </if>
+            <if test="maintainunit != null" >
+                #{maintainunit,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+</mapper>

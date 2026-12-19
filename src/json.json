@@ -1,0 +1,148 @@
+{
+  "docs": [
+    {
+      "fileId": "3040f1bfc9bd4bb1b1d50a20ea659f05",
+      "fileName": "20240108001"
+    }
+  ],
+  "signFlowConfig": {
+    "signFlowTitle": "首达汽车合同签署",
+    "autoStart": true,
+    "autoFinish": true,
+    "signConfig": {
+      "availableSignClientTypes": "1,2",
+      "showBatchDropSealButton": true
+    },
+    "noticeConfig": {
+      "noticeTypes": "1,2"
+    },
+    "notifyUrl": "请设置异步回调地址，以http开始",
+    "redirectConfig": {
+      "redirectUrl": "请设置重定向地址，以http开始"
+    }
+  },
+  "signers": [
+    {
+      "orgSignerInfo": {
+        "orgName": "山东首达汽车制造有限公司",
+        "transactorInfo": {
+          "psnAccount": "17862298056"
+        }
+      },
+      "signConfig": {
+        "forcedReadingTime": 10,
+        "signOrder": 2
+      },
+      "signerType": 1,
+      "signFields": [
+        {
+          "customBizNum": "自定义编码",
+          "fileId": "3040f1bfc9bd4bb1b1d50a20ea659f05",
+          "normalSignFieldConfig": {
+            "signFieldPosition": {
+              "positionPage": "1",
+              "positionX": 500,
+              "positionY": 700
+            },
+            "signFieldStyle": 1
+          }
+        }
+      ]
+    },
+    {
+      "orgSignerInfo": {
+        "orgName": "山东首达汽车制造有限公司",
+        "transactorInfo": {
+          "psnAccount": "17862298056"
+        }
+      },
+      "signConfig": {
+        "forcedReadingTime": 10,
+        "signOrder": 2
+      },
+      "signerType": 1,
+      "signFields": [
+        {
+          "customBizNum": "自定义编码",
+          "fileId": "3040f1bfc9bd4bb1b1d50a20ea659f05",
+          "normalSignFieldConfig": {
+            "signFieldPosition": {
+              "positionPage": "1",
+              "positionX": 500,
+              "positionY": 700
+            },
+            "signFieldStyle": 1
+          }
+        }
+      ]
+    },
+    {
+      "orgSignerInfo": {
+        "orgName": "山东首达汽车制造有限公司",
+        "transactorInfo": {
+          "psnAccount": "17862298056"
+        }
+      },
+      "signConfig": {
+        "forcedReadingTime": 10,
+        "signOrder": 1
+      },
+      "signerType": 1,
+      "signFields": [
+        {
+          "customBizNum": "自定义编码",
+          "fileId": "3040f1bfc9bd4bb1b1d50a20ea659f05",
+          "normalSignFieldConfig": {
+            "signFieldPosition": {
+              "positionPage": "1",
+              "positionX": 80,
+              "positionY": 700
+            },
+            "signFieldStyle": 1,
+            "assignedSealId": "75712803-7335-479b-9666-670ed39d8ae2"
+          }
+        }
+      ]
+    }
+  ]
+}
+
+
+{
+  "code": 0,
+  "data": {
+    "keywordPositions": [
+      {
+        "searchResult": true,
+        "positions": [
+          {
+            "coordinates": [
+              {
+                "positionY": 653.35,
+                "positionX": 28.08
+              }
+            ],
+            "pageNum": 2
+          }
+        ],
+        "keyword": "(供方)委托代理人"
+      },
+      {
+        "searchResult": true,
+        "positions": [
+          {
+            "coordinates": [
+              {
+                "positionY": 653.35,
+                "positionX": 315.959
+              }
+            ],
+            "pageNum": 2
+          }
+        ],
+        "keyword": "(需方)委托代理人"
+      }
+    ]
+  },
+  "message": "成功"
+}

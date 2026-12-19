@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdSalerIncomeMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSalerIncome" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="year" property="year" jdbcType="INTEGER" />
+        <result column="area" property="area" jdbcType="INTEGER" />
+        <result column="type" property="type" jdbcType="INTEGER" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="task_total" property="taskTotal" jdbcType="INTEGER" />
+        <result column="wc_total" property="wcTotal" jdbcType="DOUBLE" />
+        <result column="js_total" property="jsTotal" jdbcType="DOUBLE" />
+        <result column="cincome" property="cincome" jdbcType="DECIMAL" />
+        <result column="lincome" property="lincome" jdbcType="DECIMAL" />
+        <result column="income" property="income" jdbcType="DECIMAL" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="js_date" property="jsDate" jdbcType="TIMESTAMP" />
+        <result column="js_uid" property="jsUid" jdbcType="INTEGER" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, year, area, type, status, task_total, wc_total, js_total, cincome, lincome, income,
+        remark, js_date, js_uid, del, update_uid, update_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_saler_income
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_saler_income
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdSalerIncome" >
+        insert into sd_saler_income (id, year, area, 
+            type, status, task_total, 
+            wc_total, js_total, cincome,
+            lincome, income, remark, 
+            js_date, js_uid, del, 
+            update_uid, update_date)
+        values (#{id,jdbcType=INTEGER}, #{year,jdbcType=INTEGER}, #{area,jdbcType=INTEGER}, 
+            #{type,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, #{taskTotal,jdbcType=INTEGER}, 
+            #{wcTotal,jdbcType=DOUBLE}, #{jsTotal,jdbcType=DOUBLE}, #{cincome,jdbcType=DECIMAL},
+            #{lincome,jdbcType=DECIMAL}, #{income,jdbcType=DECIMAL}, #{remark,jdbcType=NVARCHAR}, 
+            #{jsDate,jdbcType=TIMESTAMP}, #{jsUid,jdbcType=INTEGER}, #{del,jdbcType=INTEGER}, 
+            #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdSalerIncome" >
+        insert into sd_saler_income
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="year != null" >
+                year,
+            </if>
+            <if test="area != null" >
+                area,
+            </if>
+            <if test="type != null" >
+                type,
+            </if>
+            <if test="status != null" >
+                status,
+            </if>
+            <if test="taskTotal != null" >
+                task_total,
+            </if>
+            <if test="wcTotal != null" >
+                wc_total,
+            </if>
+            <if test="jsTotal != null" >
+                js_total,
+            </if>
+            <if test="cincome != null" >
+                cincome,
+            </if>
+            <if test="lincome != null" >
+                lincome,
+            </if>
+            <if test="income != null" >
+                income,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="jsDate != null" >
+                js_date,
+            </if>
+            <if test="jsUid != null" >
+                js_uid,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="year != null" >
+                #{year,jdbcType=INTEGER},
+            </if>
+            <if test="area != null" >
+                #{area,jdbcType=INTEGER},
+            </if>
+            <if test="type != null" >
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="taskTotal != null" >
+                #{taskTotal,jdbcType=INTEGER},
+            </if>
+            <if test="wcTotal != null" >
+                #{wcTotal,jdbcType=DOUBLE},
+            </if>
+            <if test="jsTotal != null" >
+                #{jsTotal,jdbcType=DOUBLE},
+            </if>
+            <if test="cincome != null" >
+                #{cincome,jdbcType=DECIMAL},
+            </if>
+            <if test="lincome != null" >
+                #{lincome,jdbcType=DECIMAL},
+            </if>
+            <if test="income != null" >
+                #{income,jdbcType=DECIMAL},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="jsDate != null" >
+                #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jsUid != null" >
+                #{jsUid,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdSalerIncome" >
+        update sd_saler_income
+        <set >
+            <if test="year != null" >
+                year = #{year,jdbcType=INTEGER},
+            </if>
+            <if test="area != null" >
+                area = #{area,jdbcType=INTEGER},
+            </if>
+            <if test="type != null" >
+                type = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="status != null" >
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="taskTotal != null" >
+                task_total = #{taskTotal,jdbcType=INTEGER},
+            </if>
+            <if test="wcTotal != null" >
+                wc_total = #{wcTotal,jdbcType=DOUBLE},
+            </if>
+            <if test="jsTotal != null" >
+                js_total = #{jsTotal,jdbcType=DOUBLE},
+            </if>
+            <if test="cincome != null" >
+                cincome = #{cincome,jdbcType=DECIMAL},
+            </if>
+            <if test="lincome != null" >
+                lincome = #{lincome,jdbcType=DECIMAL},
+            </if>
+            <if test="income != null" >
+                income = #{income,jdbcType=DECIMAL},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="jsDate != null" >
+                js_date = #{jsDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="jsUid != null" >
+                js_uid = #{jsUid,jdbcType=INTEGER},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdSalerIncome" >
+        update sd_saler_income
+        set year = #{year,jdbcType=INTEGER},
+            area = #{area,jdbcType=INTEGER},
+            type = #{type,jdbcType=INTEGER},
+            status = #{status,jdbcType=INTEGER},
+            task_total = #{taskTotal,jdbcType=INTEGER},
+            wc_total = #{wcTotal,jdbcType=DOUBLE},
+            js_total = #{jsTotal,jdbcType=DOUBLE},
+            cincome = #{cincome,jdbcType=DECIMAL},
+            lincome = #{lincome,jdbcType=DECIMAL},
+            income = #{income,jdbcType=DECIMAL},
+            remark = #{remark,jdbcType=NVARCHAR},
+            js_date = #{jsDate,jdbcType=TIMESTAMP},
+            js_uid = #{jsUid,jdbcType=INTEGER},
+            del = #{del,jdbcType=INTEGER},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

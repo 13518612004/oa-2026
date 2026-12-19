@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdXpbzMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdXpbz">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="cont_list_id" property="contListId" jdbcType="INTEGER"/>
+    <result column="version" property="version" jdbcType="INTEGER"/>
+    <result column="remark" property="remark" jdbcType="NVARCHAR"/>
+    <result column="cprice" property="cprice" jdbcType="INTEGER"/>
+    <result column="create_uid" property="createUid" jdbcType="INTEGER"/>
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    id, cont_list_id, version, remark, cprice, create_uid, create_date
+  </sql>
+
+  <select id="selectByContListAndVersion" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdXpbz">
+    select * from sd_xpbz where cont_list_id = #{contListId} and version = #{version} order by id
+  </select>
+
+  <select id="selectByContListId" resultMap="BaseResultMap" parameterType="int">
+    select * from sd_xpbz where cont_list_id = #{contractId}
+  </select>
+</mapper>

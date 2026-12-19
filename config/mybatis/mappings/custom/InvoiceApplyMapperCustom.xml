@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.InvoiceApplyMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.InvoiceApplyCustom"
+             extends="com.zhl.oa.mapper.InvoiceApplyMapper.BaseResultMap">
+    <!--<id column="id" property="id" jdbcType="INTEGER" />
+    <result column="contract_id" property="contractId" jdbcType="INTEGER" />
+    <result column="status" property="status" jdbcType="INTEGER" />
+    <result column="version" property="version" jdbcType="INTEGER" />
+    <result column="temp_version" property="tempVersion" jdbcType="INTEGER" />
+    <result column="title" property="title" jdbcType="NVARCHAR" />
+    <result column="appointment_Date" property="appointmentDate" jdbcType="DATE" />
+    <result column="blp" property="blp" jdbcType="INTEGER" />
+    <result column="detail" property="detail" jdbcType="INTEGER" />
+    <result column="nature" property="nature" jdbcType="INTEGER" />
+    <result column="deposit" property="deposit" jdbcType="INTEGER" />
+    <result column="before_remark" property="beforeRemark" jdbcType="NVARCHAR" />
+    <result column="type1" property="type1" jdbcType="INTEGER" />
+    <result column="tax_amount" property="taxAmount" jdbcType="DECIMAL" />
+    <result column="handover" property="handover" jdbcType="INTEGER" />
+    <result column="address" property="address" jdbcType="NVARCHAR" />
+    <result column="remark" property="remark" jdbcType="NVARCHAR" />
+    <result column="tax_remark" property="taxRemark" jdbcType="NVARCHAR" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />-->
+
+    <result column="contractNo" property="contractNo" jdbcType="NVARCHAR" />
+    <result column="customer" property="customer" jdbcType="NVARCHAR" />
+    <result column="createUser" property="createUser" jdbcType="NVARCHAR" />
+    <result column="checkStep" property="checkStep" jdbcType="NVARCHAR" />
+    <result column="pname" property="pname" jdbcType="NVARCHAR" />
+    <result column="trans" property="trans" jdbcType="INTEGER" />
+    <result column="cjj" property="cjj" jdbcType="DECIMAL" />
+    <result column="dj" property="dj" jdbcType="DECIMAL" />
+  </resultMap>
+
+  <select id="selectInvoiceById" parameterType="int" resultMap="BaseResultMap">
+    select o.pname,l.cjj, l.dj, c.contract_no contractNo, t.name customer, g.name createUser, a.*, c.trans
+    from invoice_apply a
+    left join sd_contract c on a.contract_id = c.id
+    left join sd_contract_list l on l.contract_id = c.id
+    left join tel t on t.ord = l.company
+    left join gate g on g.ord = a.create_uid
+    left join sd_option o on o.id = l.gcys
+    where a.id = #{id} and a.del = 1 and c.del = 1
+  </select>
+
+  <select id="select4Update" parameterType="int" resultMap="BaseResultMap">
+    select * from invoice_apply WITH (UPDLOCK, HOLDLOCK) where id = #{id} and del = 1
+  </select>
+
+  <select id="selectInvoiceList" parameterType="com.zhl.oa.model.InvoiceApplyCustom" resultMap="BaseResultMap">
+    select c.contract_no contractNo, c.trans, s.name checkStep, a. title, a.nature, a.id, a.status from invoice_apply a
+    left join sd_contract c on c.id = a.contract_id
+    left join sd_sp_list s on s.ord = a.step and s.sp_id = 107
+
+    <where>
+      a.del = 1 and a.status = #{status}
+      <if test='roles != null and roles != "" and roles != "0"'>
+        <choose>
+          <when test='roles.contains(",")'>
+            and a.create_uid in
+            <foreach collection="roles.split(',')" open="(" close=")" separator="," item="item">#{item}</foreach>
+          </when>
+          <otherwise>and a.create_uid = #{roles}</otherwise>
+        </choose>
+      </if>
+    </where>
+    order by a.appointment_Date desc
+  </select>
+
+  <select id="selectForChange" parameterType="com.zhl.oa.model.InvoiceApplyCustom" resultMap="BaseResultMap">
+    select c.contract_no contractNo, t.name customer, a. * from invoice_apply a
+    left join sd_contract c on c.id = a.contract_id
+    left join sd_contract_list l on l.contract_id = c.id
+    left join tel t on t.ord = l.company
+    where a.id = #{id} and a.status = #{status} and a.del = 1 and a.create_uid = #{createUid}
+  </select>
+
+  <select id="selectMyDsCount" resultType="integer" parameterType="string">
+     select count(*) from invoice_apply where check_users like '%'+ #{checkUsers}+'%' and del = 1
+  </select>
+</mapper>

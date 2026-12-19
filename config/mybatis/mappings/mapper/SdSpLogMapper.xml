@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdSpLogMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSpLog" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="sp_id" property="spId" jdbcType="INTEGER" />
+        <result column="fun_id" property="funId" jdbcType="INTEGER" />
+        <result column="sp_ord" property="spOrd" jdbcType="INTEGER" />
+        <result column="spjg" property="spjg" jdbcType="INTEGER" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="sp_user" property="spUser" jdbcType="NVARCHAR" />
+        <result column="sp_date" property="spDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, sp_id, fun_id, sp_ord, spjg, remark, sp_user, sp_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select
+        <include refid="Base_Column_List" />
+        from sd_sp_log
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_sp_log
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdSpLog" >
+        insert into sd_sp_log (sp_id, fun_id,
+            sp_ord, spjg, remark,
+            sp_user, sp_date)
+        values (#{spId,jdbcType=INTEGER}, #{funId,jdbcType=INTEGER},
+            #{spOrd,jdbcType=INTEGER}, #{spjg,jdbcType=INTEGER}, #{remark,jdbcType=NVARCHAR},
+            #{spUser,jdbcType=NVARCHAR}, #{spDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdSpLog" >
+        insert into sd_sp_log
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="spId != null" >
+                sp_id,
+            </if>
+            <if test="funId != null" >
+                fun_id,
+            </if>
+            <if test="spOrd != null" >
+                sp_ord,
+            </if>
+            <if test="spjg != null" >
+                spjg,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="spUser != null" >
+                sp_user,
+            </if>
+            <if test="spDate != null" >
+                sp_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="spId != null" >
+                #{spId,jdbcType=INTEGER},
+            </if>
+            <if test="funId != null" >
+                #{funId,jdbcType=INTEGER},
+            </if>
+            <if test="spOrd != null" >
+                #{spOrd,jdbcType=INTEGER},
+            </if>
+            <if test="spjg != null" >
+                #{spjg,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="spUser != null" >
+                #{spUser,jdbcType=NVARCHAR},
+            </if>
+            <if test="spDate != null" >
+                #{spDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdSpLog" >
+        update sd_sp_log
+        <set >
+            <if test="spId != null" >
+                sp_id = #{spId,jdbcType=INTEGER},
+            </if>
+            <if test="funId != null" >
+                fun_id = #{funId,jdbcType=INTEGER},
+            </if>
+            <if test="spOrd != null" >
+                sp_ord = #{spOrd,jdbcType=INTEGER},
+            </if>
+            <if test="spjg != null" >
+                spjg = #{spjg,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="spUser != null" >
+                sp_user = #{spUser,jdbcType=NVARCHAR},
+            </if>
+            <if test="spDate != null" >
+                sp_date = #{spDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdSpLog" >
+        update sd_sp_log
+        set sp_id = #{spId,jdbcType=INTEGER},
+            fun_id = #{funId,jdbcType=INTEGER},
+            sp_ord = #{spOrd,jdbcType=INTEGER},
+            spjg = #{spjg,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=NVARCHAR},
+            sp_user = #{spUser,jdbcType=NVARCHAR},
+            sp_date = #{spDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

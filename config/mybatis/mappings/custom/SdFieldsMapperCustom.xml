@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdFieldsMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdFields">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="fid" property="fid" jdbcType="INTEGER"/>
+    <result column="fname" property="fname" jdbcType="NVARCHAR"/>
+    <result column="is_using" property="isUsing" jdbcType="INTEGER"/>
+    <result column="del" property="del" jdbcType="INTEGER"/>
+    <result column="sort" property="sort" jdbcType="INTEGER"/>
+    <result column="bz" property="bz" jdbcType="NVARCHAR"/>
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER"/>
+    <result column="upate_date" property="upateDate" jdbcType="TIMESTAMP"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, fid, fname, is_using, del, sort, bz, update_uid, upate_date
+    </sql>
+
+  <select id="selectOderBySort" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from sd_fields
+    where sort is not null
+    order by sort desc
+  </select>
+</mapper>

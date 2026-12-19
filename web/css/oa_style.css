@@ -1,0 +1,15 @@
+/*按钮样式*/
+.oa-button {
+    /*background-color: #4caf50;*/
+    background-color: #3084c9;
+    border-radius: 5px;
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}

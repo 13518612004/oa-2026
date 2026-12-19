@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="cn">
+<head>
+  <meta charset="UTF-8">
+  <title>Mysql</title>
+</head>
+<script src="/js/"></script>
+<style>
+  textarea {width: 1600px;
+    height: 300px;
+    display: none;
+  }
+  p:hover {
+    cursor: pointer;
+  }
+</style>
+<script>
+  function mShow(id) {
+    $("#"+id).toggle();
+  }
+</script>
+<body>
+<p onclick="mShow('sql1')">手机号查合同号</p>
+<textarea id="sql1">
+  select g1.name 添加人, g2.name 领用人, t.name 客户名,p.name 联系人, p.mobile 手机号, c.contract_no 合同号,  convert(nvarchar, ko.date1, 23) 提车日期  from tel t
+  inner join person p on t.ord = p.company
+  left join gate g1 on g1.ord = t.cateadd
+  left join gate g2 on g2.ord = t.cateid
+  left join sd_contract_list l on l.company = t.ord
+  left join sd_contract c on c.id = l.contract_id
+  left join kuoutlist2 ko on ko.xlh = contract_no and ko.sort1 = 4
+  where p.mobile in (
+  '13355159273',
+  '18845431166',
+  '13854719778',
+  '13703264525',
+  '18888265679',
+  '18055718255',
+  '13303379181',
+  '15110812789'
+  )</textarea>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdContractDisSpMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdContractDisSp" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="dis_id" property="disId" jdbcType="INTEGER" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="result" property="result" jdbcType="INTEGER" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="sp_uid" property="spUid" jdbcType="INTEGER" />
+        <result column="sp_date" property="spDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, dis_id, version, result, remark, sp_uid, sp_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_contract_dis_sp
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_contract_dis_sp
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdContractDisSp" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_contract_dis_sp ( dis_id, version,             result, remark, sp_uid, 
+            sp_date)
+        values ( #{disId,jdbcType=INTEGER}, #{version,jdbcType=INTEGER},             #{result,jdbcType=INTEGER}, #{remark,jdbcType=NVARCHAR}, #{spUid,jdbcType=INTEGER}, 
+            #{spDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdContractDisSp" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_contract_dis_sp
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="disId != null" >
+                dis_id,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="result != null" >
+                result,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="spUid != null" >
+                sp_uid,
+            </if>
+            <if test="spDate != null" >
+                sp_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="disId != null" >
+                #{disId,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="result != null" >
+                #{result,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="spUid != null" >
+                #{spUid,jdbcType=INTEGER},
+            </if>
+            <if test="spDate != null" >
+                #{spDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdContractDisSp" >
+        update sd_contract_dis_sp
+        <set >
+            <if test="disId != null" >
+                dis_id = #{disId,jdbcType=INTEGER},
+            </if>
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="result != null" >
+                result = #{result,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="spUid != null" >
+                sp_uid = #{spUid,jdbcType=INTEGER},
+            </if>
+            <if test="spDate != null" >
+                sp_date = #{spDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdContractDisSp" >
+        update sd_contract_dis_sp
+        set dis_id = #{disId,jdbcType=INTEGER},
+            version = #{version,jdbcType=INTEGER},
+            result = #{result,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=NVARCHAR},
+            sp_uid = #{spUid,jdbcType=INTEGER},
+            sp_date = #{spDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+
+</mapper>

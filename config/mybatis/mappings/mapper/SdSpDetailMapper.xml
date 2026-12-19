@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdSpDetailMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSpDetail" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="list_id" property="listId" jdbcType="INTEGER" />
+        <result column="ord" property="ord" jdbcType="INTEGER" />
+        <result column="name" property="name" jdbcType="NVARCHAR" />
+        <result column="spjg" property="spjg" jdbcType="INTEGER" />
+        <result column="money" property="money" jdbcType="INTEGER" />
+        <result column="remark" property="remark" jdbcType="NVARCHAR" />
+        <result column="sp_user" property="spUser" jdbcType="NVARCHAR" />
+        <result column="date" property="date" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, list_id, ord, name, spjg, money, remark, sp_user, date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_sp_detail
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_sp_detail
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdSpDetail" >
+        insert into sd_sp_detail (list_id, ord,
+            name, spjg, money, 
+            remark, sp_user, date
+            )
+        values (#{listId,jdbcType=INTEGER}, #{ord,jdbcType=INTEGER},
+            #{name,jdbcType=NVARCHAR}, #{spjg,jdbcType=INTEGER}, #{money,jdbcType=INTEGER}, 
+            #{remark,jdbcType=NVARCHAR}, #{spUser,jdbcType=NVARCHAR}, #{date,jdbcType=TIMESTAMP}
+            )
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdSpDetail" >
+        insert into sd_sp_detail
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="listId != null" >
+                list_id,
+            </if>
+            <if test="ord != null" >
+                ord,
+            </if>
+            <if test="name != null" >
+                name,
+            </if>
+            <if test="spjg != null" >
+                spjg,
+            </if>
+            <if test="money != null" >
+                money,
+            </if>
+            <if test="remark != null" >
+                remark,
+            </if>
+            <if test="spUser != null" >
+                sp_user,
+            </if>
+            <if test="date != null" >
+                date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="listId != null" >
+                #{listId,jdbcType=INTEGER},
+            </if>
+            <if test="ord != null" >
+                #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="name != null" >
+                #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="spjg != null" >
+                #{spjg,jdbcType=INTEGER},
+            </if>
+            <if test="money != null" >
+                #{money,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="spUser != null" >
+                #{spUser,jdbcType=NVARCHAR},
+            </if>
+            <if test="date != null" >
+                #{date,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdSpDetail" >
+        update sd_sp_detail
+        <set >
+            <if test="listId != null" >
+                list_id = #{listId,jdbcType=INTEGER},
+            </if>
+            <if test="ord != null" >
+                ord = #{ord,jdbcType=INTEGER},
+            </if>
+            <if test="name != null" >
+                name = #{name,jdbcType=NVARCHAR},
+            </if>
+            <if test="spjg != null" >
+                spjg = #{spjg,jdbcType=INTEGER},
+            </if>
+            <if test="money != null" >
+                money = #{money,jdbcType=INTEGER},
+            </if>
+            <if test="remark != null" >
+                remark = #{remark,jdbcType=NVARCHAR},
+            </if>
+            <if test="spUser != null" >
+                sp_user = #{spUser,jdbcType=NVARCHAR},
+            </if>
+            <if test="date != null" >
+                date = #{date,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdSpDetail" >
+        update sd_sp_detail
+        set list_id = #{listId,jdbcType=INTEGER},
+            ord = #{ord,jdbcType=INTEGER},
+            name = #{name,jdbcType=NVARCHAR},
+            spjg = #{spjg,jdbcType=INTEGER},
+            money = #{money,jdbcType=INTEGER},
+            remark = #{remark,jdbcType=NVARCHAR},
+            sp_user = #{spUser,jdbcType=NVARCHAR},
+            date = #{date,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

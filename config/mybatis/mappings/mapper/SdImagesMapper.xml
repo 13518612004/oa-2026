@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdImagesMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdImages" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="file_name" property="fileName" jdbcType="NVARCHAR" />
+        <result column="model_id" property="modelId" jdbcType="INTEGER" />
+        <result column="fun_id" property="funId" jdbcType="INTEGER" />
+        <result column="path" property="path" jdbcType="NVARCHAR" />
+        <result column="del" property="del" jdbcType="INTEGER" />
+        <result column="upload_uid" property="uploadUid" jdbcType="INTEGER" />
+        <result column="upload_date" property="uploadDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, file_name, model_id, fun_id, path, del, upload_uid, upload_date, update_uid, 
+        update_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_images
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_images
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdImages" keyProperty="id" useGeneratedKeys="true">
+        insert into sd_images (file_name, model_id,
+            fun_id, path, del, 
+            upload_uid, upload_date, update_uid, 
+            update_date)
+        values (#{fileName,jdbcType=NVARCHAR}, #{modelId,jdbcType=INTEGER},
+            #{funId,jdbcType=INTEGER}, #{path,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER}, 
+            #{uploadUid,jdbcType=INTEGER}, #{uploadDate,jdbcType=TIMESTAMP}, #{updateUid,jdbcType=INTEGER}, 
+            #{updateDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdImages" keyProperty="id" useGeneratedKeys="true">
+        insert into sd_images
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="fileName != null" >
+                file_name,
+            </if>
+            <if test="modelId != null" >
+                model_id,
+            </if>
+            <if test="funId != null" >
+                fun_id,
+            </if>
+            <if test="path != null" >
+                path,
+            </if>
+            <if test="del != null" >
+                del,
+            </if>
+            <if test="uploadUid != null" >
+                upload_uid,
+            </if>
+            <if test="uploadDate != null" >
+                upload_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="fileName != null" >
+                #{fileName,jdbcType=NVARCHAR},
+            </if>
+            <if test="modelId != null" >
+                #{modelId,jdbcType=INTEGER},
+            </if>
+            <if test="funId != null" >
+                #{funId,jdbcType=INTEGER},
+            </if>
+            <if test="path != null" >
+                #{path,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="uploadUid != null" >
+                #{uploadUid,jdbcType=INTEGER},
+            </if>
+            <if test="uploadDate != null" >
+                #{uploadDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdImages" >
+        update sd_images
+        <set >
+            <if test="fileName != null" >
+                file_name = #{fileName,jdbcType=NVARCHAR},
+            </if>
+            <if test="modelId != null" >
+                model_id = #{modelId,jdbcType=INTEGER},
+            </if>
+            <if test="funId != null" >
+                fun_id = #{funId,jdbcType=INTEGER},
+            </if>
+            <if test="path != null" >
+                path = #{path,jdbcType=NVARCHAR},
+            </if>
+            <if test="del != null" >
+                del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="uploadUid != null" >
+                upload_uid = #{uploadUid,jdbcType=INTEGER},
+            </if>
+            <if test="uploadDate != null" >
+                upload_date = #{uploadDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdImages" >
+        update sd_images
+        set file_name = #{fileName,jdbcType=NVARCHAR},
+            model_id = #{modelId,jdbcType=INTEGER},
+            fun_id = #{funId,jdbcType=INTEGER},
+            path = #{path,jdbcType=NVARCHAR},
+            del = #{del,jdbcType=INTEGER},
+            upload_uid = #{uploadUid,jdbcType=INTEGER},
+            upload_date = #{uploadDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

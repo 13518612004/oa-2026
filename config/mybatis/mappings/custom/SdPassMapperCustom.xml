@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdPassMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdPassCustom">
+    <id column="ord" property="ord" jdbcType="INTEGER" />
+    <result column="pass_no" property="passNo" jdbcType="NVARCHAR" />
+    <result column="head_no" property="headNo" jdbcType="NVARCHAR" />
+    <result column="back_no" property="backNo" jdbcType="NVARCHAR" />
+    <result column="customer" property="customer" jdbcType="NVARCHAR" />
+    <result column="reason" property="reason" jdbcType="NVARCHAR" />
+    <result column="remark" property="remark" jdbcType="NVARCHAR" />
+    <result column="jffs" property="jffs" jdbcType="NVARCHAR" />
+    <result column="status" property="status" jdbcType="NVARCHAR" />
+    <result column="con_no" property="conNo" jdbcType="NVARCHAR" />
+    <result column="dept" property="dept" jdbcType="NVARCHAR" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="version" property="version" jdbcType="INTEGER" />
+    <result column="prt" property="prt" jdbcType="INTEGER" />
+    <result column="prt_info" property="prtInfo" jdbcType="NVARCHAR" />
+    <result column="create_user" property="createUser" jdbcType="NVARCHAR" />
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+        ord, pass_no, head_no, back_no, customer, reason, remark, jffs, status, con_no, dept, del, version,
+        prt, prt_info, create_user, create_date
+    </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+    select
+    <include refid="Base_Column_List" />
+    from sd_pass
+    where ord = #{ord,jdbcType=INTEGER} and del = 1
+  </select>
+
+  <select id="selectMaxNo" parameterType="string" resultType="string">
+    select max(pass_no) from sd_pass where pass_no like #{yearMonth} + '%'
+   </select>
+
+  <select id="selectMaxVer" parameterType="string" resultType="int">
+    select max(version) from sd_pass where con_no = #{conNo}
+   </select>
+
+  <select id="selectByNo" parameterType="string" resultType="com.zhl.oa.model.SdPass">
+    select * from sd_pass where con_no like '%' + #{contractNo} + '%' and del = 1
+    <!--<foreach item="contractIds" index="index" collection="list" open="(" separator="," close=")">-->
+      <!--#{contractIds}-->
+    <!--</foreach>-->
+  </select>
+
+  <select id="selectByconNos" parameterType="com.zhl.oa.model.SdPassCustom" resultType="com.zhl.oa.model.SdPass">
+    select * from sd_pass where con_no in
+    <foreach item="conNos" index="index" collection="conNos" open="(" separator="," close=")">
+      #{conNos}
+    </foreach>
+    and del = 1
+  </select>
+
+  <select id="selectCountKuForUpdate" resultType="int" parameterType="java.util.List">
+    select sum(num2) from ku where xlh in
+    <foreach collection="contNos" item="contNos" open="(" separator="," close=")">
+      #{contNos}
+    </foreach>
+  </select>
+
+</mapper>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdSpListMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdSpListCustom">
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="ord" property="ord" jdbcType="INTEGER"/>
+    <result column="sp_id" property="spId" jdbcType="INTEGER"/>
+    <result column="name" property="name" jdbcType="NVARCHAR"/>
+    <result column="roles" property="roles" jdbcType="NVARCHAR"/>
+    <result column="next" property="next" jdbcType="INTEGER"/>
+    <result column="money1" property="money1" jdbcType="INTEGER"/>
+    <result column="money2" property="money2" jdbcType="INTEGER"/>
+    <result column="del" property="del" jdbcType="INTEGER"/>
+    <result column="create_uid" property="createUid" jdbcType="INTEGER"/>
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP"/>
+
+    <!-- 审批人 -->
+    <result column="sp_user" property="spUser" jdbcType="NVARCHAR"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+        id, ord, sp_id, name, roles, next, money1, money2, del, create_uid, create_date
+    </sql>
+
+  <select id="selectSpUsers" resultMap="BaseResultMap" parameterType="java.util.Map">
+    select
+    <include refid="Base_Column_List"/>
+    from sd_sp_list
+    where sp_id = #{spId} and ord in (${roles})
+    order by ord
+  </select>
+
+  <!-- 查询当前审批，获取下级审批id -->
+  <select id="selectCurrentSp" resultMap="BaseResultMap" parameterType="com.zhl.oa.model.SdSpListCustom">
+    select * from sd_sp_list
+    <where>
+      sp_id = #{spId}
+      <if test="roles == ''">and ord = 1</if>
+      <if test="roles != ''">and (roles = #{roles} or roles like #{rightRole}+'%' or roles like '%'+#{leftRole} or roles like '%'+#{boothRole}+'%' )</if>
+    </where>
+  </select>
+
+  <select id="selectSpModel" parameterType="int" resultMap="BaseResultMap">
+    select sp_id, ord, name, next, roles from sd_sp_list
+      where sp_id = #{spId} and del = 1
+    order by ord
+  </select>
+
+  <select id="selectBySpAndOrd" parameterType="com.zhl.oa.model.SdSpListCustom" resultMap="BaseResultMap">
+    select * from sd_sp_list where sp_id = #{spId} and ord = #{ord} and del = 1
+  </select>
+
+</mapper>

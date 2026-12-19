@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdShpgdMapper" >
+
+    <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdShpgd" >
+        <id column="id" property="id" jdbcType="INTEGER" />
+        <result column="post_id" property="postId" jdbcType="INTEGER" />
+        <result column="fwxz" property="fwxz" jdbcType="NVARCHAR" />
+        <result column="bzpg" property="bzpg" jdbcType="NVARCHAR" />
+        <result column="version" property="version" jdbcType="INTEGER" />
+        <result column="pg_list" property="pgList" jdbcType="NVARCHAR" />
+        <result column="bg_list" property="bgList" jdbcType="NVARCHAR" />
+        <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+        <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+        <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+        <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        id, post_id, fwxz, bzpg, version, pg_list, bg_list, create_uid, create_date, update_uid, 
+        update_date
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select 
+        <include refid="Base_Column_List" />
+        from sd_shpgd
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_shpgd
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.zhl.oa.model.SdShpgd" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_shpgd ( post_id, fwxz,             bzpg, version, pg_list, 
+            bg_list, create_uid, create_date, 
+            update_uid, update_date)
+        values ( #{postId,jdbcType=INTEGER}, #{fwxz,jdbcType=NVARCHAR},             #{bzpg,jdbcType=NVARCHAR}, #{version,jdbcType=INTEGER}, #{pgList,jdbcType=NVARCHAR}, 
+            #{bgList,jdbcType=NVARCHAR}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP}, 
+            #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhl.oa.model.SdShpgd" keyProperty="id" useGeneratedKeys="true" >
+        insert into sd_shpgd
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                id,
+            </if>
+            <if test="postId != null" >
+                post_id,
+            </if>
+            <if test="fwxz != null" >
+                fwxz,
+            </if>
+            <if test="bzpg != null" >
+                bzpg,
+            </if>
+            <if test="version != null" >
+                version,
+            </if>
+            <if test="pgList != null" >
+                pg_list,
+            </if>
+            <if test="bgList != null" >
+                bg_list,
+            </if>
+            <if test="createUid != null" >
+                create_uid,
+            </if>
+            <if test="createDate != null" >
+                create_date,
+            </if>
+            <if test="updateUid != null" >
+                update_uid,
+            </if>
+            <if test="updateDate != null" >
+                update_date,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="postId != null" >
+                #{postId,jdbcType=INTEGER},
+            </if>
+            <if test="fwxz != null" >
+                #{fwxz,jdbcType=NVARCHAR},
+            </if>
+            <if test="bzpg != null" >
+                #{bzpg,jdbcType=NVARCHAR},
+            </if>
+            <if test="version != null" >
+                #{version,jdbcType=INTEGER},
+            </if>
+            <if test="pgList != null" >
+                #{pgList,jdbcType=NVARCHAR},
+            </if>
+            <if test="bgList != null" >
+                #{bgList,jdbcType=NVARCHAR},
+            </if>
+            <if test="createUid != null" >
+                #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdShpgd" >
+        update sd_shpgd
+        <set >
+            <if test="postId != null" >
+                post_id = #{postId,jdbcType=INTEGER},
+            </if>
+            <if test="fwxz != null" >
+                fwxz = #{fwxz,jdbcType=NVARCHAR},
+            </if>
+            <if test="bzpg != null" >
+                bzpg = #{bzpg,jdbcType=NVARCHAR},
+            </if>
+            <if test="version != null" >
+                version = #{version,jdbcType=INTEGER},
+            </if>
+            <if test="pgList != null" >
+                pg_list = #{pgList,jdbcType=NVARCHAR},
+            </if>
+            <if test="bgList != null" >
+                bg_list = #{bgList,jdbcType=NVARCHAR},
+            </if>
+            <if test="createUid != null" >
+                create_uid = #{createUid,jdbcType=INTEGER},
+            </if>
+            <if test="createDate != null" >
+                create_date = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUid != null" >
+                update_uid = #{updateUid,jdbcType=INTEGER},
+            </if>
+            <if test="updateDate != null" >
+                update_date = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdShpgd" >
+        update sd_shpgd
+        set post_id = #{postId,jdbcType=INTEGER},
+            fwxz = #{fwxz,jdbcType=NVARCHAR},
+            bzpg = #{bzpg,jdbcType=NVARCHAR},
+            version = #{version,jdbcType=INTEGER},
+            pg_list = #{pgList,jdbcType=NVARCHAR},
+            bg_list = #{bgList,jdbcType=NVARCHAR},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,20 @@
+table {
+    margin: 15px; /* 外边距50px */
+    border-collapse: collapse; /* 合并为单一的边框线 */
+}
+
+table tr {
+    height: 25px;
+}
+
+table tr td {
+    /* 		border: 1px solid #C0CCDD; */
+    vertical-align: middle;
+    padding: 10px;
+    border: 1px solid #95D2FF;
+}
+
+table tbody {
+    padding: 5px;
+    font-size: 12px;
+}

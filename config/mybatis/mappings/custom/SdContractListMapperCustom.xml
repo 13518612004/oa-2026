@@ -1,0 +1,794 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdContractListMapperCustom">
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdContractListCustom">
+    <!--extends="com.zhl.oa.mapper.SdContractListMapper.BaseResultMap"-->
+
+    <id column="id" property="id" jdbcType="INTEGER"/>
+    <result column="contract_id" property="contractId" jdbcType="INTEGER"/>
+    <result column="ser_num" property="serNum" jdbcType="NVARCHAR"/>
+    <result column="version" property="version" jdbcType="INTEGER"/>
+    <result column="temp_ver" property="tempVer" jdbcType="INTEGER"/>
+    <result column="company" property="company" jdbcType="INTEGER"/>
+    <result column="customer_type" property="customerType" jdbcType="NVARCHAR"/>
+    <result column="person" property="person" jdbcType="INTEGER"/>
+    <result column="khmc" property="khmc" jdbcType="NVARCHAR"/>
+    <result column="khdh" property="khdh" jdbcType="NVARCHAR"/>
+    <result column="status" property="status" jdbcType="INTEGER"/>
+    <result column="trans" property="trans" jdbcType="INTEGER"/>
+    <result column="sales_type" property="salesType" jdbcType="INTEGER"/>
+    <result column="sales_status" property="salesStatus" jdbcType="INTEGER"/>
+    <result column="xsh" property="xsh" jdbcType="INTEGER"/>
+    <result column="qyc" property="qyc" jdbcType="NVARCHAR"/>
+    <result column="qydl" property="qydl" jdbcType="INTEGER"/>
+    <result column="gcys" property="gcys" jdbcType="INTEGER"/>
+    <result column="ggxx" property="ggxx" jdbcType="NVARCHAR"/>
+    <result column="cxys" property="cxys" jdbcType="INTEGER"/>
+    <result column="dlys" property="dlys" jdbcType="INTEGER"/>
+    <result column="qm" property="qm" jdbcType="INTEGER"/>
+    <result column="count" property="count" jdbcType="INTEGER"/>
+    <result column="price" property="price" jdbcType="DECIMAL"/>
+    <result column="sfhy" property="sfhy" jdbcType="INTEGER"/>
+    <result column="qyx" property="qyx" jdbcType="INTEGER"/>
+    <result column="qyz" property="qyz" jdbcType="INTEGER"/>
+    <result column="ldgd" property="ldgd" jdbcType="INTEGER"/>
+    <result column="qzj" property="qzj" jdbcType="INTEGER"/>
+    <result column="hzj" property="hzj" jdbcType="INTEGER"/>
+    <result column="zxj" property="zxj" jdbcType="INTEGER"/>
+    <result column="hyz" property="hyz" jdbcType="INTEGER"/>
+    <result column="qx" property="qx" jdbcType="NVARCHAR"/>
+    <result column="zj" property="zj" jdbcType="NVARCHAR"/>
+    <result column="syb" property="syb" jdbcType="INTEGER"/>
+    <result column="sybbz" property="sybbz" jdbcType="NVARCHAR"/>
+    <result column="xyb" property="xyb" jdbcType="INTEGER"/>
+    <result column="xybbz" property="xybbz" jdbcType="NVARCHAR"/>
+    <result column="lb" property="lb" jdbcType="INTEGER"/>
+    <result column="lbbz" property="lbbz" jdbcType="NVARCHAR"/>
+    <result column="bhxz" property="bhxz" jdbcType="INTEGER"/>
+    <result column="bh" property="bh" jdbcType="INTEGER"/>
+    <result column="gcl" property="gcl" jdbcType="INTEGER"/>
+    <result column="gclbz" property="gclbz" jdbcType="NVARCHAR"/>
+    <result column="bl" property="bl" jdbcType="INTEGER"/>
+    <result column="fsc" property="fsc" jdbcType="INTEGER"/>
+    <result column="cxcc" property="cxcc" jdbcType="NVARCHAR"/>
+    <result column="fg" property="fg" jdbcType="INTEGER"/>
+    <result column="cxdb" property="cxdb" jdbcType="INTEGER"/>
+    <result column="cxdbbz" property="cxdbbz" jdbcType="NVARCHAR"/>
+    <result column="clbys" property="clbys" jdbcType="NVARCHAR"/>
+    <result column="clbhy" property="clbhy" jdbcType="NVARCHAR"/>
+    <result column="clbbz" property="clbbz" jdbcType="NVARCHAR"/>
+    <result column="hmys" property="hmys" jdbcType="INTEGER"/>
+    <result column="pgsl" property="pgsl" jdbcType="NVARCHAR"/>
+    <result column="pgksl" property="pgksl" jdbcType="NVARCHAR"/>
+    <result column="pt" property="pt" jdbcType="INTEGER"/>
+    <result column="xk" property="xk" jdbcType="INTEGER"/>
+    <result column="jsq" property="jsq" jdbcType="NVARCHAR"/>
+    <result column="gjxz" property="gjxz" jdbcType="INTEGER"/>
+    <result column="gjxy" property="gjxy" jdbcType="INTEGER"/>
+    <result column="btzj" property="btzj" jdbcType="INTEGER"/>
+    <result column="sjq" property="sjq" jdbcType="INTEGER"/>
+    <result column="abs" property="abs" jdbcType="INTEGER"/>
+    <result column="jdf" property="jdf" jdbcType="INTEGER"/>
+    <result column="qzt" property="qzt" jdbcType="INTEGER"/>
+    <result column="sbk" property="sbk" jdbcType="INTEGER"/>
+    <result column="gq" property="gq" jdbcType="INTEGER"/>
+    <result column="gqsl" property="gqsl" jdbcType="INTEGER"/>
+    <result column="ltxh" property="ltxh" jdbcType="INTEGER"/>
+    <result column="ltsl" property="ltsl" jdbcType="INTEGER"/>
+    <result column="cz" property="cz" jdbcType="INTEGER"/>
+    <result column="scc" property="scc" jdbcType="INTEGER"/>
+    <result column="qzx" property="qzx" jdbcType="INTEGER"/>
+    <result column="qybz" property="qybz" jdbcType="NVARCHAR"/>
+    <result column="bz" property="bz" jdbcType="NVARCHAR"/>
+    <result column="ccrq" property="ccrq" jdbcType="DATE"/>
+    <result column="htrq" property="htrq" jdbcType="DATE"/>
+    <result column="jpj" property="jpj" jdbcType="DECIMAL"/>
+    <result column="yjpj" property="yjpj" jdbcType="DECIMAL"/>
+    <result column="yhj" property="yhj" jdbcType="DECIMAL"/>
+    <result column="yf" property="yf" jdbcType="DECIMAL"/>
+    <result column="cjj" property="cjj" jdbcType="DECIMAL"/>
+    <result column="ycjj" property="ycjj" jdbcType="DECIMAL"/>
+    <result column="dj" property="dj" jdbcType="DECIMAL"/>
+    <result column="sjyh" property="sjyh" jdbcType="DECIMAL"/>
+    <result column="xcz" property="xcz" jdbcType="NVARCHAR"/>
+
+    <!--20210624add-->
+    <result column="vin" property="vin" jdbcType="NVARCHAR"/>
+    <result column="ggxh" property="ggxh" jdbcType="NVARCHAR"/>
+    <result column="lbgd" property="lbgd" jdbcType="NVARCHAR"/>
+    <result column="sfqg" property="sfqg" jdbcType="INTEGER"/>
+    <result column="mzys" property="mzys" jdbcType="INTEGER"/>
+    <result column="lzgd" property="lzgd" jdbcType="NVARCHAR"/>
+    <result column="fl" property="fl" jdbcType="INTEGER"/>
+    <!--20210624add-->
+
+    <result column="khfl" property="khfl" jdbcType="NVARCHAR"/>
+    <result column="grfl" property="grfl" jdbcType="NVARCHAR"/>
+
+    <!-- 20210926 -->
+    <result column="czsl" property="czsl" jdbcType="INTEGER"/>
+    <result column="dnb" property="dnb" jdbcType="INTEGER"/>
+    <result column="sjsl" property="sjsl" jdbcType="INTEGER"/>
+    <result column="hxhpt" property="hxhpt" jdbcType="INTEGER"/>
+    <result column="xgxh" property="xgxh" jdbcType="INTEGER"/>
+    <result column="hxlx" property="hxlx" jdbcType="INTEGER"/>
+    <!-- 20210926 end -->
+
+    <!-- 20211110add -->
+    <result column="lzwz" property="lzwz" jdbcType="INTEGER"/>
+    <result column="lzhd" property="lzhd" jdbcType="INTEGER"/>
+    <result column="lzck" property="lzck" jdbcType="INTEGER"/>
+    <result column="lzlx" property="lzlx" jdbcType="INTEGER"/>
+    <result column="tjgd" property="tjgd" jdbcType="NVARCHAR"/>
+    <result column="xbjs" property="xbjs" jdbcType="NVARCHAR"/>
+    <result column="mcgd" property="mcgd" jdbcType="NVARCHAR"/>
+    <result column="hlscys" property="hlscys" jdbcType="NVARCHAR"/>
+    <result column="hlscsl" property="hlscsl" jdbcType="NVARCHAR"/>
+    <result column="xbbk" property="xbbk" jdbcType="NVARCHAR"/>
+    <result column="hlbk" property="hlbk" jdbcType="NVARCHAR"/>
+    <result column="whxgj" property="whxgj" jdbcType="INTEGER"/>
+    <result column="mxbys" property="mxbys" jdbcType="INTEGER"/>
+    <result column="hmscsl" property="hmscsl" jdbcType="NVARCHAR"/>
+    <result column="wdys" property="wdys" jdbcType="NVARCHAR"/>
+    <result column="hyys" property="hyys" jdbcType="NVARCHAR"/>
+    <result column="pzbys" property="pzbys" jdbcType="NVARCHAR"/>
+    <result column="tcqys" property="tcqys" jdbcType="NVARCHAR"/>
+    <result column="hysl" property="hysl" jdbcType="NVARCHAR"/>
+    <result column="pgsb" property="pgsb" jdbcType="INTEGER"/>
+    <result column="zhdw" property="zhdw" jdbcType="NVARCHAR"/>
+    <result column="zplx" property="zplx" jdbcType="NVARCHAR"/>
+    <result column="zhlx" property="zhlx" jdbcType="NVARCHAR"/>
+    <result column="lkdj" property="lkdj" jdbcType="INTEGER"/>
+    <result column="adoil" property="adoil" jdbcType="INTEGER"/>
+    <!-- 20211110end -->
+
+    <result column="phl" property="phl" jdbcType="INTEGER"/>
+    <result column="wxp" property="wxp" jdbcType="INTEGER"/>
+    <result column="sales_uid" property="salesUid" jdbcType="INTEGER"/>
+    <result column="area" property="area" jdbcType="INTEGER"/>
+    <result column="create_uid" property="createUid" jdbcType="INTEGER"/>
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP"/>
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER"/>
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP"/>
+    <result column="sp_lid" property="spLid" jdbcType="INTEGER"/>
+    <result column="sp_uid" property="spUid" jdbcType="INTEGER"/>
+    <result column="bgzc" property="bgzc" jdbcType="NVARCHAR"/>
+    <result column="sysbz" property="sysbz" jdbcType="NVARCHAR"/>
+
+    <!--    20230720 add 套餐-->
+    <result column="pack" property="pack" jdbcType="NVARCHAR"/>
+    <!--    20240231 add 签署标识-->
+    <result column="sign_status" property="signStatus" jdbcType="INTEGER"/>
+    <result column="sign_text" property="signText" jdbcType="NVARCHAR"/>
+    <result column="sign_remark" property="signRemark" jdbcType="NVARCHAR"/>
+    <result column="sign_count" property="signCount" jdbcType="INTEGER"/>
+
+    <!-- 汽贸（客户） -->
+    <result column="company_name" property="companyName" jdbcType="NVARCHAR"/>
+    <!-- 个人联系人信息 -->
+    <result column="lxrxx" property="lxrxx" jdbcType="NVARCHAR"/>
+    <!-- 销售人员 -->
+    <result column="sales_user" property="salesUser" jdbcType="NVARCHAR"/>
+    <result column="create_user" property="createUser" jdbcType="NVARCHAR"/>
+    <!-- 合同号 -->
+    <result column="contract_no" property="contractNo" jdbcType="NVARCHAR"/>
+    <!-- 新旧 -->
+    <result column="trans" property="trans" jdbcType="NVARCHAR"/>
+    <!-- 销售类型:零售  团购 转介绍 -->
+    <result column="sales_type" property="salesType" jdbcType="NVARCHAR"/>
+    <!-- 销售状态：已售 样车 -->
+    <result column="sales_status" property="salesStatus" jdbcType="NVARCHAR"/>
+    <!-- 合同状态 -->
+    <result column="status" property="status" jdbcType="INTEGER"/>
+    <!-- sd_contract_list.id -->
+    <result column="list_id" property="listId" jdbcType="INTEGER"/>
+    <!-- 变更人 -->
+    <result column="update_user" property="updateUser" jdbcType="NVARCHAR"/>
+    <!-- 变更信息 -->
+    <result column="remark" property="remark" jdbcType="NVARCHAR"/>
+    <!-- 差价 -->
+    <result column="cprice" property="cprice" jdbcType="INTEGER"/>
+    <!-- 备注类型 -->
+    <result column="type" property="type" jdbcType="INTEGER"/>
+    <!-- 审批人 -->
+    <result column="sp_name" property="spName" jdbcType="INTEGER"/>
+    <!-- 合同总状态 -->
+    <result column="con_status" property="conStatus" jdbcType="INTEGER"/>
+    <!-- 合同审批流顺序 -->
+    <result column="sp_ord" property="spOrd" jdbcType="INTEGER"/>
+    <!-- 合同审批流名称 -->
+    <result column="sp_lname" property="spLname" jdbcType="NVARCHAR"/>
+    <!-- 离出车天数 -->
+    <result column="lcc" property="lcc" jdbcType="INTEGER"/>
+    <!-- 完成进度 -->
+    <result column="degree" property="degree" jdbcType="INTEGER"/>
+    <!-- 入库状态 -->
+    <result column="kuin" property="kuin" jdbcType="INTEGER"/>
+    <!-- 工序id -->
+    <result column="process" property="process" jdbcType="INTEGER"/>
+    <!-- 工序名称 -->
+    <result column="pname" property="pname" jdbcType="NVARCHAR"/>
+    <!-- 生产号 -->
+    <result column="prod_no" property="prodNo" jdbcType="NVARCHAR"/>
+    <!-- contract.status -->
+    <result column="cstatus" property="cstatus" jdbcType="INTEGER"/>
+    <!-- 调车状态 -->
+    <result column="tc_status" property="tcStatus" jdbcType="INTEGER"/>
+    <!-- 区域名称 -->
+    <result column="area_name" property="areaName" jdbcType="NVARCHAR"/>
+    <!-- 明细状态 -->
+    <result column="lstatus" property="lstatus" jdbcType="INTEGER"/>
+    <result column="js" property="js" jdbcType="INTEGER"/>
+    <result column="cmz" property="cmz" jdbcType="INTEGER"/>
+
+    <result column="n1" property="n1" jdbcType="NVARCHAR"/>
+    <result column="n2" property="n2" jdbcType="NVARCHAR"/>
+    <result column="n3" property="n3" jdbcType="NVARCHAR"/>
+    <result column="n4" property="n4" jdbcType="NVARCHAR"/>
+    <result column="n5" property="n5" jdbcType="NVARCHAR"/>
+    <result column="n6" property="n6" jdbcType="NVARCHAR"/>
+    <result column="n7" property="n7" jdbcType="NVARCHAR"/>
+    <result column="n8" property="n8" jdbcType="NVARCHAR"/>
+    <result column="n9" property="n9" jdbcType="NVARCHAR"/>
+    <result column="n10" property="n10" jdbcType="NVARCHAR"/>
+    <result column="n11" property="n11" jdbcType="NVARCHAR"/>
+    <result column="n12" property="n12" jdbcType="NVARCHAR"/>
+    <result column="n13" property="n13" jdbcType="NVARCHAR"/>
+    <result column="n14" property="n14" jdbcType="NVARCHAR"/>
+    <result column="n15" property="n15" jdbcType="NVARCHAR"/>
+    <result column="n16" property="n16" jdbcType="NVARCHAR"/>
+    <result column="n17" property="n17" jdbcType="NVARCHAR"/>
+    <result column="n18" property="n18" jdbcType="NVARCHAR"/>
+    <result column="n19" property="n19" jdbcType="NVARCHAR"/>
+    <result column="n20" property="n20" jdbcType="NVARCHAR"/>
+    <result column="n21" property="n21" jdbcType="NVARCHAR"/>
+    <result column="n22" property="n22" jdbcType="NVARCHAR"/>
+    <result column="n23" property="n23" jdbcType="NVARCHAR"/>
+    <result column="n24" property="n24" jdbcType="NVARCHAR"/>
+    <result column="n25" property="n25" jdbcType="NVARCHAR"/>
+    <result column="n26" property="n26" jdbcType="NVARCHAR"/>
+    <result column="n27" property="n27" jdbcType="NVARCHAR"/>
+    <result column="n28" property="n28" jdbcType="NVARCHAR"/>
+    <result column="n29" property="n29" jdbcType="NVARCHAR"/>
+    <result column="n30" property="n30" jdbcType="NVARCHAR"/>
+    <result column="n31" property="n31" jdbcType="NVARCHAR"/>
+
+    <!-- 20210927 add -->
+    <result column="n32" property="n32" jdbcType="NVARCHAR"/>
+    <result column="n33" property="n33" jdbcType="NVARCHAR"/>
+    <result column="n34" property="n34" jdbcType="NVARCHAR"/>
+    <result column="n35" property="n35" jdbcType="NVARCHAR"/>
+    <result column="n36" property="n36" jdbcType="NVARCHAR"/>
+    <result column="n37" property="n37" jdbcType="NVARCHAR"/>
+
+    <!-- 20211118 add -->
+    <result column="n38" property="n38" jdbcType="NVARCHAR"/>
+    <result column="n39" property="n39" jdbcType="NVARCHAR"/>
+    <result column="n40" property="n40" jdbcType="NVARCHAR"/>
+    <result column="n41" property="n41" jdbcType="NVARCHAR"/>
+    <result column="n42" property="n42" jdbcType="NVARCHAR"/>
+    <result column="n43" property="n43" jdbcType="NVARCHAR"/>
+    <result column="n44" property="n44" jdbcType="NVARCHAR"/>
+    <result column="n45" property="n45" jdbcType="NVARCHAR"/>
+    <result column="n46" property="n46" jdbcType="NVARCHAR"/>
+    <!--侧栏板合页-->
+    <result column="n47" property="n47" jdbcType="NVARCHAR"/>
+
+    <!--    漆面-->
+    <result column="n48" property="n48" jdbcType="NVARCHAR"/>
+
+    <!--20250529add-->
+    <result column="n49" property="n49" jdbcType="NVARCHAR"/>
+    <result column="n50" property="n50" jdbcType="NVARCHAR"/>
+    <result column="n51" property="n51" jdbcType="NVARCHAR"/>
+    <result column="n52" property="n52" jdbcType="NVARCHAR"/>
+    <result column="n53" property="n53" jdbcType="NVARCHAR"/>
+    <result column="n54" property="n54" jdbcType="NVARCHAR"/>
+    <result column="n55" property="n55" jdbcType="NVARCHAR"/>
+    <result column="n56" property="n56" jdbcType="NVARCHAR"/>
+    <result column="n57" property="n57" jdbcType="NVARCHAR"/>
+    <result column="n58" property="n58" jdbcType="NVARCHAR"/>
+
+    <result column="type_name" property="typeName" jdbcType="VARCHAR"/>
+
+    <!--应收账款-->
+    <result column="ys" property="ys" jdbcType="DECIMAL"/>
+    <!--预收id-->
+    <result column="yssy_id" property="yssyId" jdbcType="INTEGER"/>
+
+    <result column="sp_uids" property="spUids" jdbcType="VARCHAR"/>
+
+    <result column="yl" property="yl" jdbcType="INTEGER"/>
+    <result column="sl" property="sl" jdbcType="INTEGER"/>
+    <result column="tl" property="tl" jdbcType="INTEGER"/>
+    <result column="giveup" property="giveup" jdbcType="VARCHAR"/>
+    <result column="year_month" property="yearMonth" jdbcType="VARCHAR"/>
+    <!--    挂车类型分类 240306-->
+    <result column="ptype" property="ptype" jdbcType="VARCHAR"/>
+
+    <!--质检进度20240719-->
+    <result column="quality_jd" property="qualityJd" jdbcType="INTEGER"/>
+    <result column="final_quality" property="finalQuality" jdbcType="INTEGER"/>
+    <result column="batch_count" property="batchCount" jdbcType="INTEGER"/>
+    <result column="invId" property="invId" jdbcType="INTEGER"/>
+    <result column="invoice" property="invoice" jdbcType="INTEGER"/>
+    <result column="rate" property="rate" jdbcType="DECIMAL" />
+
+    <!--20261017 add-->
+    <result column="js_type" property="jsType" jdbcType="INTEGER" />
+    <result column="title" property="title" jdbcType="VARCHAR" />
+    <result column="tax_amount" property="taxAmount" jdbcType="DECIMAL" />
+  </resultMap>
+
+  <select id="selectMaxNo" parameterType="string" resultType="string">
+    select max(contract_no) from sd_contract where contract_no like #{contHead} + '%' and del = 1
+  </select>
+
+  <select id="selectMaxSerNo" parameterType="string" resultType="string">
+    select max(cast(ser_num as bigint)) from sd_contract_list where ser_num like #{serHead} +'%' and create_date >= (select dateadd(year, datediff(year, 0, getdate()), 0))
+  </select>
+
+  <sql id="Base_Column_List">
+    c.id, c.contract_id, con.price_num, con.year_month, con.cmz, s.sort1 area_name, con.prod_no, khfl, grfl, t.name company_name, p.name+'-'+p.mobile lxrxx, g1.name sales_user, g2.name create_user, con.contract_no,con.status con_status, con.xxt, con.kuin,
+    sl.ord as sp_ord,sl.name as sp_lname, o1.pname n1, o1.ptype, o2.pname n2,o3.pname n3, o4.pname n4, o5.pname n5, o6.pname n6, o7.pname n7, o8.pname n8, o9.pname n9,o10.pname n10, o11.pname n11,
+    o12.pname n12, o13.pname n13, o14.pname n14, o15.pname n15, o16.pname n16, o17.pname n17, o18.pname n18, o19.pname n19, o20.pname n20, o21.pname n21, 
+    o22.pname n22, o23.pname n23, o24.pname n24, o25.pname n25, o26.pname n26, o27.pname n27, o28.pname n28, o29.pname n29, o30.pname n30, o31.pname n31, con.tc_status, c.*, con.status lstatus, con.js,
+    o32.pname n32, o33.pname n33, o34.pname n34, o35.pname n35, o36.pname n36, o37.pname n37, o38.pname n38, o39.pname n39, o40.pname n40, o41.pname n41, o42.pname n42, o43.pname n43, o44.pname n44, o45.pname n45, o46.pname n46, o47.pname n47, o48.pname n48, o49.pname n49, o50.pname n50, o51.pname n51, o52.pname n52, o53.pname n53,
+    o54.pname n54, o55.pname n55, o56.pname n56, o57.pname n57, o58.pname n58, ct.name type_name,
+    datediff(day, c.ccrq, getdate()) yl, datediff(day, con.kuin_date, getdate()) sl, datediff(day, tc.sp_date, getdate()) tl, quality_jd, final_quality,  g.name sp_name, con.batch_count, i.id invId, con.js_type
+  </sql>
+
+  <sql id="Base_Column_List2">
+     datediff(day, c.ccrq, getdate()) yl, datediff(day, con.kuin_date, getdate()) sl, datediff(day, tc.sp_date, getdate()) tl, ss.status, ss.sp_ord, ss.sp_uid sp_uids, ss.reason, ss.id sid, con.contract_no, t.name company_name, p.name+'-'+p.mobile lxrxx, g1.name sales_user,  s.sort1 area_name, c.trans, o1.pname n1, c.ggxx, o2.pname n2, o3.pname n3, c.dj, c.grfl, c.ycjj
+  </sql>
+
+  <select id="selectContractSurrenderById" resultMap="BaseResultMap" parameterType="int">
+    select
+    <include refid="Base_Column_List2"/>
+    from sd_contract_list c
+    left join sd_contract con on c.contract_id = con.id
+    left join tel t on t.ord = c.company
+    left join person p on p.ord = c.person
+    left join gate g1 on g1.ord = c.sales_uid
+    left join sortonehy s on s.ord = c.area
+    left join sd_option o1 on o1.id = c.gcys
+    left join sd_option o2 on o2.id = c.cxys
+    left join sd_option o3 on o3.id = c.dlys
+    left join sd_surrender ss on ss.contract_id = con.id
+    left join sd_switch tc on tc.contract_id = con.id and tc.del = 1
+    where c.id = #{id} and con.del = 1 and ss.del = 1
+  </select>
+
+  <select id="selectContractById" resultMap="BaseResultMap" parameterType="int">
+    select top 1
+    <include refid="Base_Column_List"/>
+    from sd_contract_list c
+    left join sd_contract con on c.contract_id = con.id
+    left join sd_car_type ct on ct.id = con.type_id
+    left join tel t on t.ord = c.company
+    left join person p on p.ord = c.person
+    left join gate g1 on g1.ord = c.sales_uid
+    left join gate g2 on g2.ord = c.create_uid
+    left join sortonehy s on s.ord = c.area
+    left join sd_sp_list sl on sl.id = c.sp_lid
+    left join sd_option o1 on o1.id = c.gcys
+    left join sd_option o2 on o2.id = c.cxys
+    left join sd_option o3 on o3.id = c.qyx
+    left join sd_option o4 on o4.id = c.syb
+    left join sd_option o5 on o5.id = c.xyb
+    left join sd_option o6 on o6.id = c.lb
+    left join sd_option o7 on o7.id = c.bh
+    left join sd_option o8 on o8.id = c.gcl
+    left join sd_option o9 on o9.id = c.bl
+    left join sd_option o10 on o10.id = c.fg
+    left join sd_option o11 on o11.id = c.cxdb
+    left join sd_option o12 on o12.id = c.clbys
+    left join sd_option o13 on o13.id = c.hmys
+    left join sd_option o14 on o14.id = c.gjxz
+    left join sd_option o15 on o15.id = c.gjxy
+    left join sd_option o16 on o16.id = c.btzj
+    left join sd_option o17 on o17.id = c.abs
+    left join sd_option o18 on o18.id = c.jdf
+    left join sd_option o19 on o19.id = c.qzt
+    left join sd_option o20 on o20.id = c.sbk
+    left join sd_option o21 on o21.id = c.gq
+    left join sd_option o22 on o22.id = c.ltxh
+    left join sd_option o23 on o23.id = c.cz
+    left join sd_option o24 on o24.id = c.xk
+    left join sd_option o25 on o25.id = c.cxcc
+    left join sd_option o26 on o26.id = c.fsc
+    left join sd_option o27 on o27.id = c.pt
+    left join sd_option o28 on o28.id = c.sjq
+    left join sd_option o29 on o29.id = c.dlys
+    left join sd_option o30 on o30.id = c.mzys
+    left join sd_option o31 on o31.id = c.fl
+    left join sd_option o32 on o32.id = c.czsl
+    left join sd_option o33 on o33.id = c.dnb
+    left join sd_option o34 on o34.id = c.sjsl
+    left join sd_option o35 on o35.id = c.hxhpt
+    left join sd_option o36 on o36.id = c.xgxh
+    left join sd_option o37 on o37.id = c.hxlx
+    left join sd_option o38 on o38.id = c.lzwz
+    left join sd_option o39 on o39.id = c.lzhd
+    left join sd_option o40 on o40.id = c.lzck
+    left join sd_option o41 on o41.id = c.lzlx
+    left join sd_option o42 on o42.id = c.whxgj
+    left join sd_option o43 on o43.id = c.mxbys
+    left join sd_option o44 on o44.id = c.pgsb
+    left join sd_option o45 on o45.id = c.lkdj
+    left join sd_option o46 on o46.id = c.hlbk
+    left join sd_option o47 on o47.id = c.phl
+    left join sd_option o48 on o48.id = c.qm
+    left join sd_option o49 on o49.id = c.sxsj
+    left join sd_option o50 on o50.id = c.qdys
+    left join sd_option o51 on o51.id = c.qptk
+    left join sd_option o52 on o52.id = c.ptkz
+    left join sd_option o53 on o53.id = c.bhaz
+    left join sd_option o54 on o54.id = c.swj
+    left join sd_option o55 on o55.id = c.fzfx
+    left join sd_option o56 on o56.id = c.lmj
+    left join sd_option o57 on o57.id = c.yyy
+    left join sd_option o58 on o58.id = c.ctj
+    left join sd_switch tc on tc.contract_id = con.id and tc.del = 1
+    left join gate g on g.ord = c.sp_uid
+    left join invoice_apply i on i.contract_id = con.id and i.del = 1
+    where c.id = #{id} and con.del = 1
+    order by tc.sp_date desc
+  </select>
+  <select id="selectHtList" parameterType="java.util.Map" resultMap="BaseResultMap">
+    select l.id, l.sales_uid, l.contract_id,l.ser_num, l.version, c.contract_no, t.name company_name, g.name
+    sales_user, o.pname n1, l.status, c.status cstatus, c.quality_jd,
+    g2.name sp_name, l.sp_lid, l.sp_uid, datediff(day, getdate(),ccrq) lcc, c.degree, c.kuin,p.name pname,
+    c.process,l.count, c.batch_count, c.invoice
+    from sd_contract_list l
+    left join sd_contract c on l.contract_id = c.id
+    left join tel t on t.ord = l.company
+    left join gate g on g.ord = l.sales_uid
+    left join gate g2 on g2.ord = l.sp_uid
+    left join sd_option o on o.id = l.gcys
+    left join sd_process p on p.id = c.process
+    <if test="vin != '' and vin != null">
+      left join sd_ggxx gg on gg.cont_list_id = l.id
+    </if>
+    <if test="version != '' and version != null and version == '1'.toString()">
+      left join sd_contract_bg b on b.cont_list_id = l.id
+    </if>
+    where
+    c.del = 1
+    <if test="status != -2">and l.status = #{status}</if>
+
+    <!-- status=-2并且查询的不是已入库时，不查询已入库的 -->
+    <if test="status == -2 and scjd != '3'.toString()">and c.kuin = 0</if>
+
+    <if test="cstatus == 1">
+      and c.status &gt;= 1
+    </if>
+    <if test="cstatus == 0">
+      and c.status &lt; 1
+    </if>
+
+
+    <!-- 		  当前为审批状态时 -->
+    <!-- 		  <if test="status == 0"> -->
+    <!-- 			  and l.status = #{status} -->
+    <!-- 			  销售内勤可见 -->
+    <!-- 			  <if test="isNQ == 1">and l.sp_uid = 0 </if> -->
+    <!-- 			  审批人员或者销售人员可见 -->
+    <!-- 			  <if test="isNQ == 0">and (l.sp_uid = #{uid} or l.sales_uid = #{uid})</if> -->
+    <!-- 		  </if> -->
+
+    <!-- 		  审批通过的或者审批不通过 -->
+    <!-- 		  <if test="status != 0 and salesUid != null and salesUid != ''"> -->
+    <!-- 		    and l.status = #{status} -->
+    <!-- 		    and sales_uid = #{salesUid} -->
+    <!-- 		  </if> -->
+
+    <!-- 		  权限内的所有待审批 -->
+    <!-- 		  <if test="status == 10"> -->
+    <!-- 		    and l.status = 0 -->
+    <!-- 		    <if test="salesUid != null">and sales_uid = #{salesUid}</if> -->
+    <!-- 		  </if> -->
+
+    <if test="type == 1">
+      <!-- 销售内勤可见 -->
+      <if test="isNQ == 1">and l.sp_uid = 0</if>
+      <!-- 审批人员或者销售人员可见 -->
+      <if test="isNQ == 0">and (l.sp_uid = #{uid} or l.sales_uid = #{uid})</if>
+    </if>
+
+    <if test="type == 2">
+      <if test="salesUids != null">and sales_uid in
+        <foreach collection="salesUids" item="id" open="(" close=")" separator=",">#{id}</foreach>
+      </if>
+    </if>
+
+    <!-- 根据条件查询 -->
+    <!-- 根据序列号 -->
+    <if test="serNum != '' and serNum != null">and l.ser_num like '%' + #{serNum} + '%'</if>
+    <!-- 根据合同号 -->
+    <if test="contractNo != '' and contractNo != null">and c.contract_no like '%'+#{contractNo}+'%'</if>
+    <!-- 根据提交日期开始 -->
+    <if test="htrqBegin != '' and htrqBegin != null">and convert(nvarchar, c.create_date, 23) &gt;= #{htrqBegin}
+    </if>
+    <!-- 根据提交日期终止 -->
+    <if test="htrqEnd != '' and htrqEnd != null">and convert(nvarchar, c.create_date, 23) &lt;= #{htrqEnd}</if>
+
+    <!-- 生产中 -->
+    <if test="scjd != null and scjd != ''">
+      <if test="scjd == '1'.toString()">and c.status = 3 and c.kuin = 0</if>
+      <!-- 排产中 -->
+      <if test="scjd == '2'.toString()">and c.status in (1,2) and c.kuin = 0</if>
+      <!-- 已入库 -->
+      <if test="scjd == '3'.toString()">and c.kuin = 1</if>
+    </if>
+    <!-- 根据汽贸名称 -->
+    <if test="companyName != '' and companyName != null">
+      and l.company in (select ord from tel where name like '%'+#{companyName}+'%')
+    </if>
+    <if test="vin != '' and vin != null">
+      and gg.vin = #{vin}
+    </if>
+
+    <!--合同版本大于1-->
+    <if test="version != '' and version != null and version == '1'.toString()">
+      and l.version &gt; 1
+      <if test="bgrqBegin != '' and bgrqBegin != null">
+        and convert(nvarchar, b.tgdate, 23) &gt;= #{bgrqBegin}
+      </if>
+      <if test="bgrqEnd != '' and bgrqEnd != null">
+        and convert(nvarchar, b.tgdate, 23) &lt;= #{bgrqEnd}
+      </if>
+    </if>
+    order by ${orderBy}
+  </select>
+
+  <select id="selectHtList2" parameterType="java.util.Map" resultMap="BaseResultMap">
+    select l.id, l.sales_uid, l.contract_id,l.ser_num, l.version, c.contract_no, t.name company_name, g.name
+    sales_user, o.pname n1, l.status, c.status cstatus,
+    g2.name sp_name, l.sp_lid, l.sp_uid, datediff(day, getdate(),ccrq) lcc, c.degree, c.kuin,p.name pname, c.process
+    from sd_contract_list l
+    left join sd_contract c on l.contract_id = c.id
+    left join tel t on t.ord = l.company
+    left join gate g on g.ord = l.sales_uid
+    left join gate g2 on g2.ord = l.sp_uid
+    left join sd_option o on o.id = l.gcys
+    left join sd_process p on p.id = c.process
+    left join sd_contract_bg b on b.cont_list_id = l.id
+    <if test="vin != '' and vin != null">
+      left join sd_ggxx gg on gg.cont_list_id = l.id
+    </if>
+    where
+    c.del = 1
+    <if test="status != -2">and l.status = #{status}</if>
+    <!--&lt;!&ndash; status=-2并且查询的不是已入库时，不查询已入库的 &ndash;&gt;-->
+    <!--<if test="status == -2 and scjd != '3'.toString()">and c.kuin = 0</if>-->
+    <!--type=2&status=1&cstatus=1&version=1-->
+    <if test="cstatus == 1">
+      and c.status &gt;= 1
+    </if>
+    <if test="type == 2">
+      <if test="salesUids != null">and sales_uid in
+        <foreach collection="salesUids" item="id" open="(" close=")" separator=",">#{id}</foreach>
+      </if>
+    </if>
+
+    <!-- 根据条件查询 -->
+    <!-- 根据序列号 -->
+    <if test="serNum != '' and serNum != null">and l.ser_num like '%' + #{serNum} + '%'</if>
+    <!-- 根据合同号 -->
+    <if test="contractNo != '' and contractNo != null">and c.contract_no like '%'+#{contractNo}+'%'</if>
+    <!-- 根据提交日期开始 -->
+    <if test="htrqBegin != '' and htrqBegin != null">and convert(nvarchar, c.create_date, 23) &gt;= #{htrqBegin}
+    </if>
+    <!-- 根据提交日期终止 -->
+    <if test="htrqEnd != '' and htrqEnd != null">and convert(nvarchar, c.create_date, 23) &lt;= #{htrqEnd}</if>
+
+    <!-- 生产中 -->
+    <if test="scjd != null and scjd != ''">
+      <if test="scjd == '1'.toString()">and c.status = 3 and c.kuin = 0</if>
+      <!-- 排产中 -->
+      <if test="scjd == '2'.toString()">and c.status in (1,2) and c.kuin = 0</if>
+      <!-- 已入库 -->
+      <if test="scjd == '3'.toString()">and c.kuin = 1</if>
+    </if>
+    <!-- 根据汽贸名称 -->
+    <if test="companyName != '' and companyName != null">
+      and l.company in (select ord from tel where name like '%'+#{companyName}+'%')
+    </if>
+    <if test="vin != '' and vin != null">
+      and gg.vin = #{vin}
+    </if>
+
+    <!--合同版本大于1-->
+    <if test="version != '' and version != null and version == '1'.toString()">
+      and l.version &gt; 1
+      <if test="bgrqBegin != '' and bgrqBegin != null">
+        and convert(nvarchar, l.update_date, 23) &gt;= #{bgrqBegin}
+      </if>
+      <if test="bgrqEnd != '' and bgrqEnd != null">
+        and convert(nvarchar, l.update_date, 23) &lt;= #{bgrqEnd}
+      </if>
+    </if>
+    order by b.tgdate desc
+  </select>
+
+  <select id="selectContractListIdByHid" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select id, version from sd_contract_list where contract_id = #{hid} order by version desc
+  </select>
+
+  <select id="selectContractListIdByContId" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+      select * from sd_contract_list where contract_id = #{contId}
+    </select>
+
+  <select id="selectHtBg" parameterType="int" resultMap="BaseResultMap">
+    <!--     select c1.id, c1.version, c1.status, c1.bgxp, c1.bgbz, g.name update_user, c1.update_date from sd_contract_list c1 -->
+    <!-- 			left join sd_contract_list c2 on c1.contract_id = c2.contract_id -->
+    <!-- 			left join gate g on c1.update_uid = g.ord -->
+    <!-- 		where c2.id = #{id} and c1.version &lt;= c2.version and  c1.version &gt; 1 -->
+    <!-- 		order by c1.version  -->
+    select x.*, x.cont_list_id list_id, g.name create_user from sd_xpbz x
+    left join gate g on x.create_uid = g.ord
+    where x.cont_list_id = #{id}
+    order by x.id
+  </select>
+
+  <select id="selectXpBz" parameterType="int" resultMap="BaseResultMap">
+    select remark,cprice from sd_xpbz where cont_list_id  = #{id} order by id
+  </select>
+
+  <select id="selectXpBzByParam" parameterType="java.util.Map" resultMap="BaseResultMap">
+    select remark,cprice from sd_xpbz
+    <where>
+      cont_list_id = #{id}
+      <if test="version != null  and version != ''">and version &lt;= #{version}</if>
+    </where>
+    order by id
+  </select>
+
+  <delete id="deleteXpbz" parameterType="com.zhl.oa.model.SdXpbz">
+    delete from sd_xpbz where cont_list_id = #{contListId} and version = #{version}
+  </delete>
+
+  <!--查询需要调车的合同信息-->
+  <select id="selectContForTc" parameterType="string" resultMap="BaseResultMap">
+    select c.giveup, c.tc_status, l.status lstatus, l.ser_num, c.sales_status, c.id contract_id, g.name sales_user,
+    s.sort1 area_name, c.contract_no, c.kuin, c.kuin_date, o1.pname n1, l.ggxx, o2.pname n2,
+    o3.pname n3, o4.pname n4, o5.pname n5, t.name company_name, c.area
+    from sd_contract c
+    left join sd_contract_list l on c.id = l.contract_id
+    left join sd_option o1 on o1.id = l.gcys
+    left join sd_option o2 on o2.id = l.cxys
+    left join sd_option o3 on o3.id = l.dlys
+    left join sd_option o4 on o4.id = l.clbys
+    left join sd_option o5 on o5.id = l.hmys
+    left join sortonehy s on s.ord = c.area
+    left join gate g on g.ord = l.sales_uid
+    left join tel t on t.ord = l.company
+    where c.contract_no = #{contractNo}
+    and c.del = 1
+    and (select count(*) from kuoutlist2 where xlh = #{contractNo} and sort1 = 4 and del = 1) = 0
+    <!--and c.contract_no not in (select xlh from kuoutlist2 where xlh &lt;&gt; '' and num1 = 1)-->
+  </select>
+
+  <!--根据合同查询数据生成派工单-->
+  <select id="selectForDispatch" parameterType="integer" resultType="java.util.Map">
+    select l.pack, l.version, l.status, c.id cId, l.id listId, c.contract_no, c.prod_no, l.qybz, l.sfhy, l.qyc, l.qydl, l.ldgd, l.ggxx, o1.pname gcys, gg.ggxh, o2.pname lb, l.lbbz, o3.pname syb, l.sybbz,o4.pname xyb,
+     l.xybbz, o5.pname bl, o6.pname fsc, o7.pname gcl, l.gclbz, o8.pname cxdb, l.cxdbbz, o9.pname sbk, o10.pname qyx, gg.zj, gg.hx, l.zxj, l.qzj, l.hzj, o11.pname clbys,
+     l.pgsl, l.pgksl, o12.pname hmys, o13.pname pt, o14.pname xk, o15.pname gjxz, o16.pname gjxy, o17.pname btzj, o18.pname cxys, o19.pname dlys, o20.pname cz,o21.pname abs,
+     o22.pname bh, o23.pname gq, l.gqsl, o24.pname ltxh, l.ltsl, o25.pname fg, o26.pname jdf, o27.pname qzt, o28.pname phl, o29.pname bhaz, o30.pname sjq, o44.pname pgsb, o46.pname hlbk,
+     o42.pname xgj, o43.pname mxb, o38.pname lwz, o39.pname lhd, o40.pname lck, o41.pname llx, o90.pname mz, o55.pname fzfxName, o56.pname lmjName, o49.pname pb_sxsj,o50.pname pb_qdys, o51.pname pb_qptk, o52.pname pb_ptkz,
+     o54.pname pb_swj,
+     l.jsq, s.sort1 areaName, l.trans, l.wdys, l.bhxz, l.vin, l.*
+    from sd_contract c
+      inner join sd_contract_list l on c.id = l.contract_id
+      left join sd_ggxx gg on gg.cont_list_id = l.id
+      left join sd_option o1 on o1.id = l.gcys
+      left join sd_option o2 on o2.id = l.lb
+      left join sd_option o3 on o3.id = l.syb
+      left join sd_option o4 on o4.id = l.xyb
+      left join sd_option o5 on o5.id = l.bl
+      left join sd_option o6 on o6.id = l.fsc
+      left join sd_option o7 on o7.id = l.gcl
+      left join sd_option o8 on o8.id = l.cxdb
+      left join sd_option o9 on o9.id = l.sbk
+      left join sd_option o10 on o10.id = l.qyx
+      left join sd_option o11 on o11.id = l.clbys
+      left join sd_option o12 on o12.id = l.hmys
+      left join sd_option o13 on o13.id = l.pt
+      left join sd_option o14 on o14.id = l.xk
+      left join sd_option o15 on o15.id = l.gjxz
+      left join sd_option o16 on o16.id = l.gjxy
+      left join sd_option o17 on o17.id = l.btzj
+      left join sd_option o18 on o18.id = l.cxys
+      left join sd_option o19 on o19.id = l.dlys
+      left join sd_option o20 on o20.id = l.cz
+      left join sd_option o21 on o21.id = l.abs
+      left join sd_option o22 on o22.id = l.bh
+      left join sd_option o23 on o23.id = l.gq
+      left join sd_option o24 on o24.id = l.ltxh
+      left join sd_option o25 on o25.id = l.fg
+      left join sd_option o26 on o26.id = l.jdf
+      left join sd_option o27 on o27.id = l.qzt
+      left join sd_option o28 on o28.id = l.phl
+      left join sd_option o29 on o29.id = l.bhaz
+      left join sd_option o30 on o30.id = l.sjq
+      left join sd_option o44 on o44.id = l.pgsb
+      left join sd_option o46 on o46.id = l.hlbk
+      left join sd_option o42 on o42.id = l.whxgj
+      left join sd_option o43 on o43.id = l.mxbys
+
+      left join sd_option o38 on o38.id = l.lzwz
+      left join sd_option o39 on o39.id = l.lzhd
+      left join sd_option o40 on o40.id = l.lzck
+      left join sd_option o41 on o41.id = l.lzlx
+      left join sd_option o90 on o90.id = l.mzys
+
+      left join sortonehy s on s.id = c.area
+
+      left join sd_option o55 on o55.id = l.fzfx
+      left join sd_option o56 on o56.id = l.lmj
+
+
+      left join sd_option o49 on o49.id = l.sxsj
+      left join sd_option o50 on o50.id = l.qdys
+      left join sd_option o51 on o51.id = l.qptk
+      left join sd_option o52 on o52.id = l.ptkz
+      left join sd_option o54 on o54.id = l.swj
+
+
+    where l.id = #{conListId} and c.del = 1 and c.status &gt;= 2
+  </select>
+
+  <select id="selectJsDetail" resultType="com.zhl.oa.model.SdContractListCustom"
+          parameterType="com.zhl.oa.model.SdContractListCustom">
+    select c.js_type, a.status, a.title, a.tax_amount, j.ssje, j.kpje, j.js_bz, c.contract_no, l.contract_id, l.cjj, l.dj, l.khfl, l.grfl, (l.cjj-l.dj-l.khfl-l.grfl) ys, j.ssje, j.ysje
+    from sd_contract c
+      left join sd_contract_list l on c.id = l.contract_id
+      left join sd_jsdetail j on c.id = j.contract_id and j.del = 1
+      left join invoice_apply a on a.contract_id = c.id and a.del = 1
+    where c.contract_no= #{contractNo} and c.del = 1
+  </select>
+
+  <!--根据合同备注查询合同信息-->
+  <select id="selectConRemarks" parameterType="com.zhl.oa.model.SdContractListCustom" resultType="map">
+    select l.id conListId, y.sort1 area, g.name salesUser, c.contract_no contractNo, x.remark, c.create_date createDate from sd_xpbz x
+      inner join sd_contract_list l on l.id = x.cont_list_id
+      inner join sd_contract c on c.id = l.contract_id and c.del = 1 and c.contract_no is not null
+      inner join sortonehy y on y.id = c.area
+      inner join gate g on g.ord = l.sales_uid
+    where x.remark like '%'+#{remark}+'%'
+    order by c.contract_no desc
+  </select>
+
+  <select id="selectGcys" resultType="string" parameterType="int">
+    select o.pname from sd_contract c
+      inner join sd_contract_list l on c.id = l.contract_id
+      inner join sd_option o on o.id = l.gcys
+    where c.id = #{id} and c.del = 1
+  </select>
+
+  <select id="selectByBatchId" resultType="com.zhl.oa.model.SdContractListCustom" parameterType="int">
+    select l.* from sd_contract_list l
+      inner join sd_contract c on c.id = l.contract_id
+    where c.batch_id  = #{batchId} and c.del = 1
+  </select>
+
+  <select id="selectRateByCcrq" resultMap="BaseResultMap" parameterType="string">
+    select ccrq, t.rate from sd_contract_list l
+     inner join sd_contract c on c.id = l.contract_id
+     left join sd_car_type t on t.id = c.type_id
+     where c.del = 1 and ccrq >= #{ccrq} and t.rate is not null
+    order by ccrq
+  </select>
+
+  <select id="selectForInvoice" parameterType="int" resultType="map">
+    select c.id contractId, c.contract_no contractNo, t.name customer, c.trans, c.invoice, l.cjj, l.dj, o.pname
+    from sd_contract_list l
+    inner join sd_contract c on c.id = l.contract_id
+    inner join tel t on t.ord = l.company
+    left join sd_option o on o.id = l.gcys
+    where l.id = #{contId} and (c.invoice &lt;&gt; 1 or c.invoice is null) and c.del = 1
+  </select>
+
+</mapper>

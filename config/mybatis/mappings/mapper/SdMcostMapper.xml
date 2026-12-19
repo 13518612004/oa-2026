@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.SdMcostMapper" >
+
+  <resultMap id="BaseResultMap" type="com.zhl.oa.model.SdMcost" >
+    <id column="ord" property="ord" jdbcType="INTEGER" />
+    <result column="year_month" property="yearMonth" jdbcType="NVARCHAR" />
+    <result column="pid" property="pid" jdbcType="INTEGER" />
+    <result column="num" property="num" jdbcType="DECIMAL" />
+    <result column="price" property="price" jdbcType="DECIMAL" />
+    <result column="mcost" property="mcost" jdbcType="DECIMAL" />
+    <result column="del" property="del" jdbcType="INTEGER" />
+    <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />
+    <result column="update_uid" property="updateUid" jdbcType="INTEGER" />
+    <result column="update_date" property="updateDate" jdbcType="TIMESTAMP" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+        ord, year_month, pid, num, price, mcost, del, create_uid, create_date, update_uid,
+        update_date
+    </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+    select
+    <include refid="Base_Column_List" />
+    from sd_mcost
+    where ord = #{ord,jdbcType=INTEGER}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+        delete from sd_mcost
+        where ord = #{ord,jdbcType=INTEGER}
+    </delete>
+
+  <insert id="insert" parameterType="com.zhl.oa.model.SdMcost" >
+        insert into sd_mcost (year_month, pid,
+            num, price, mcost,
+            del, create_uid, create_date,
+            update_uid, update_date)
+        values (#{yearMonth,jdbcType=NVARCHAR}, #{pid,jdbcType=INTEGER},
+            #{num,jdbcType=DECIMAL}, #{price,jdbcType=DECIMAL}, #{mcost,jdbcType=DECIMAL},
+            #{del,jdbcType=INTEGER}, #{createUid,jdbcType=INTEGER}, #{createDate,jdbcType=TIMESTAMP},
+            #{updateUid,jdbcType=INTEGER}, #{updateDate,jdbcType=TIMESTAMP})
+    </insert>
+
+  <insert id="insertSelective" parameterType="com.zhl.oa.model.SdMcost" >
+    insert into sd_mcost
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="ord != null" >
+        ord,
+      </if>
+      <if test="yearMonth != null" >
+        year_month,
+      </if>
+      <if test="pid != null" >
+        pid,
+      </if>
+      <if test="num != null" >
+        num,
+      </if>
+      <if test="price != null" >
+        price,
+      </if>
+      <if test="mcost != null" >
+        mcost,
+      </if>
+      <if test="del != null" >
+        del,
+      </if>
+      <if test="createUid != null" >
+        create_uid,
+      </if>
+      <if test="createDate != null" >
+        create_date,
+      </if>
+      <if test="updateUid != null" >
+        update_uid,
+      </if>
+      <if test="updateDate != null" >
+        update_date,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="ord != null" >
+        #{ord,jdbcType=INTEGER},
+      </if>
+      <if test="yearMonth != null" >
+        #{yearMonth,jdbcType=NVARCHAR},
+      </if>
+      <if test="pid != null" >
+        #{pid,jdbcType=INTEGER},
+      </if>
+      <if test="num != null" >
+        #{num,jdbcType=DECIMAL},
+      </if>
+      <if test="price != null" >
+        #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="mcost != null" >
+        #{mcost,jdbcType=DECIMAL},
+      </if>
+      <if test="del != null" >
+        #{del,jdbcType=INTEGER},
+      </if>
+      <if test="createUid != null" >
+        #{createUid,jdbcType=INTEGER},
+      </if>
+      <if test="createDate != null" >
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateUid != null" >
+        #{updateUid,jdbcType=INTEGER},
+      </if>
+      <if test="updateDate != null" >
+        #{updateDate,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhl.oa.model.SdMcost" >
+    update sd_mcost
+    <set >
+      <if test="yearMonth != null" >
+        year_month = #{yearMonth,jdbcType=NVARCHAR},
+      </if>
+      <if test="pid != null" >
+        pid = #{pid,jdbcType=INTEGER},
+      </if>
+      <if test="num != null" >
+        num = #{num,jdbcType=DECIMAL},
+      </if>
+      <if test="price != null" >
+        price = #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="mcost != null" >
+        mcost = #{mcost,jdbcType=DECIMAL},
+      </if>
+      <if test="del != null" >
+        del = #{del,jdbcType=INTEGER},
+      </if>
+      <if test="createUid != null" >
+        create_uid = #{createUid,jdbcType=INTEGER},
+      </if>
+      <if test="createDate != null" >
+        create_date = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateUid != null" >
+        update_uid = #{updateUid,jdbcType=INTEGER},
+      </if>
+      <if test="updateDate != null" >
+        update_date = #{updateDate,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where ord = #{ord,jdbcType=INTEGER}
+  </update>
+
+  <update id="updateByPrimaryKey" parameterType="com.zhl.oa.model.SdMcost" >
+        update sd_mcost
+        set year_month = #{yearMonth,jdbcType=NVARCHAR},
+            pid = #{pid,jdbcType=INTEGER},
+            num = #{num,jdbcType=DECIMAL},
+            price = #{price,jdbcType=DECIMAL},
+            mcost = #{mcost,jdbcType=DECIMAL},
+            del = #{del,jdbcType=INTEGER},
+            create_uid = #{createUid,jdbcType=INTEGER},
+            create_date = #{createDate,jdbcType=TIMESTAMP},
+            update_uid = #{updateUid,jdbcType=INTEGER},
+            update_date = #{updateDate,jdbcType=TIMESTAMP}
+        where ord = #{ord,jdbcType=INTEGER}
+    </update>
+</mapper>

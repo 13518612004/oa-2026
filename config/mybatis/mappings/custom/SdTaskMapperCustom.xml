@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zhl.oa.mapper.custom.SdTaskMapperCustom">
+
+	<resultMap id="BaseResultMap" type="com.zhl.oa.model.SdTaskCustom" extends="com.zhl.oa.mapper.SdTaskMapper.BaseResultMap">
+    <!--<id column="id" property="id" jdbcType="INTEGER" />
+    <result column="contract_id" property="contractId" jdbcType="INTEGER" />
+    <result column="pay_id" property="payId" jdbcType="INTEGER" />
+    <result column="team_id" property="teamId" jdbcType="INTEGER" />
+    <result column="process_id" property="processId" jdbcType="INTEGER" />
+    <result column="money" property="money" jdbcType="DECIMAL" />
+    <result column="status" property="status" jdbcType="INTEGER" />
+    <result column="remark" property="remark" jdbcType="NVARCHAR" />
+    <result column="record_uid" property="recordUid" jdbcType="INTEGER" />
+    <result column="record_date" property="recordDate" jdbcType="DATE" />
+    <result column="create_uid" property="createUid" jdbcType="INTEGER" />
+    <result column="create_date" property="createDate" jdbcType="TIMESTAMP" />-->
+
+		<!-- 自定义字段 -->
+		<result column="contract_no" property="contractNo" jdbcType="VARCHAR" />
+		<result column="push_date" property="pushDate" jdbcType="TIMESTAMP" />
+		<result column="type_name" property="typeName" jdbcType="VARCHAR" />
+		<result column="type_id" property="typeId" jdbcType="INTEGER" />
+		<result column="trans" property="trans" jdbcType="INTEGER" />
+		<result column="unit_pay" property="unitPay" jdbcType="VARCHAR" />
+		<result column="process_name" property="processName" jdbcType="VARCHAR" />		
+		<result column="total_money" property="totalMoney" jdbcType="DECIMAL" />
+		<result column="team_name" property="teamName" jdbcType="VARCHAR" />
+		<result column="user_name" property="userName" jdbcType="VARCHAR" />
+		<!-- 生产号 -->
+		<result column="prod_no" property="prodNo" jdbcType="VARCHAR" />
+		<!-- 销售区域 -->
+		<result column="area_name" property="areaName" jdbcType="VARCHAR" />
+		<!-- 销售状态 -->
+		<result column="sales_status" property="salesStatus" jdbcType="VARCHAR" />
+		<!-- 出车日期 -->
+		<result column="ccrq" property="ccrq" jdbcType="DATE" />
+		<!-- 离出车 -->
+		<result column="to_kuout_days" property="toKuoutDays" jdbcType="INTEGER" />
+		<!-- 合同明细id -->
+    <result column="list_id" property="listId" jdbcType="INTEGER" />
+
+    <result column="title" property="title" jdbcType="VARCHAR" />
+    <result column="unit" property="unit" jdbcType="VARCHAR" />
+    <result column="price" property="price" jdbcType="DECIMAL" />
+    <result column="count" property="count" jdbcType="INTEGER" />
+    <result column="sdMoney" property="sdMoney" jdbcType="DECIMAL" />
+    <result column="worker" property="worker" jdbcType="VARCHAR" />
+    <result column="hour" property="hour" jdbcType="DOUBLE" />
+    <result column="sdRemark" property="sdRemark" jdbcType="VARCHAR" />
+	</resultMap>
+
+	<!-- 根据班组号查询待登记合同号 -->
+	<select id="selectByTeam" resultMap="BaseResultMap"
+		parameterType="com.zhl.oa.model.SdTaskCustom">
+		select
+			cont.id as contract_id, l.id list_id, cont.trans,cont.type_id,cont.contract_no,cont.push_date,team.id as
+			team_id,type.name as type_name,pay.id as pay_id,
+			pay.unit_pay,pro.id as process_id,pro.name as process_name,
+			cont.prod_no, s.sort1 area_name, cont.sales_status, l.ccrq, datediff(day, getdate(),l.ccrq) to_kuout_days
+		from sd_contract cont
+			left join sd_car_type type on cont.type_id = type.id
+			left join sd_unit_pay pay on pay.type_id = type.id
+			left join sd_team team on team.process_id = pay.process_id
+			left join sd_process pro on pro.id = team.process_id
+			left join sortonehy s on s.ord = cont.area
+      left join sd_contract_list l on l.contract_id = cont.id
+		where 
+			cont.del = 1 and cont.deji = 1
+		<!-- 15:装轴组 不考虑是否入库 -->
+<!-- 			<if test="teamId == 15"> and cont.kuin = 0 </if> -->
+			and cont.id not in 
+				(select task2.contract_id 
+					from sd_task task2 
+						left join sd_team team2 on task2.process_id = team2.process_id 
+					where task2.del = 1 and team2.del = 1 and team2.id = #{teamId}
+				)
+		  and cont.status = 3 and team.id = #{teamId}
+		order by cont.push_date asc
+	</select>
+
+	<!-- 根据班组号查询待登记合同号 add20210713-->
+	<select id="selectByTeamAfterKuin" resultMap="BaseResultMap"
+					parameterType="com.zhl.oa.model.SdTaskCustom">
+		select
+		cont.id as contract_id, l.id list_id, cont.trans,cont.type_id,cont.contract_no,cont.push_date,team.id as
+		team_id,type.name as type_name,pay.id as pay_id,
+		pay.unit_pay,pro.id as process_id,pro.name as process_name,
+		cont.prod_no, s.sort1 area_name, cont.sales_status, l.ccrq, datediff(day, getdate(),l.ccrq) to_kuout_days
+		from sd_contract cont
+		left join sd_car_type type on cont.type_id = type.id
+		left join sd_unit_pay pay on pay.type_id = type.id
+		left join sd_team team on team.process_id = pay.process_id
+		left join sd_process pro on pro.id = team.process_id
+		left join sortonehy s on s.ord = cont.area
+		left join sd_contract_list l on l.contract_id = cont.id
+		inner join ku k on k.xlh = cont.contract_no
+		where
+		cont.del = 1
+		and (k.num2 = 1 or k.xlh not in (select xlh from kuoutlist2_out0701))
+		and cont.id not in
+		(select task2.contract_id
+		from sd_task task2
+		left join sd_team team2 on task2.process_id = team2.process_id
+		where task2.del = 1 and team2.del = 1 and team2.id = #{teamId}
+		)
+		and cont.status = 3 and team.id = #{teamId}
+		order by cont.push_date asc
+	</select>
+
+  <!-- 根据条件查询 -->
+	<select id="selectBySelective" parameterType="com.zhl.oa.model.SdTask" resultMap="BaseResultMap">
+	 select * from sd_task
+	 <where>
+	 	 del = 1 
+	   <if test="contractId != null and contractId != ''">and contract_id = #{contractId}</if>
+	   <if test="payId != null and payId != ''">and pay_id = #{payId}</if>
+	   <if test="teamId != null and teamId != ''">and team_id = #{teamId}</if>
+	   <if test="processId != null and processId != ''">and process_id = #{processId}</if>
+	   <if test="status != null and status != ''">and status = #{status}</if>
+	 </where>
+	   order by create_date
+	</select>
+	
+	<!-- 查询各班组工资汇总 -->
+	<select id="selectSumMoney" parameterType="string" resultMap="BaseResultMap">
+		select sum(money) as total_money,team_id,team.name as team_name 
+		from sd_task task
+			left join sd_team team on task.team_id = team.id
+		where task.del = 1 and team.del = 1 and LEFT(record_date,7) = #{recordMonth}
+		group by team_id,team.name,team.id
+		order by team.id
+	</select>
+	
+	<!-- 根据条件查询班组生产明细 -->
+	<select id="selectTaskDetails" parameterType="com.zhl.oa.model.SdTaskCustom" resultMap="BaseResultMap">
+		select task.id,task.money,cont.contract_no,type.name as type_name,pro.name as process_name,task.record_date,
+		    task.remark,g.name as user_name, cont.prod_no
+			from sd_task task 
+				left join sd_contract cont on task.contract_id = cont.id 
+				left join sd_car_type type on type.id = cont.type_id
+				left join sd_process pro on pro.id = task.process_id
+				left join gate g on g.ord = task.record_uid
+		<where>
+			task.del = 1
+		  <if test="teamId != null and teamId != ''"> and team_id = #{teamId}</if>
+		  <if test="recordMonth != null and recordMonth != ''"> and LEFT(record_date,7) = #{recordMonth}</if>
+		  <if test="beginRecordDate != null and beginRecordDate != ''"> and record_date &gt;= #{beginRecordDate}</if>
+		  <if test="endRecordDate != null and endRecordDate != ''"> and record_date &lt;= #{endRecordDate}</if>
+		</where>
+		order by task.record_date
+	</select>
+
+  <!-- 根据条件查询班组生产明细 -->
+  <select id="selectTaskGsDetails" parameterType="com.zhl.oa.model.SdTaskCustom" resultMap="BaseResultMap">
+    select task.id,task.money,cont.contract_no,type.name as type_name,pro.name as process_name,task.record_date,
+    task.remark,g.name as user_name, cont.prod_no, sd.title, sd.unit, sd.price, sd.count, sd.money sdMoney, sd.worker, sd.hour, sd.remark sdRemark
+    from sd_task task
+    left join sd_contract cont on task.contract_id = cont.id
+    left join sd_car_type type on type.id = cont.type_id
+    left join sd_process pro on pro.id = task.process_id
+    left join gate g on g.ord = task.record_uid
+		left join sd_task_detail sd on sd.task_id = task.id and sd.del = 1
+		left join sd_team st on st.id = task.team_id
+    <where>
+			cont.del = 1 and task.del = 1
+			<if test="title eq '2'.toString">and sd.title = '标准工时'</if>
+			<if test="title eq '3'.toString">and sd.title &lt;&gt; '标准工时'</if>
+      <if test="teamId != null and teamId != ''"> and task.team_id = #{teamId}</if>
+      <if test="recordMonth != null and recordMonth != ''"> and LEFT(task.record_date,7) = #{recordMonth}</if>
+      <if test="beginRecordDate != null and beginRecordDate != ''"> and task.record_date &gt;= #{beginRecordDate}</if>
+      <if test="endRecordDate != null and endRecordDate != ''"> and task.record_date &lt;= #{endRecordDate}</if>
+    </where>
+    order by task.record_date
+  </select>
+	
+	<insert id="insert" parameterType="com.zhl.oa.model.SdTask" useGeneratedKeys="true" keyProperty="id">
+    insert into sd_task (contract_id, pay_id, 
+        team_id, process_id, money, 
+        status, remark, del, 
+        record_uid, record_date, create_uid, 
+        create_date)
+    values (#{contractId,jdbcType=INTEGER}, #{payId,jdbcType=INTEGER}, 
+        #{teamId,jdbcType=INTEGER}, #{processId,jdbcType=INTEGER}, #{money,jdbcType=DECIMAL}, 
+        #{status,jdbcType=INTEGER}, #{remark,jdbcType=NVARCHAR}, #{del,jdbcType=INTEGER},
+        #{recordUid,jdbcType=INTEGER}, #{recordDate,jdbcType=DATE}, #{createUid,jdbcType=INTEGER}, 
+        #{createDate,jdbcType=TIMESTAMP})
+    </insert>
+
+
+	<select id="selectZhuangpei" parameterType="com.zhl.oa.model.SdTaskCustom" resultMap="BaseResultMap">
+    select * from sd_task
+    where contract_id in
+		<foreach item="contractIds" collection="contractIds" open="(" separator="," close=")">
+			#{contractIds}
+		</foreach>
+
+    and process_id in 
+    <foreach item="processIds" collection="processIds"  open="(" separator="," close=")">
+      #{processIds}
+    </foreach>
+    and del = 1
+  </select>
+</mapper>
